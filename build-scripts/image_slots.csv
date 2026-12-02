@@ -1,0 +1,219 @@
+﻿id,page,where,ratio,alt
+IMG-0005,/,vm-hero__media < vm-container < vm-hero,0.93:1,Held by nothing. Owned by you.
+IMG-0006,/,vm-pcard__media < vm-pcard < vm-product-grid,4:5,Woman wearing the Velomora strapless backless adhesive bra in nude
+IMG-0007,/,vm-pcard__media < vm-pcard < vm-product-grid,4:5,Rabbit Bunny Ups Breast Lift Tape | Reusable
+IMG-0008,/,vm-pcard__media < vm-pcard < vm-product-grid,3:4,Reusable no-glue nip covers
+IMG-0009,/,vm-pcard__media < vm-pcard < vm-product-grid,4:5,Model in an open white shirt with boob tape lift under a plunging neckline
+IMG-0010,/,vm-signature__media < vm-container < vm-signature,1.14:1,"Built for skin, not just outfits."
+IMG-0011,/,vm-collections__tile < vm-collections__grid < vm-container,1:1,Breathable Breast Uplift
+IMG-0012,/,vm-collections__tile < vm-collections__grid < vm-container,1:1,Body tape
+IMG-0013,/,vm-collections__tile < vm-collections__grid < vm-container,4:5,Shapewear
+IMG-0014,/,vm-collections__tile < vm-collections__grid < vm-container,1:1,Nipple covers
+IMG-0015,/,vm-band__media < vm-band__split < vm-band,4:5,"Dress with purpose, walk with confidence."
+VID-0023,/,hero background loop,16:9 + 9:16,"muted loop, 8 to 10 seconds"
+VID-0024,/products/strapless-adhesive-bra,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0025,/products/strapless-adhesive-bra,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0026,/products/strapless-adhesive-bra,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0027,/products/strapless-adhesive-bra,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0028,/products/strapless-adhesive-bra,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0029,/products/strapless-adhesive-bra,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0030,/products/strapless-adhesive-bra,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0031,/products/strapless-adhesive-bra,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0032,/products/strapless-adhesive-bra,vm-pvideo__frame < vm-pvideo__media < vm-container,9:16 video,Features Of Velomora Breathable Strapless adhesive Bra
+IMG-0033,/products/strapless-adhesive-bra,vm-gallery__thumb < vm-gallery__thumbs < vm-gallery,3:4,Woman wearing the Velomora strapless backless adhesive bra in nude
+IMG-0043,/products/strapless-adhesive-bra,vm-gallery__slide < vm-gallery__main < vm-gallery__stage,4:5,Woman wearing the Velomora strapless backless adhesive bra in nude
+IMG-0066,/products/strapless-adhesive-bra,jdgm-rev__pic-link < jdgm-rev__pics < jdgm-rev__content,4:5,Yashika Sachdeva review photo
+IMG-0067,/products/strapless-adhesive-bra,jdgm-rev__pic-link < jdgm-rev__pics < jdgm-rev__content,4:5,Aditi Narang review photo
+IMG-0068,/products/strapless-adhesive-bra,jdgm-rev__pic-link < jdgm-rev__pics < jdgm-rev__content,4:5,Reyanshi Talwar review photo
+IMG-0069,/products/strapless-adhesive-bra,jdgm-rev__pic-link < jdgm-rev__pics < jdgm-rev__content,4:5,Aarohi Tandon review photo
+IMG-0070,/products/strapless-adhesive-bra,vm-pcard__media < vm-pcard,4:5,Rabbit Bunny Ups Breast Lift Tape | Reusable
+IMG-0071,/products/strapless-adhesive-bra,vm-pcard__media < vm-pcard,3:4,Reusable no-glue nip covers
+IMG-0072,/products/strapless-adhesive-bra,vm-pcard__media < vm-pcard,4:5,Model in an open white shirt with boob tape lift under a plunging neckline
+IMG-0073,/products/strapless-adhesive-bra,vm-pcard__media < vm-pcard,4:5,"Model in the beige shapewear bodysuit, side view"
+IMG-0080,/products/double-side-adhesive-boob-tape,vm-gallery__thumb < vm-gallery__thumbs < vm-gallery,3:4,Before and after on models in a black plunge dress
+IMG-0088,/products/double-side-adhesive-boob-tape,vm-gallery__slide < vm-gallery__main < vm-gallery__stage,4:5,Before and after on models in a black plunge dress
+IMG-0098,/products/double-side-adhesive-boob-tape,vm-pcard__media < vm-pcard,4:5,Woman wearing the Velomora strapless backless adhesive bra in nude
+IMG-0099,/products/double-side-adhesive-boob-tape,vm-pcard__media < vm-pcard,4:5,Rabbit Bunny Ups Breast Lift Tape | Reusable
+IMG-0100,/products/double-side-adhesive-boob-tape,vm-pcard__media < vm-pcard,3:4,Reusable no-glue nip covers
+IMG-0101,/products/double-side-adhesive-boob-tape,vm-pcard__media < vm-pcard,4:5,Model in an open white shirt with boob tape lift under a plunging neckline
+VID-0108,/products/boob-tapes,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0109,/products/boob-tapes,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0110,/products/boob-tapes,vm-reel < vm-videos__track < vm-videos,9:16 video,
+IMG-0111,/products/boob-tapes,vm-gallery__thumb < vm-gallery__thumbs < vm-gallery,3:4,Model in an open white shirt with boob tape lift under a plunging neckline
+IMG-0119,/products/boob-tapes,vm-gallery__slide < vm-gallery__main < vm-gallery__stage,4:5,Model in an open white shirt with boob tape lift under a plunging neckline
+IMG-0132,/products/boob-tapes,jdgm-rev__pic-link < jdgm-rev__pics < jdgm-rev__content,4:5,Ritika Desai review photo
+IMG-0133,/products/boob-tapes,jdgm-rev__pic-link < jdgm-rev__pics < jdgm-rev__content,4:5,Simran Kaur review photo
+IMG-0134,/products/boob-tapes,jdgm-rev__pic-link < jdgm-rev__pics < jdgm-rev__content,4:5,Neha Kulkarni review photo
+IMG-0135,/products/boob-tapes,jdgm-rev__pic-link < jdgm-rev__pics < jdgm-rev__content,4:5,Shreya Bansal review photo
+IMG-0136,/products/boob-tapes,jdgm-rev__pic-link < jdgm-rev__pics < jdgm-rev__content,4:5,Pooja Arora review photo
+IMG-0137,/products/boob-tapes,vm-pcard__media < vm-pcard,4:5,Woman wearing the Velomora strapless backless adhesive bra in nude
+IMG-0138,/products/boob-tapes,vm-pcard__media < vm-pcard,4:5,Rabbit Bunny Ups Breast Lift Tape | Reusable
+IMG-0139,/products/boob-tapes,vm-pcard__media < vm-pcard,3:4,Reusable no-glue nip covers
+IMG-0140,/products/boob-tapes,vm-pcard__media < vm-pcard,4:5,"Model in the beige shapewear bodysuit, side view"
+VID-0147,/products/medical-grade-nipple-cover,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0148,/products/medical-grade-nipple-cover,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0149,/products/medical-grade-nipple-cover,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0150,/products/medical-grade-nipple-cover,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0151,/products/medical-grade-nipple-cover,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0152,/products/medical-grade-nipple-cover,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0153,/products/medical-grade-nipple-cover,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0154,/products/medical-grade-nipple-cover,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0155,/products/medical-grade-nipple-cover,vm-pvideo__frame < vm-pvideo__media < vm-container,9:16 video,Features Of  Medical Grade Nipple Cover
+IMG-0156,/products/medical-grade-nipple-cover,vm-gallery__thumb < vm-gallery__thumbs < vm-gallery,3:4,Reusable no-glue nip covers
+IMG-0166,/products/medical-grade-nipple-cover,vm-gallery__slide < vm-gallery__main < vm-gallery__stage,3:4,Reusable no-glue nip covers
+IMG-0188,/products/medical-grade-nipple-cover,jdgm-rev__pic-link < jdgm-rev__pics < jdgm-rev__content,4:5,Anonymous review photo
+IMG-0189,/products/medical-grade-nipple-cover,jdgm-rev__pic-link < jdgm-rev__pics < jdgm-rev__content,4:5,Saloni Jangid review photo
+IMG-0190,/products/medical-grade-nipple-cover,jdgm-rev__pic-link < jdgm-rev__pics < jdgm-rev__content,4:5,Nazia Sheikh review photo
+IMG-0191,/products/medical-grade-nipple-cover,vm-pcard__media < vm-pcard,4:5,Woman wearing the Velomora strapless backless adhesive bra in nude
+IMG-0192,/products/medical-grade-nipple-cover,vm-pcard__media < vm-pcard,4:5,Rabbit Bunny Ups Breast Lift Tape | Reusable
+IMG-0193,/products/medical-grade-nipple-cover,vm-pcard__media < vm-pcard,4:5,Model in an open white shirt with boob tape lift under a plunging neckline
+IMG-0194,/products/medical-grade-nipple-cover,vm-pcard__media < vm-pcard,4:5,"Model in the beige shapewear bodysuit, side view"
+VID-0201,/products/breast-uplift,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0202,/products/breast-uplift,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0203,/products/breast-uplift,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0204,/products/breast-uplift,vm-pvideo__frame < vm-pvideo__media < vm-container,9:16 video,Features Of Velomora Rabbit Bunny Ups
+IMG-0205,/products/breast-uplift,vm-gallery__thumb < vm-gallery__thumbs < vm-gallery,3:4,Rabbit Bunny Ups Breast Lift Tape | Reusable
+IMG-0214,/products/breast-uplift,vm-gallery__slide < vm-gallery__main < vm-gallery__stage,4:5,Rabbit Bunny Ups Breast Lift Tape | Reusable
+IMG-0230,/products/breast-uplift,jdgm-rev__pic-link < jdgm-rev__pics < jdgm-rev__content,4:5,Simran Yadav review photo
+IMG-0231,/products/breast-uplift,jdgm-rev__pic-link < jdgm-rev__pics < jdgm-rev__content,4:5,Nandini Mishra review photo
+IMG-0232,/products/breast-uplift,jdgm-rev__pic-link < jdgm-rev__pics < jdgm-rev__content,4:5,Tanya Bansal review photo
+IMG-0233,/products/breast-uplift,jdgm-rev__pic-link < jdgm-rev__pics < jdgm-rev__content,4:5,Muskan Sethi review photo
+IMG-0234,/products/breast-uplift,jdgm-rev__pic-link < jdgm-rev__pics < jdgm-rev__content,4:5,Yashika Malhotra review photo
+IMG-0235,/products/breast-uplift,vm-pcard__media < vm-pcard,4:5,Woman wearing the Velomora strapless backless adhesive bra in nude
+IMG-0236,/products/breast-uplift,vm-pcard__media < vm-pcard,3:4,Reusable no-glue nip covers
+IMG-0237,/products/breast-uplift,vm-pcard__media < vm-pcard,4:5,Model in an open white shirt with boob tape lift under a plunging neckline
+IMG-0238,/products/breast-uplift,vm-pcard__media < vm-pcard,4:5,"Model in the beige shapewear bodysuit, side view"
+VID-0245,/products/bio-glue-silicone-nipple-cover,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0246,/products/bio-glue-silicone-nipple-cover,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0247,/products/bio-glue-silicone-nipple-cover,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0248,/products/bio-glue-silicone-nipple-cover,vm-pvideo__frame < vm-pvideo__media < vm-container,9:16 video,Features Of Glued Nipple Cover
+IMG-0249,/products/bio-glue-silicone-nipple-cover,vm-gallery__thumb < vm-gallery__thumbs < vm-gallery,3:4,"Bio-Glue Nipple Covers | Plant-Based, Non-Greasy"
+IMG-0257,/products/bio-glue-silicone-nipple-cover,vm-gallery__slide < vm-gallery__main < vm-gallery__stage,4:5,"Bio-Glue Nipple Covers | Plant-Based, Non-Greasy"
+IMG-0271,/products/bio-glue-silicone-nipple-cover,vm-pcard__media < vm-pcard,4:5,Woman wearing the Velomora strapless backless adhesive bra in nude
+IMG-0272,/products/bio-glue-silicone-nipple-cover,vm-pcard__media < vm-pcard,4:5,Rabbit Bunny Ups Breast Lift Tape | Reusable
+IMG-0273,/products/bio-glue-silicone-nipple-cover,vm-pcard__media < vm-pcard,3:4,Reusable no-glue nip covers
+IMG-0274,/products/bio-glue-silicone-nipple-cover,vm-pcard__media < vm-pcard,4:5,Model in an open white shirt with boob tape lift under a plunging neckline
+VID-0281,/products/all-in-one-sculpt-bodysuit-detachable-straps,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0282,/products/all-in-one-sculpt-bodysuit-detachable-straps,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0283,/products/all-in-one-sculpt-bodysuit-detachable-straps,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0284,/products/all-in-one-sculpt-bodysuit-detachable-straps,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0285,/products/all-in-one-sculpt-bodysuit-detachable-straps,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0286,/products/all-in-one-sculpt-bodysuit-detachable-straps,vm-pvideo__frame < vm-pvideo__media < vm-container,9:16 video,Features Of Detachable Straps Shapewear
+IMG-0287,/products/all-in-one-sculpt-bodysuit-detachable-straps,vm-gallery__thumb < vm-gallery__thumbs < vm-gallery,3:4,"Model in the beige sculpting bodysuit, front view"
+IMG-0295,/products/all-in-one-sculpt-bodysuit-detachable-straps,vm-gallery__slide < vm-gallery__main < vm-gallery__stage,4:5,"Model in the beige sculpting bodysuit, front view"
+IMG-0311,/products/all-in-one-sculpt-bodysuit-detachable-straps,vm-pcard__media < vm-pcard,4:5,Woman wearing the Velomora strapless backless adhesive bra in nude
+IMG-0312,/products/all-in-one-sculpt-bodysuit-detachable-straps,vm-pcard__media < vm-pcard,4:5,Rabbit Bunny Ups Breast Lift Tape | Reusable
+IMG-0313,/products/all-in-one-sculpt-bodysuit-detachable-straps,vm-pcard__media < vm-pcard,3:4,Reusable no-glue nip covers
+IMG-0314,/products/all-in-one-sculpt-bodysuit-detachable-straps,vm-pcard__media < vm-pcard,4:5,Model in an open white shirt with boob tape lift under a plunging neckline
+VID-0321,/products/bridal-confidence-kit,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0322,/products/bridal-confidence-kit,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0323,/products/bridal-confidence-kit,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0324,/products/bridal-confidence-kit,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0325,/products/bridal-confidence-kit,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0326,/products/bridal-confidence-kit,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0327,/products/bridal-confidence-kit,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0328,/products/bridal-confidence-kit,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0329,/products/bridal-confidence-kit,vm-pvideo__frame < vm-pvideo__media < vm-container,9:16 video,"👰💖 Everything a Bride Needs, All in One Kit"
+IMG-0330,/products/bridal-confidence-kit,vm-gallery__thumb < vm-gallery__thumbs < vm-gallery,3:4,The four kit pieces beside a model wearing the black bodysuit
+IMG-0342,/products/bridal-confidence-kit,vm-gallery__slide < vm-gallery__main < vm-gallery__stage,4:5,The four kit pieces beside a model wearing the black bodysuit
+IMG-0365,/products/bridal-confidence-kit,vm-pcard__media < vm-pcard,4:5,Woman wearing the Velomora strapless backless adhesive bra in nude
+IMG-0366,/products/bridal-confidence-kit,vm-pcard__media < vm-pcard,4:5,Rabbit Bunny Ups Breast Lift Tape | Reusable
+IMG-0367,/products/bridal-confidence-kit,vm-pcard__media < vm-pcard,3:4,Reusable no-glue nip covers
+IMG-0368,/products/bridal-confidence-kit,vm-pcard__media < vm-pcard,4:5,Model in an open white shirt with boob tape lift under a plunging neckline
+IMG-0375,/products/shapewear-kit-bundle,vm-gallery__thumb < vm-gallery__thumbs < vm-gallery,3:4,Model in the black bodysuit holding a pair of nipple covers
+IMG-0382,/products/shapewear-kit-bundle,vm-gallery__slide < vm-gallery__main < vm-gallery__stage,4:5,Model in the black bodysuit holding a pair of nipple covers
+IMG-0391,/products/shapewear-kit-bundle,vm-pcard__media < vm-pcard,4:5,Woman wearing the Velomora strapless backless adhesive bra in nude
+IMG-0392,/products/shapewear-kit-bundle,vm-pcard__media < vm-pcard,4:5,Rabbit Bunny Ups Breast Lift Tape | Reusable
+IMG-0393,/products/shapewear-kit-bundle,vm-pcard__media < vm-pcard,3:4,Reusable no-glue nip covers
+IMG-0394,/products/shapewear-kit-bundle,vm-pcard__media < vm-pcard,4:5,Model in an open white shirt with boob tape lift under a plunging neckline
+VID-0401,/products/butterfly-lace-up-stick-on-bra,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0402,/products/butterfly-lace-up-stick-on-bra,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0403,/products/butterfly-lace-up-stick-on-bra,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0404,/products/butterfly-lace-up-stick-on-bra,vm-pvideo__frame < vm-pvideo__media < vm-container,9:16 video,Your Lift. Your Way.
+IMG-0405,/products/butterfly-lace-up-stick-on-bra,vm-gallery__thumb < vm-gallery__thumbs < vm-gallery,3:4,"Model wearing the black butterfly stick-on bra, holding the ends of the lace-up cord"
+IMG-0412,/products/butterfly-lace-up-stick-on-bra,vm-gallery__slide < vm-gallery__main < vm-gallery__stage,4:5,"Model wearing the black butterfly stick-on bra, holding the ends of the lace-up cord"
+IMG-0425,/products/butterfly-lace-up-stick-on-bra,vm-pcard__media < vm-pcard,4:5,Woman wearing the Velomora strapless backless adhesive bra in nude
+IMG-0426,/products/butterfly-lace-up-stick-on-bra,vm-pcard__media < vm-pcard,4:5,Rabbit Bunny Ups Breast Lift Tape | Reusable
+IMG-0427,/products/butterfly-lace-up-stick-on-bra,vm-pcard__media < vm-pcard,3:4,Reusable no-glue nip covers
+IMG-0428,/products/butterfly-lace-up-stick-on-bra,vm-pcard__media < vm-pcard,4:5,Model in an open white shirt with boob tape lift under a plunging neckline
+VID-0435,/products/womens-tummy-butt-lifting-bodysuit,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0436,/products/womens-tummy-butt-lifting-bodysuit,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0437,/products/womens-tummy-butt-lifting-bodysuit,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0438,/products/womens-tummy-butt-lifting-bodysuit,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0439,/products/womens-tummy-butt-lifting-bodysuit,vm-reel < vm-videos__track < vm-videos,9:16 video,
+VID-0440,/products/womens-tummy-butt-lifting-bodysuit,vm-pvideo__frame < vm-pvideo__media < vm-container,9:16 video,Second-Skin Comfort. Effortless Sculpting.
+IMG-0441,/products/womens-tummy-butt-lifting-bodysuit,vm-gallery__thumb < vm-gallery__thumbs < vm-gallery,3:4,"Model in the beige shapewear bodysuit, side view"
+IMG-0447,/products/womens-tummy-butt-lifting-bodysuit,vm-gallery__slide < vm-gallery__main < vm-gallery__stage,4:5,"Model in the beige shapewear bodysuit, side view"
+IMG-0461,/products/womens-tummy-butt-lifting-bodysuit,vm-pcard__media < vm-pcard,4:5,Woman wearing the Velomora strapless backless adhesive bra in nude
+IMG-0462,/products/womens-tummy-butt-lifting-bodysuit,vm-pcard__media < vm-pcard,4:5,Rabbit Bunny Ups Breast Lift Tape | Reusable
+IMG-0463,/products/womens-tummy-butt-lifting-bodysuit,vm-pcard__media < vm-pcard,3:4,Reusable no-glue nip covers
+IMG-0464,/products/womens-tummy-butt-lifting-bodysuit,vm-pcard__media < vm-pcard,4:5,Model in an open white shirt with boob tape lift under a plunging neckline
+IMG-0471,/products/women-body-shaper-camisole,vm-gallery__thumb < vm-gallery__thumbs < vm-gallery,3:4,"Velomora High-Waisted Thigh Shaper Shorts for Women – Seamless Tummy, Waist, Hip & Thigh Control"
+IMG-0475,/products/women-body-shaper-camisole,vm-gallery__slide < vm-gallery__main < vm-gallery__stage,4:5,"Velomora High-Waisted Thigh Shaper Shorts for Women – Seamless Tummy, Waist, Hip & Thigh Control"
+IMG-0481,/products/women-body-shaper-camisole,vm-pcard__media < vm-pcard,4:5,Woman wearing the Velomora strapless backless adhesive bra in nude
+IMG-0482,/products/women-body-shaper-camisole,vm-pcard__media < vm-pcard,4:5,Rabbit Bunny Ups Breast Lift Tape | Reusable
+IMG-0483,/products/women-body-shaper-camisole,vm-pcard__media < vm-pcard,3:4,Reusable no-glue nip covers
+IMG-0484,/products/women-body-shaper-camisole,vm-pcard__media < vm-pcard,4:5,Model in an open white shirt with boob tape lift under a plunging neckline
+IMG-0491,/products/one-seam-shaping-fleece-legging-brown-color,vm-gallery__thumb < vm-gallery__thumbs < vm-gallery,3:4,Velomora One-Seam Shaping Fleece Fur Legging
+IMG-0495,/products/one-seam-shaping-fleece-legging-brown-color,vm-gallery__slide < vm-gallery__main < vm-gallery__stage,1:1,Velomora One-Seam Shaping Fleece Fur Legging
+IMG-0505,/products/one-seam-shaping-fleece-legging-brown-color,jdgm-rev__pic-link < jdgm-rev__pics < jdgm-rev__content,4:5,Tara Dubey review photo
+IMG-0506,/products/one-seam-shaping-fleece-legging-brown-color,jdgm-rev__pic-link < jdgm-rev__pics < jdgm-rev__content,4:5,Anjali Malhotra review photo
+IMG-0507,/products/one-seam-shaping-fleece-legging-brown-color,jdgm-rev__pic-link < jdgm-rev__pics < jdgm-rev__content,4:5,Nitika Patil review photo
+IMG-0508,/products/one-seam-shaping-fleece-legging-brown-color,jdgm-rev__pic-link < jdgm-rev__pics < jdgm-rev__content,4:5,Kareena Thakur review photo
+IMG-0509,/products/one-seam-shaping-fleece-legging-brown-color,jdgm-rev__pic-link < jdgm-rev__pics < jdgm-rev__content,4:5,Aishwarya Luthra review photo
+IMG-0510,/products/one-seam-shaping-fleece-legging-brown-color,vm-pcard__media < vm-pcard,4:5,Woman wearing the Velomora strapless backless adhesive bra in nude
+IMG-0511,/products/one-seam-shaping-fleece-legging-brown-color,vm-pcard__media < vm-pcard,4:5,Rabbit Bunny Ups Breast Lift Tape | Reusable
+IMG-0512,/products/one-seam-shaping-fleece-legging-brown-color,vm-pcard__media < vm-pcard,3:4,Reusable no-glue nip covers
+IMG-0513,/products/one-seam-shaping-fleece-legging-brown-color,vm-pcard__media < vm-pcard,4:5,Model in an open white shirt with boob tape lift under a plunging neckline
+IMG-0528,/pages/about-velomora,vm-pcard__media < vm-pcard < vm-product-grid,4:5,"Model wearing the black butterfly stick-on bra, holding the ends of the lace-up cord"
+IMG-0529,/pages/about-velomora,vm-pcard__media < vm-pcard < vm-product-grid,4:5,"Bio-Glue Nipple Covers | Plant-Based, Non-Greasy"
+IMG-0530,/pages/about-velomora,vm-pcard__media < vm-pcard < vm-product-grid,4:5,Model in an open white shirt with boob tape lift under a plunging neckline
+IMG-0531,/pages/about-velomora,vm-pcard__media < vm-pcard < vm-product-grid,4:5,"Model in the beige sculpting bodysuit, front view"
+IMG-0539,/pages/news-articles,vm-pcard__media < vm-pcard < vm-product-grid,4:5,"Model wearing the black butterfly stick-on bra, holding the ends of the lace-up cord"
+IMG-0540,/pages/news-articles,vm-pcard__media < vm-pcard < vm-product-grid,4:5,"Bio-Glue Nipple Covers | Plant-Based, Non-Greasy"
+IMG-0541,/pages/news-articles,vm-pcard__media < vm-pcard < vm-product-grid,4:5,Model in an open white shirt with boob tape lift under a plunging neckline
+IMG-0542,/pages/news-articles,vm-pcard__media < vm-pcard < vm-product-grid,4:5,"Model in the beige sculpting bodysuit, front view"
+IMG-0575,/pages/certifications,vm-cert__media < vm-cert__panel < vm-container,0.71:1,"ISO 9001:2015 certificate issued to Velomora Ventures, certificate number UK-02-VS-03889"
+IMG-0612,/pages/reviews,vr-card < vr__grid < vr,3:4,
+IMG-0613,/pages/reviews,vr-card < vr__grid < vr,3:4,
+IMG-0614,/pages/reviews,vr-card < vr__grid < vr,3:4,
+IMG-0615,/pages/reviews,vr-card < vr__grid < vr,3:4,
+IMG-0616,/pages/reviews,vr-card < vr__grid < vr,3:4,
+IMG-0617,/pages/reviews,vr-card < vr__grid < vr,3:4,
+IMG-0618,/pages/reviews,vr-card < vr__grid < vr,3:4,
+IMG-0619,/pages/reviews,vr-card < vr__grid < vr,3:4,
+IMG-0620,/pages/reviews,vr-card < vr__grid < vr,3:4,
+IMG-0621,/pages/reviews,vr-card < vr__grid < vr,3:4,
+IMG-0622,/pages/reviews,vr-card < vr__grid < vr,3:4,
+IMG-0623,/pages/reviews,vr-card < vr__grid < vr,3:4,
+IMG-0632,/collections/breathable-breast-uplift,vm-pcard__media < vm-pcard < vm-product-grid,4:5,Woman wearing the Velomora strapless backless adhesive bra in nude
+IMG-0633,/collections/breathable-breast-uplift,vm-pcard__media < vm-pcard < vm-product-grid,4:5,Rabbit Bunny Ups Breast Lift Tape | Reusable
+IMG-0634,/collections/breathable-breast-uplift,vm-pcard__media < vm-pcard < vm-product-grid,4:5,"Model wearing the black butterfly stick-on bra, holding the ends of the lace-up cord"
+IMG-0641,/collections/medical-grade-nipple-cover,vm-pcard__media < vm-pcard < vm-product-grid,3:4,Reusable no-glue nip covers
+IMG-0642,/collections/medical-grade-nipple-cover,vm-pcard__media < vm-pcard < vm-product-grid,4:5,"Bio-Glue Nipple Covers | Plant-Based, Non-Greasy"
+IMG-0649,/collections/boob-tape,vm-pcard__media < vm-pcard < vm-product-grid,4:5,Model in an open white shirt with boob tape lift under a plunging neckline
+IMG-0650,/collections/boob-tape,vm-pcard__media < vm-pcard < vm-product-grid,4:5,Before and after on models in a black plunge dress
+IMG-0657,/collections/shapewear,vm-pcard__media < vm-pcard < vm-product-grid,4:5,"Model in the beige shapewear bodysuit, side view"
+IMG-0658,/collections/shapewear,vm-pcard__media < vm-pcard < vm-product-grid,4:5,"Model in the beige sculpting bodysuit, front view"
+IMG-0659,/collections/shapewear,vm-pcard__media < vm-pcard < vm-product-grid,4:5,"Velomora High-Waisted Thigh Shaper Shorts for Women – Seamless Tummy, Waist, Hip & Thigh Control"
+IMG-0666,/collections/velo-kit,vm-pcard__media < vm-pcard < vm-product-grid,4:5,Model in the black bodysuit holding a pair of nipple covers
+IMG-0667,/collections/velo-kit,vm-pcard__media < vm-pcard < vm-product-grid,4:5,The four kit pieces beside a model wearing the black bodysuit
+IMG-0674,/collections/new-arrival,vm-pcard__media < vm-pcard < vm-product-grid,4:5,Woman wearing the Velomora strapless backless adhesive bra in nude
+IMG-0675,/collections/new-arrival,vm-pcard__media < vm-pcard < vm-product-grid,4:5,Rabbit Bunny Ups Breast Lift Tape | Reusable
+IMG-0676,/collections/new-arrival,vm-pcard__media < vm-pcard < vm-product-grid,3:4,Reusable no-glue nip covers
+IMG-0677,/collections/new-arrival,vm-pcard__media < vm-pcard < vm-product-grid,4:5,Model in an open white shirt with boob tape lift under a plunging neckline
+IMG-0684,/collections/backless-stick-on-bras,vm-pcard__media < vm-pcard < vm-product-grid,4:5,Woman wearing the Velomora strapless backless adhesive bra in nude
+IMG-0685,/collections/backless-stick-on-bras,vm-pcard__media < vm-pcard < vm-product-grid,4:5,"Model wearing the black butterfly stick-on bra, holding the ends of the lace-up cord"
+IMG-0708,/collections/all,vm-pcard__media < vm-pcard < vm-product-grid,4:5,"Model wearing the black butterfly stick-on bra, holding the ends of the lace-up cord"
+IMG-0709,/collections/all,vm-pcard__media < vm-pcard < vm-product-grid,4:5,"Bio-Glue Nipple Covers | Plant-Based, Non-Greasy"
+IMG-0710,/collections/all,vm-pcard__media < vm-pcard < vm-product-grid,4:5,Model in an open white shirt with boob tape lift under a plunging neckline
+IMG-0711,/collections/all,vm-pcard__media < vm-pcard < vm-product-grid,4:5,"Model in the beige sculpting bodysuit, front view"
+IMG-0712,/collections/all,vm-pcard__media < vm-pcard < vm-product-grid,4:5,Before and after on models in a black plunge dress
+IMG-0713,/collections/all,vm-pcard__media < vm-pcard < vm-product-grid,4:5,Rabbit Bunny Ups Breast Lift Tape | Reusable
+IMG-0714,/collections/all,vm-pcard__media < vm-pcard < vm-product-grid,3:4,Reusable no-glue nip covers
+IMG-0715,/collections/all,vm-pcard__media < vm-pcard < vm-product-grid,4:5,Woman wearing the Velomora strapless backless adhesive bra in nude
+IMG-0716,/collections/all,vm-pcard__media < vm-pcard < vm-product-grid,4:5,The four kit pieces beside a model wearing the black bodysuit
+IMG-0717,/collections/all,vm-pcard__media < vm-pcard < vm-product-grid,4:5,Model in the black bodysuit holding a pair of nipple covers
+IMG-0718,/collections/all,vm-pcard__media < vm-pcard < vm-product-grid,4:5,"Velomora High-Waisted Thigh Shaper Shorts for Women – Seamless Tummy, Waist, Hip & Thigh Control"
+IMG-0719,/collections/all,vm-pcard__media < vm-pcard < vm-product-grid,1:1,Velomora One-Seam Shaping Fleece Fur Legging
+IMG-0720,/collections/all,vm-pcard__media < vm-pcard < vm-product-grid,4:5,"Model in the beige shapewear bodysuit, side view"

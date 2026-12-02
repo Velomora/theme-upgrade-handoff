@@ -1,0 +1,377 @@
+"""Build the Velomora skeleton site from the live server HTML in raw/.
+Content stays exactly the live content; only images become labelled placeholders and
+the page is wrapped with the new design layer (assets/css/skeleton.css).
+Run (needs lxml, so no -I):  python -X utf8 build.py
+"""
+import csv, json, os, re, sys, urllib.parse, html as htmllib
+from lxml import html as H, etree
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RAW = os.path.join(HERE, "raw")
+SITE = os.path.join(os.path.dirname(HERE), "site")
+sys.path.insert(0, HERE)
+
+TONES = ["#E7E3DE", "#DEDAD4", "#ECE9E4", "#D9D3CC", "#E9E5E0", "#E1DCD6"]
+KEEP_ASSET_DIR = os.path.join(SITE, "assets", "svg")
+KEEP_ASSETS = set(os.listdir(KEEP_ASSET_DIR)) if os.path.isdir(KEEP_ASSET_DIR) else set()
+
+SLOTS = []          # image table rows
+_counter = {"n": 0}
+
+
+def slug(path):
+    p = path.strip("/") or "home"
+    p = re.sub(r"[^A-Za-z0-9._-]+", "__", p)
+    return p + ".html"
+
+
+def out_path(url):
+    """live url -> (file under site/, skeleton href)"""
+    base = url.split("?")[0]
+    q = url.split("?", 1)[1] if "?" in url else ""
+    if base == "/":
+        return "index.html", "/"
+    if base == "/blogs/journal" and q.startswith("page="):
+        n = q.split("=")[1]
+        return f"blogs/journal-page-{n}.html", f"/blogs/journal-page-{n}"
+    return base.strip("/") + ".html", base
+
+
+def placeholder_uri(w, h, label, tone_i, kind="img"):
+    vw = 600
+    vh = max(120, int(round(vw * h / w)))
+    tone = TONES[tone_i % len(TONES)]
+    lab = (label or "").replace("&", "and")
+    lab = lab[:58] + ("..." if len(lab) > 58 else "")
+    lab = lab.replace("<", "").replace(">", "")
+    cx, cy = vw / 2, vh / 2 - 6
+    if kind == "video":
+        icon = (f'<circle cx="{cx}" cy="{cy}" r="34" fill="none" stroke="#8a837b" stroke-width="2.5"/>'
+                f'<path d="M{cx-9} {cy-16} L{cx+17} {cy} L{cx-9} {cy+16} Z" fill="#8a837b"/>')
+    else:
+        icon = (f'<rect x="{cx-26}" y="{cy-20}" width="52" height="40" rx="6" fill="none" stroke="#8a837b" stroke-width="2.5"/>'
+                f'<circle cx="{cx-9}" cy="{cy-6}" r="5" fill="#8a837b"/>'
+                f'<path d="M{cx-22} {cy+16} L{cx-4} {cy+2} L{cx+6} {cy+10} L{cx+14} {cy+2} L{cx+22} {cy+12}" fill="none" stroke="#8a837b" stroke-width="2.5" stroke-linejoin="round"/>')
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {vw} {vh}" preserveAspectRatio="xMidYMid slice">'
+           f'<rect width="{vw}" height="{vh}" fill="{tone}"/>{icon}'
+           f'<text x="{cx}" y="{cy+58}" text-anchor="middle" font-family="Hanken Grotesk,Segoe UI,Arial,sans-serif" '
+           f'font-size="19" fill="#6b655f">{lab}</text></svg>')
+    return "data:image/svg+xml;utf8," + urllib.parse.quote(svg, safe="/:=, ")
+
+
+def ratio_text(w, h):
+    r = w / h
+    for (x, y) in ((1, 1), (4, 5), (3, 4), (2, 3), (3, 2), (4, 3), (16, 9), (9, 16), (3, 1), (2, 1), (5, 4), (1, 2), (3, 5), (5, 3)):
+        if abs(r - x / y) < 0.05 * (x / y):
+            return f"{x}:{y}"
+    return f"{r:.2f}:1"
+
+
+def px(v, default):
+    try:
+        return float(re.sub(r"[^0-9.]", "", v or "")) or default
+    except Exception:
+        return default
+
+
+def context_of(el):
+    """short description of where an image sits (for the image table)"""
+    chain = []
+    p = el.getparent()
+    while p is not None and len(chain) < 3:
+        c = (p.get("class") or "").split()
+        if c:
+            chain.append(c[0])
+        p = p.getparent()
+    return " < ".join(chain)
+
+
+def fix_img(img, page_key):
+    src = img.get("src") or img.get("data-src") or ""
+    name = os.path.basename(src.split("?")[0])
+    if "/t/62/assets/" in src and name in KEEP_ASSETS:
+        img.set("src", "/assets/svg/" + name)
+        for a in ("srcset", "sizes", "loading", "fetchpriority"):
+            img.attrib.pop(a, None)
+        return
+    w = px(img.get("width"), 0)
+    h = px(img.get("height"), 0)
+    m = re.search(r"[?&]width=(\d+)", src)
+    if not w and m:
+        w = float(m.group(1))
+    if not (w and h):
+        cls = " ".join(img.xpath("ancestor-or-self::*/@class"))
+        if "vm-hero__chip" in cls:
+            w, h = 60, 60
+        elif "vm-logostrip" in cls:
+            w, h = 120, 40
+        elif "vm-sticky-atc" in cls:
+            w, h = 88, 88
+        else:
+            w, h = 800, 1000
+    _counter["n"] += 1
+    n = _counter["n"]
+    alt = (img.get("alt") or "").strip()
+    rt = ratio_text(w, h)
+    sid = f"IMG-{n:04d}"
+    label = f"{rt} · {alt}" if alt else rt
+    SLOTS.append({"id": sid, "page": page_key, "where": context_of(img), "ratio": rt, "alt": alt})
+    img.set("src", placeholder_uri(w, h, label, n))
+    img.set("width", str(int(w)))
+    img.set("height", str(int(h)))
+    img.set("data-slot", sid)
+    for a in ("srcset", "sizes", "loading", "fetchpriority", "data-src", "data-srcset"):
+        img.attrib.pop(a, None)
+
+
+def fix_video(v, page_key):
+    poster = v.get("poster") or ""
+    w, h = 9, 16
+    _counter["n"] += 1
+    n = _counter["n"]
+    sid = f"VID-{n:04d}"
+    SLOTS.append({"id": sid, "page": page_key, "where": context_of(v), "ratio": "9:16 video", "alt": v.get("aria-label") or ""})
+    img = etree.Element("img")
+    img.set("src", placeholder_uri(w, h, "video · poster + clip", n, kind="video"))
+    img.set("alt", v.get("aria-label") or "video placeholder")
+    img.set("data-slot", sid)
+    img.set("class", (v.get("class") or "") + " vm-ph-video")
+    par = v.getparent()
+    # keep tail text
+    img.tail = v.tail
+    par.replace(v, img)
+
+
+def clean_href(a):
+    href = a.get("href")
+    if not href:
+        return
+    href = href.replace("https://velomora.com", "").replace("//velomora.com", "")
+    if href.startswith("https://account.velomora.com") or "customer_authentication" in href or "shopify.com/" in href and "velomora" not in href:
+        href = "#"
+    if href == "":
+        href = "/"
+    # Shopify section-rendering and search suggest not needed
+    m = re.match(r"^(/blogs/journal)\?page=(\d+)$", href)
+    if m:
+        href = f"/blogs/journal-page-{m.group(2)}"
+    a.set("href", href)
+
+
+
+# ---- ENHANCE-PATCH: product data, swatches, hover photo, mega tiles, hero video ----
+PRODUCTS = {}
+try:
+    for _x in json.load(open(os.path.join(HERE, "products.json"), encoding="utf8"))["products"]:
+        PRODUCTS[_x["handle"]] = {
+            "title": _x["title"],
+            "options": [{"name": o["name"].strip(), "values": [v.strip() for v in o["values"]]} for o in _x["options"]],
+        }
+except Exception:
+    pass
+OPTS_JSON = json.dumps({h: {"options": v["options"]} for h, v in PRODUCTS.items()}, ensure_ascii=False).replace("</", "<\\/")
+
+SWATCH = [("black", "#1f1d1b"), ("brown", "#7a5240"), ("caramel", "#b07c55"), ("beige", "#dcc6ab"), ("nude", "#e3c4a8"),
+          ("skin", "#e0b99a"), ("white", "#f3f0ec"), ("grey", "#9a948d"), ("gray", "#9a948d")]
+
+
+def swatch_hex(name):
+    n = name.lower()
+    for k, v in SWATCH:
+        if k in n:
+            return v
+    return "#cfc9c2"
+
+
+def mk_img(w, h, label, page_key, where, kind="img", record=True):
+    _counter["n"] += 1
+    n = _counter["n"]
+    sid = ("VID-" if kind == "video" else "IMG-") + f"{n:04d}"
+    if record:
+        SLOTS.append({"id": sid, "page": page_key, "where": where, "ratio": ratio_text(w, h), "alt": label})
+    im = etree.Element("img")
+    im.set("src", placeholder_uri(w, h, f"{ratio_text(w, h)} · {label}", n, kind=kind))
+    im.set("alt", label)
+    im.set("width", str(int(w)))
+    im.set("height", str(int(h)))
+    im.set("data-slot", sid)
+    return im
+
+
+def has_cls(tok):
+    return f'contains(concat(" ", normalize-space(@class), " "), " {tok} ")'
+
+
+def enhance(body, page_key):
+    # 1. product cards: hover photo + colour dots
+    for card in body.xpath(f".//div[{has_cls('vm-pcard')}]"):
+        a = card.xpath(f'.//div[{has_cls("vm-pcard__media")}]//a')
+        if a:
+            first = a[0].xpath(".//img")
+            if first:
+                hov = mk_img(800, 1000, "Second photo, shows on hover", page_key, "vm-pcard__media")
+                hov.set("class", "sk-hover")
+                first[0].addnext(hov)
+        link = card.xpath('.//a[contains(@href,"/products/")]')
+        h = link[0].get("href").split("/products/")[-1].split("?")[0] if link else ""
+        prod = PRODUCTS.get(h)
+        if prod:
+            cols = [o for o in prod["options"] if o["name"].lower().startswith(("color", "colour", "shade"))]
+            if cols and len(cols[0]["values"]) > 1:
+                sw = etree.Element("div")
+                sw.set("class", "sk-swatches")
+                for v in cols[0]["values"][:6]:
+                    sp = etree.SubElement(sw, "span")
+                    sp.set("style", f"background:{swatch_hex(v)}")
+                    sp.set("title", v)
+                rating = card.xpath(f"./span[{has_cls('vm-rating')}]")
+                if rating:
+                    rating[0].addprevious(sw)
+                else:
+                    card.append(sw)
+    # 2. mega menu: photo tile next to the links
+    for panel in body.xpath(f".//div[{has_cls('vm-header__panel')}]"):
+        links = panel.xpath("./a")
+        if len(links) < 2:
+            continue
+        first = links[0]
+        tile = etree.Element("a")
+        tile.set("class", "sk-mega__tile")
+        tile.set("href", first.get("href") or "#")
+        tile.append(mk_img(800, 1000, first.text_content().strip(), page_key, "header mega menu", record=(page_key == "/")))
+        cap = etree.SubElement(tile, "span")
+        cap.text = first.text_content().strip()
+        panel.append(tile)
+        panel.set("class", (panel.get("class") or "") + " sk-mega")
+    # 3. hero: video loop slot + pause button
+    for media in body.xpath(f".//div[{has_cls('vm-hero__media')}]"):
+        poster = placeholder_uri(1600, 900, "hero loop video · 16:9 desktop + 9:16 phone · 8 to 10 s · muted", 3, kind="video")
+        src_tag = '<source src="/assets/video/hero-loop.mp4" type="video/mp4">' if os.path.exists(os.path.join(SITE, "assets", "video", "hero-loop.mp4")) else ""
+        html_str = ('<div class="sk-hero-vid"><video class="sk-hero-video" autoplay muted loop playsinline preload="metadata" poster="' + poster + '">'
+                    + src_tag + '</video>'
+                    '<button type="button" class="sk-hero-pause" aria-label="Pause video"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg></button></div>')
+        frag = H.fromstring(html_str)
+        media.append(frag)
+        if page_key == "/":
+            _counter["n"] += 1
+            SLOTS.append({"id": f"VID-{_counter['n']:04d}", "page": page_key, "where": "hero background loop", "ratio": "16:9 + 9:16", "alt": "muted loop, 8 to 10 seconds"})
+
+
+
+def transform(raw_html, page_key):
+    doc = H.fromstring(raw_html)
+    title = (doc.findtext(".//title") or "Velomora").strip()
+    mdesc = doc.xpath('//meta[@name="description"]/@content')
+    mdesc = mdesc[0] if mdesc else ""
+    body = doc.xpath("//body")[0]
+    for bad in body.xpath(".//script|.//noscript|.//iframe|.//style|.//link|.//object|.//embed"):
+        if bad.tag == "style" and bad.xpath("ancestor::main") and "jdgm" not in (bad.text or ""):
+            continue
+        bad.getparent().remove(bad)
+    # Dawn accessibility message list at the end of body
+    for ul in body.xpath("./ul[contains(., 'full page refresh')]"):
+        body.remove(ul)
+    for el in body.xpath('.//*[contains(@class,"shopify-section-group-footer-group") and contains(@id,"gift_box")]'):
+        el.getparent().remove(el)
+    for v in body.xpath(".//video"):
+        fix_video(v, page_key)
+    for src_el in body.xpath(".//source"):
+        par = src_el.getparent()
+        idx = par.index(src_el)
+        for k, ch in enumerate(list(src_el)):
+            par.insert(idx + 1 + k, ch)
+        if src_el.tail and src_el.tail.strip():
+            par.insert(idx + 1, etree.Comment(""))
+        par.remove(src_el)
+    for img in body.xpath(".//img"):
+        fix_img(img, page_key)
+    for a in body.xpath(".//a"):
+        clean_href(a)
+    for f in body.xpath(".//form"):
+        act = f.get("action") or ""
+        f.set("action", act.replace("https://velomora.com", ""))
+    enhance(body, page_key)
+    for box in body.xpath('.//form[contains(@class,"vm-sr-checkout")]//div[contains(@class,"shiprocket-headless")]'):
+        frag = H.fromstring('<div><button type="submit" class="vm-btn vm-btn--primary vm-buynow"><span>BUY NOW</span>'
+                            '<span class="vm-buynow__pay"><img src="/assets/svg/velomora-pay-gpay.svg" alt="GPay">'
+                            '<img src="/assets/svg/velomora-pay-phonepe.png" alt="PhonePe">'
+                            '<img src="/assets/svg/velomora-pay-paytm.png" alt="Paytm"></span></button>'
+                            '<div class="vm-buynow__by">Powered by Shiprocket</div></div>')
+        par = box.getparent()
+        for ch in list(frag):
+            par.insert(par.index(box), ch)
+        par.remove(box)
+    inner = "".join(H.tostring(ch, encoding="unicode") for ch in body)
+    inner = inner.replace("https://velomora.com/", "/").replace("//velomora.com/", "/")
+    bodycls = body.get("class") or "vm"
+    return title, mdesc, bodycls, inner
+
+
+SHELL = """<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="icon" href="/assets/svg/velomora-logo-footer.svg">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/velomora.css">
+<link rel="stylesheet" href="/assets/css/component-cart-items.css">
+<link rel="stylesheet" href="/assets/css/component-predictive-search.css">
+<link rel="stylesheet" href="/assets/css/skims.css?v={ver}">
+</head>
+<body class="{bodycls} sk">
+{inner}
+<div class="sk-note" aria-hidden="true">Design skeleton · same content as the live site · images are placeholders</div>
+<script>
+window.vmMoneyFormat = "₹{{amount}}";
+window.vmStrings = {{ addedToBag: "Added to bag", cartError: "Something went wrong", addToCartPrice: "Add to cart · [price]", soldOut: "Sold out", percentOff: "[pct]% off", searchAll: "See all results for “[q]”", searchNone: "No products for “[q]”. Search everything" }};
+window.shopUrl = location.origin;
+window.routes = {{ cart_add_url: '/cart/add', cart_change_url: '/cart/change', cart_update_url: '/cart/update', cart_url: '/cart', predictive_search_url: '/search/suggest' }};
+</script>
+<script>window.skOptions = {opts};</script>
+<script src="/assets/js/velomora.js"></script>
+<script src="/assets/js/skeleton.js?v={ver}"></script>
+<script src="/assets/js/sk-enhance.js?v={ver}"></script>
+</body>
+</html>
+"""
+
+
+def all_urls():
+    import fetch
+    return [u for u in fetch.url_list() if not u.startswith("/products.json")]
+
+
+def main():
+    ver = str(int(max(os.path.getmtime(os.path.join(SITE, "assets", p)) for p in ("css/skims.css", "js/skeleton.js", "js/sk-enhance.js"))))
+    only = sys.argv[1:] or None
+    built = 0
+    for u in all_urls():
+        fn = os.path.join(RAW, slug(u.replace("?", "_")))
+        if not os.path.exists(fn):
+            continue
+        outf, _ = out_path(u)
+        if only and not any(o in u for o in only):
+            continue
+        raw = open(fn, encoding="utf8").read()
+        title, desc, bodycls, inner = transform(raw, u)
+        html = SHELL.format(title=htmllib.escape(title),
+                            desc=desc.replace('"', "&quot;"), bodycls=bodycls, inner=inner, ver=ver, opts=OPTS_JSON)
+        dest = os.path.join(SITE, outf)
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        open(dest, "w", encoding="utf8").write(html)
+        built += 1
+    with open(os.path.join(HERE, "image_slots.csv"), "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.DictWriter(f, fieldnames=["id", "page", "where", "ratio", "alt"])
+        w.writeheader()
+        w.writerows(SLOTS)
+    print("built", built, "pages;", len(SLOTS), "image slots")
+
+
+if __name__ == "__main__":
+    main()

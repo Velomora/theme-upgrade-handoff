@@ -1,0 +1,175 @@
+/* Product cards, quick shop and cart drawer extras (all pages).
+   Every card photo is 4:5 and the card frame is 4:5, so nothing is ever cut. The first photo is a standing model;
+   the rest slide in with a swipe (phones, trackpads) or the thin arrows. Colour dots are real buttons. */
+
+/* ---------- frame ---------- */
+body.sk .vm-pcard__media{aspect-ratio:4/5;background:#e9e3d9;overflow:hidden}
+body.sk .vm-pcard__media[data-sk-cs]{position:relative}
+body.sk .sk-cs__track{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x pan-y}
+body.sk .sk-cs__track::-webkit-scrollbar{display:none}
+body.sk .vm-pcard__media .sk-cs__slide{flex:0 0 100%;display:block;height:100%;position:relative;scroll-snap-align:start;scroll-snap-stop:always}
+body.sk .vm-pcard__media .sk-cs__slide img{display:block;width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 50%}
+body.sk .vm-pcard:hover .vm-pcard__media .sk-cs__slide img{opacity:1}
+@media (prefers-reduced-motion:reduce){body.sk .sk-cs__track{scroll-behavior:auto}}
+
+/* ---------- minimal arrows ---------- */
+body.sk .sk-cs__btn{position:absolute;top:50%;z-index:3;display:grid;place-items:center;width:34px;height:64px;margin:-32px 0 0;padding:0;border:0;background:none;color:#fff;cursor:pointer;opacity:0;transition:opacity .2s ease;-webkit-tap-highlight-color:transparent}
+body.sk .sk-cs__prev{left:0}
+body.sk .sk-cs__next{right:0}
+body.sk .sk-cs__btn svg{width:13px;height:26px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px rgba(30,28,27,.55))}
+@media (hover:hover){body.sk .vm-pcard__media:hover .sk-cs__btn,body.sk .sk-cs__btn:focus-visible{opacity:.95}}
+@media (hover:none){body.sk .sk-cs__btn{opacity:.78}}
+body.sk .sk-cs__btn:active{opacity:1}
+/* a thin progress line under the photo (which photo of how many) */
+body.sk .vm-pcard__media[data-sk-cs]::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:var(--sk-cs-w,0);background:rgba(255,255,255,.9);transform:translateX(var(--sk-cs-x,0));pointer-events:none;z-index:2;transition:transform .25s ease}
+
+/* ---------- colour dots ---------- */
+body.sk .sk-swatches{display:flex;align-items:center;gap:9px;margin:0}
+body.sk .sk-sw{position:relative;flex:none;width:15px;height:15px;padding:0;margin:0;border:1px solid rgba(30,28,27,.22);border-radius:50%;cursor:pointer;-webkit-appearance:none;appearance:none;transition:box-shadow .15s}
+body.sk .sk-sw::before{content:"";position:absolute;inset:-7px}
+body.sk .sk-sw.is-on{box-shadow:0 0 0 2px var(--pearl,#faf8f4),0 0 0 3px #1f1d1b}
+body.sk .sk-sw:hover:not(.is-on){box-shadow:0 0 0 2px var(--pearl,#faf8f4),0 0 0 3px rgba(31,29,27,.35)}
+body.sk .sk-sw:focus-visible{outline:2px solid #6a1228;outline-offset:3px}
+body.sk .sk-sw__name{margin-left:2px;font:500 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#6b6366;white-space:nowrap}
+
+/* ---------- quick shop (centred on wide screens, a bottom sheet on phones) ---------- */
+body.sk .sk-qs{position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+body.sk .sk-qs__overlay{position:absolute;inset:0;border:0;padding:0;background:rgba(30,28,27,.5);cursor:pointer;animation:sk-qs-fade .2s ease}
+body.sk .sk-qs__panel{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:0 36px;width:min(780px,100%);max-height:calc(100vh - 40px);overflow:auto;background:var(--pearl,#faf8f4);padding:28px;box-sizing:border-box;animation:sk-qs-pop .26s cubic-bezier(.2,.7,.1,1)}
+body.sk .sk-qs__x{position:absolute;top:10px;right:12px;z-index:2;width:36px;height:36px;border:0;background:none;font:300 28px/1 Inter,sans-serif;color:#2a2829;cursor:pointer}
+body.sk .sk-qs__media{grid-row:1/span 3;aspect-ratio:4/5;background:#e9e3d9;overflow:hidden;align-self:start}
+body.sk .sk-qs__media img{display:block;width:100%;height:100%;object-fit:cover}
+body.sk .sk-qs__head{padding-right:34px}
+body.sk .sk-qs__name{margin:0;font:700 15px/1.35 Inter,system-ui,sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#2a2829}
+body.sk .sk-qs__price{margin:8px 0 0;font:500 15px/1 Inter,sans-serif;color:#2a2829}
+body.sk .sk-qs__price s{margin-left:8px;color:#8a8083;font-weight:400}
+body.sk .sk-qs__opts{display:grid;gap:20px;margin:22px 0 0;align-content:start}
+body.sk .sk-qs__lab{display:flex;align-items:baseline;gap:8px;margin:0 0 9px;font:600 11px/1.2 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#2a2829}
+body.sk .sk-qs__lab b{font-weight:500;letter-spacing:.04em;text-transform:none;color:#6b6366}
+body.sk .sk-qs__chips{display:flex;flex-wrap:wrap;gap:8px;max-height:176px;overflow:auto;padding:3px 3px 3px 0}
+body.sk .sk-qs__chip{min-width:46px;height:42px;padding:0 14px;border:1px solid #cfc6ba;background:transparent;font:500 13px/1 Inter,sans-serif;color:#2a2829;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+body.sk .sk-qs__chip:hover{border-color:#2a2829}
+body.sk .sk-qs__chip.is-on{background:#2a2829;border-color:#2a2829;color:#fff}
+body.sk .sk-qs__chip--c{width:34px;min-width:34px;height:34px;padding:0;border-radius:50%;border:1px solid rgba(30,28,27,.25)}
+body.sk .sk-qs__chip--c.is-on{background-clip:padding-box;box-shadow:0 0 0 2px var(--pearl,#faf8f4),0 0 0 3px #1f1d1b;border-color:rgba(30,28,27,.25)}
+body.sk .sk-qs__foot{margin-top:26px;display:grid;gap:12px;align-content:end}
+body.sk .sk-qs__add{height:54px;border:0;background:#2a2829;color:#fff;font:600 12px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background .15s,opacity .15s}
+body.sk .sk-qs__add[disabled]{background:#cfc6ba;color:#fff;cursor:not-allowed}
+body.sk .sk-qs__add:not([disabled]):hover{background:#000}
+body.sk .sk-qs__more{justify-self:start;font:500 13px/1.2 Inter,sans-serif;color:#2a2829;text-decoration:underline;text-underline-offset:3px}
+@keyframes sk-qs-fade{from{opacity:0}to{opacity:1}}
+@keyframes sk-qs-pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (max-width:749px){
+  body.sk .sk-qs{align-items:flex-end;padding:0}
+  body.sk .sk-qs__panel{width:100%;max-height:90vh;grid-template-columns:92px minmax(0,1fr);gap:0 16px;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));animation:sk-qs-up .28s cubic-bezier(.2,.7,.1,1)}
+  body.sk .sk-qs__media{grid-row:1}
+  body.sk .sk-qs__opts,body.sk .sk-qs__foot{grid-column:1/-1}
+  body.sk .sk-qs__opts{margin-top:18px}
+  body.sk .sk-qs__x{top:6px;right:8px}
+  @keyframes sk-qs-up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+}
+
+/* ---------- cart drawer: items, recommendations, checkout ---------- */
+body.sk .vm-drawer__items{display:flex;flex-direction:column;overflow-y:auto}
+body.sk .vm-drawer__item{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line,#e2dacf)}
+body.sk .vm-drawer__item>img{display:block;width:76px;height:95px;object-fit:cover;background:#e9e3d9;border-radius:0}
+body.sk .vm-drawer__itemname{font:600 12.5px/1.35 Inter,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#2a2829;text-decoration:none}
+body.sk .vm-drawer__itemmeta{margin-top:4px;font-size:12.5px;color:#6b6366}
+body.sk .vm-drawer__linetotal{font:500 13.5px/1.2 Inter,sans-serif;color:#2a2829}
+body.sk .vm-drawer__empty.sk-empty{display:grid;justify-items:center;gap:10px;padding:34px 16px 22px;text-align:center}
+body.sk .sk-empty__t{font:700 22px/1.1 "Barlow Condensed","Oswald",Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#2a2829}
+body.sk .sk-empty__p{margin:0;font-size:14px;line-height:1.5;color:#6b6366;max-width:30ch}
+body.sk .sk-empty__a{margin-top:6px;display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 26px;background:#2a2829;color:#fff;text-decoration:none;font:600 11px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+body.sk .sk-recs{margin:auto 0 0;padding:22px 0 8px}
+body.sk .sk-recs__t{margin:0 0 4px;font:600 11px/1.2 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#6a1228}
+body.sk .sk-recs__s{margin:0 0 14px;font-size:13px;color:#6b6366}
+body.sk .sk-recs__row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line,#e2dacf)}
+body.sk .sk-recs__row img{display:block;width:64px;height:80px;object-fit:cover;background:#e9e3d9}
+body.sk .sk-recs__name{font:600 12px/1.35 Inter,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#2a2829;text-decoration:none;display:block}
+body.sk .sk-recs__price{margin-top:4px;font-size:13px;color:#2a2829}
+body.sk .sk-recs__price s{margin-left:6px;color:#8a8083}
+body.sk .sk-recs__add{height:36px;padding:0 16px;border:1px solid #2a2829;background:transparent;font:600 10.5px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#2a2829;cursor:pointer;transition:background .15s,color .15s}
+body.sk .sk-recs__add:hover{background:#2a2829;color:#fff}
+body.sk .vm-drawer__foot .vm-btn--accent{background:#2a2829;color:#fff;border-color:#2a2829}
+body.sk .vm-drawer__foot .vm-btn--accent[disabled]{background:#cfc6ba;border-color:#cfc6ba;color:#fff;cursor:not-allowed}
+body.sk .vm-drawer__foot .vm-btn--accent:not([disabled]):hover{background:#000;border-color:#000}
+
+/* mouse drag + small thumbs: keep the face and shoulders in view when a full-length photo is shown in a tiny square */
+body.sk .sk-cs__track.is-drag{cursor:grabbing}
+body.sk .sk-cs__slide img{-webkit-user-drag:none;user-select:none}
+body.sk .vm-fbt__item img,body.sk .vm-hero__chip img,body.sk .vm-article-shop__link img{object-fit:cover;object-position:50% 18%}
+
+/* ---------- the first colour block was cut by its scroll box: give the ring room ---------- */
+@media (min-width:990px){body.sk .vm-buy{margin-left:-8px;padding-left:8px}}
+body.sk .sk-qs__chips{padding:5px;margin:-5px}
+body.sk .vm-option__swatches{padding:4px;margin:-4px}
+
+/* ---------- cart drawer: quantity stepper and remove in the brand's own style (no browser buttons) ---------- */
+body.sk .vm-drawer__controls{display:flex;align-items:center;gap:18px;margin-top:12px}
+body.sk .vm-drawer__qty{display:inline-flex;align-items:center;height:36px;margin:0;padding:0;border:1px solid #cfc6ba;border-radius:0;background:transparent}
+body.sk .vm-drawer__qty button{display:grid;place-items:center;width:34px;height:34px;margin:0;padding:0;border:0;border-radius:0;background:none;font:300 19px/1 Inter,system-ui,sans-serif;color:#2a2829;cursor:pointer;-webkit-appearance:none;appearance:none;transition:background .15s}
+body.sk .vm-drawer__qty button:hover{background:#f1ece4}
+body.sk .vm-drawer__qty button:focus-visible{outline:2px solid #6a1228;outline-offset:-2px}
+body.sk .vm-drawer__qtynum{min-width:30px;text-align:center;font:500 13px/1 Inter,sans-serif;color:#2a2829}
+body.sk .vm-drawer__remove{padding:0;margin:0;border:0;border-radius:0;background:none;font:500 12px/1 Inter,sans-serif;letter-spacing:.02em;color:#6b6366;text-decoration:underline;text-underline-offset:3px;cursor:pointer;-webkit-appearance:none;appearance:none;transition:color .15s}
+body.sk .vm-drawer__remove:hover{color:#2a2829}
+
+/* ---------- mobile shop toolbar: one slim sticky line, so the products get the screen ---------- */
+body.sk .vm-shop__toolbar a.vm-tag--selected{background:var(--ink,#2a2829);color:#fff;border-color:var(--ink,#2a2829)}
+@media (max-width:749px){
+  body.sk .vm-shop__head{margin-bottom:10px}
+  body.sk .vm-shop__head h1{font-size:30px;margin:4px 0 6px}
+  body.sk .vm-shop__head p{margin:0 auto;font-size:12.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  body.sk .vm-shop__toolbar{flex-direction:row;align-items:center;flex-wrap:nowrap;gap:8px;padding:6px 0;margin-bottom:10px;top:var(--sk-hdr-h,56px)}
+  body.sk .vm-shop__chips{display:flex;flex-wrap:nowrap;flex:1 1 0;min-width:0;gap:8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:1px 22px 1px 1px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
+  body.sk .vm-shop__chips::-webkit-scrollbar{display:none}
+  body.sk .vm-shop__chips .vm-tag{flex:none;display:inline-flex;align-items:center;height:34px;padding:0 13px;white-space:nowrap;font-size:11.5px}
+  body.sk .vm-shop__sort{flex:none;width:106px !important}
+  body.sk .vm-shop__sort .vm-input,body.sk .vm-shop__toolbar select{height:34px;padding:0 26px 0 10px;font-size:11.5px}
+  body.sk .vm-shop__sort .vm-select-chev{right:8px}
+  body.sk .vm-shop__count{margin:0 0 10px}
+}
+
+/* ---------- cards v3: Skims geometry (measured on skims.com, 2 Dec 2026) ----------
+   photo 9:13; 4 across from 768 px (gap 1 px, 4 px from 1024 px), 2 across below, edge to edge on phones; row gap 24 px + 32 px under each card;
+   floating quick-add pill 40 px (white 50 % + blur 12 px) 12 px from the right, 8 px from the bottom; colour dots 24 px with a 4 px ring offset;
+   text block 16 px from the left: tag, name (Inter 700 14/20), prices (struck grey, then crimson), "% OFF" line; thin dark arrows 16 px at 8 px from the edges */
+body.sk .vm-product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 1px}
+@media (min-width:768px){body.sk .vm-product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1024px){body.sk .vm-product-grid{gap:24px 4px}}
+@media (max-width:749px){body.sk .vm-shop .vm-product-grid{margin-inline:calc(var(--pad,16px) * -1)}}
+body.sk .vm-pcard{grid-template-rows:auto auto auto auto auto auto;row-gap:0;padding-bottom:32px}
+body.sk .vm-pcard__media{aspect-ratio:9/13;margin:0}
+body.sk .vm-pcard__media .sk-cs__slide img{aspect-ratio:9/13;object-fit:cover;object-position:50% 50%}
+/* progress line: dark segment on a light track, on the photo's bottom edge */
+body.sk .vm-pcard__media[data-sk-cs]::before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(45,42,38,.12);pointer-events:none;z-index:2}
+body.sk .vm-pcard__media[data-sk-cs]::after{height:3px;background:#2d2a26;z-index:3}
+/* arrows: the thin long arrow of skims.com */
+body.sk .sk-cs__btn{width:32px;height:32px;margin:-16px 0 0;color:#2d2a26}
+body.sk .sk-cs__prev{left:8px}
+body.sk .sk-cs__next{right:8px}
+body.sk .sk-cs__btn svg{width:16px;height:16px;fill:currentColor;stroke:none;filter:none}
+/* quick-add pill */
+body.sk .vm-pcard__add{grid-area:1/1;align-self:end;justify-self:end;margin:0 12px 8px 0 !important;padding:4px !important;width:40px;height:40px;box-sizing:border-box;border-radius:999px;background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:1 !important;z-index:4}
+body.sk .vm-pcard__add .vm-btn{width:32px !important;min-width:32px;height:32px !important;min-height:32px !important;padding:0 !important;border:0;border-radius:999px;background:none;color:#2d2a26;font-size:0;gap:0;box-shadow:none}
+body.sk .vm-pcard__add .vm-btn:hover{background:rgba(255,255,255,.7);color:#2d2a26}
+body.sk .vm-pcard__add .vm-btn svg{width:16px;height:17px}
+/* dots */
+body.sk .sk-swatches{grid-row:2;align-self:auto;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;margin:0;padding:16px 16px 8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+body.sk .sk-swatches::-webkit-scrollbar{display:none}
+body.sk .sk-sw{width:24px;height:24px;border:0}
+body.sk .sk-sw.is-on{box-shadow:0 0 0 4px var(--pearl,#faf8f4),0 0 0 5px #2d2a26}
+body.sk .sk-sw:hover:not(.is-on){box-shadow:0 0 0 4px var(--pearl,#faf8f4),0 0 0 5px rgba(45,42,38,.35)}
+body.sk .sk-sw__name{display:none}
+/* text block */
+body.sk .vm-pcard>.vm-pcard__badge{position:static;display:block;grid-row:3;margin:0;padding:0 16px 4px}
+body.sk .vm-pcard>.vm-pcard__badge .vm-badge{display:inline;padding:0;border:0;background:none;color:#7b5e48;font:600 12px/16px Inter,system-ui,sans-serif;letter-spacing:.02em;text-transform:none}
+body.sk .vm-pcard>div:not(.vm-pcard__media):not(.vm-pcard__pricerow):not(.sk-swatches){grid-row:4;padding:0 16px}
+body.sk .vm-pcard__name{font:700 14px/20px Inter,system-ui,sans-serif;letter-spacing:.35px;text-transform:none;color:#2d2a26;margin:0}
+body.sk .vm-pcard__pricerow{grid-row:5;margin:4px 0 0;padding:0 16px}
+body.sk .vm-pcard__price{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;font:400 14px/20px Inter,system-ui,sans-serif;letter-spacing:.35px;color:#2d2a26}
+body.sk .vm-pcard__price:has(.vm-pcard__compare){color:#b6263d}
+body.sk .vm-pcard__compare{order:-1;margin:0;color:#787572;font:400 14px/20px Inter,system-ui,sans-serif;text-decoration:line-through}
+body.sk .vm-pcard__off{order:3;flex:0 0 100%;margin:4px 0 0;color:#b6263d;font:500 11px/16px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+body.sk .vm-pcard>.vm-rating{grid-row:6;margin:6px 0 0;padding:0 16px}
+body.sk .sk-swatches .sk-sw__name{display:none}

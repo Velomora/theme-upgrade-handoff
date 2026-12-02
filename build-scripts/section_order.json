@@ -1,0 +1,38 @@
+{
+ "/": [
+  "template--28114969887088__hero",
+  "template--28114969887088__new_arrivals",
+  "template--28114969887088__signature",
+  "template--28114969887088__collections",
+  "template--28114969887088__band",
+  "template--28114969887088__steps",
+  "template--28114969887088__story",
+  "template--28114969887088__reviews",
+  "template--28114969887088__trust",
+  "template--28114969887088__retailers"
+ ],
+ "/products/bio-glue-silicone-nipple-cover": [
+  "template--28114969919856__main",
+  "template--28114969919856__attributes",
+  "template--28114969919856__why_women",
+  "template--28114969919856__features",
+  "template--28114969919856__popular",
+  "template--28114969919856__video",
+  "template--28114969919856__reviews",
+  "template--28114969919856__press",
+  "template--28114969919856__faq",
+  "template--28114969919856__retailers"
+ ],
+ "/products/strapless-adhesive-bra": [
+  "template--28114969919856__main",
+  "template--28114969919856__attributes",
+  "template--28114969919856__why_women",
+  "template--28114969919856__features",
+  "template--28114969919856__popular",
+  "template--28114969919856__video",
+  "template--28114969919856__reviews",
+  "template--28114969919856__press",
+  "template--28114969919856__faq",
+  "template--28114969919856__retailers"
+ ]
+}

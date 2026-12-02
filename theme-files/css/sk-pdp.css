@@ -1,0 +1,412 @@
+/* ===== Product page v2: wine + black + ivory, same feel as the home page. Loaded on /products/* only. ===== */
+
+/* ---------- layout: draggable photo slider on the left, a sticky buy box on the right ---------- */
+body.sk .vm-pdp__grid{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:0 clamp(28px,4.2vw,76px);align-items:start}
+body.sk .vm-buy{position:sticky;top:calc(var(--sk-hdr-h,68px) + 8px);align-self:start;padding:clamp(26px,3vw,46px) var(--pad) 48px 0}
+@media (max-width:989px){
+  body.sk .vm-pdp__grid{grid-template-columns:minmax(0,1fr);gap:0}
+  body.sk .vm-pdp__left{display:contents}
+  body.sk .vm-gallery{order:1}
+  body.sk .vm-buy{order:2;position:static;padding:22px var(--pad) 8px}
+  body.sk .vm-fbt{order:3;margin-top:20px;padding-inline:var(--pad)}
+}
+@media (min-width:750px) and (max-width:989px){body.sk .vm-buy{max-width:680px;margin-inline:auto;width:100%}}
+
+/* gallery: scroll-snap track (touch and trackpad scroll it natively, the mouse drags it: sk-pdp.js) */
+body.sk .vm-gallery__stage{background:#e4ddd0;cursor:grab;-webkit-tap-highlight-color:transparent}
+body.sk .vm-gallery__main{overflow-x:auto !important;overflow-y:hidden !important;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;outline:0}
+body.sk .vm-gallery__main::-webkit-scrollbar{display:none}
+body.sk .vm-gallery__main.is-drag{scroll-snap-type:none;scroll-behavior:auto;cursor:grabbing;user-select:none}
+body.sk .vm-gallery__slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+body.sk .vm-gallery__slide img{width:100%;aspect-ratio:4/5;object-fit:cover;-webkit-user-drag:none;user-select:none}
+body.sk .vm-gallery__stage.sk-zooming .vm-gallery__slide.is-active img{transform:none !important}
+body.sk .vm-gallery__arrows{position:absolute;right:14px;bottom:18px;z-index:3;display:flex;gap:6px}
+body.sk .vm-gallery__arrows .vm-iconbtn{width:40px;height:40px;border-radius:0;background:rgba(250,248,244,.94);border:1px solid rgba(42,40,41,.22);color:#2a2829;transition:background .3s,color .3s}
+body.sk .vm-gallery__arrows .vm-iconbtn:hover{background:#2a2829;color:#f6eee6}
+body.sk .sk-gcount{position:absolute;left:14px;bottom:18px;z-index:3;padding:11px 13px;background:rgba(250,248,244,.94);color:#2a2829;font:600 11.5px/1 var(--font-body);letter-spacing:.16em}
+body.sk .sk-gcount b{font-weight:800}
+body.sk .vm-gallery__thumb{transition:border-color .25s,opacity .25s;opacity:.72}
+body.sk .vm-gallery__thumb:hover,body.sk .vm-gallery__thumb.is-active{opacity:1}
+body.sk .vm-gallery__thumb.is-active{border-color:#6a1228}
+
+/* ---------- buy box ---------- */
+body.sk .vm-buy__badges .vm-badge{color:#6a1228;font:700 11px var(--font-body);letter-spacing:.16em}
+body.sk .vm-buy__title{font:700 17px/1.32 var(--font-body);letter-spacing:.03em;margin:10px 0 12px}
+body.sk .vm-buy__pricerow{align-items:baseline;gap:6px 12px;flex-wrap:wrap;margin:2px 0 14px}
+body.sk .vm-buy__price{font:800 42px/1 var(--font-display) !important;letter-spacing:.005em}
+body.sk .vm-buy__compare{font:400 15px var(--font-body) !important;color:var(--mute)}
+body.sk .vm-buy__off{color:#b6263d;font:700 13px var(--font-body) !important}
+body.sk .vm-buy__tax{color:var(--mute);font:400 12px var(--font-body) !important}
+body.sk .vm-buy__prepaid{display:flex;align-items:center;gap:10px;margin:0 !important;padding:11px 14px !important;background:none !important;color:#6a1228 !important;border:1px solid rgba(106,18,40,.28) !important;font:600 12.5px/1.4 var(--font-body)}
+body.sk .vm-buy__prepaid svg{flex:none;color:#6a1228}
+body.sk .vm-buy__trust{gap:6px 18px;margin:14px 0 0;color:var(--ink-3)}
+body.sk .vm-buy__trust svg{color:#6a1228}
+
+/* buttons: quantity + ADD TO CART (quiet outline) first, then BUY NOW, the primary solid black button, with the payment icons bare on it */
+body.sk .vm-buy__body{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px 10px;margin-top:22px}
+body.sk .vm-buy__body>form,body.sk .vm-buy__body .vm-buy__row{display:contents}
+body.sk .vm-buy__body .vm-option{grid-column:1/-1;order:1}
+body.sk .vm-buy__body .vm-buynow{grid-column:1/-1;order:3}
+body.sk .vm-buy__body .vm-buynow__by{grid-column:1/-1;order:4;margin:-4px 0 2px;text-align:center;font:400 11px var(--font-body);color:var(--mute)}
+body.sk .vm-buy__body .vm-qty{grid-column:1;order:2}
+body.sk .vm-buy__body [data-vm-atc-btn]{grid-column:2;order:2}
+body.sk .vm-buy__body .vm-buy__neckline{grid-column:1/-1;order:5}
+body.sk .vm-buy__body .vm-buy__ship{grid-column:1/-1;order:6}
+body.sk .vm-buy__body .vm-accordion{grid-column:1/-1;order:7}
+body.sk .vm-buy__body .vm-videos{grid-column:1/-1;order:8}
+
+body.sk .vm-buynow{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;width:100%;height:56px;min-height:56px;padding:0 18px;border:1px solid #2a2829 !important;border-radius:0;background:#2a2829 !important;color:#f6eee6 !important;font:700 13px/1 var(--font-body);letter-spacing:.18em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .35s,border-color .35s,transform .18s}
+body.sk .vm-buynow::before{content:"";position:absolute;inset:0;z-index:-1;background:#6a1228;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+body.sk .vm-buynow:active{transform:scale(.985)}
+body.sk .vm-buynow:active::before{transform:scaleX(1);transition-duration:.25s}
+@media (hover:hover){body.sk .vm-buynow:hover::before{transform:scaleX(1)}body.sk .vm-buynow:hover{border-color:#6a1228 !important}}
+body.sk .vm-buynow__pay{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:10px;padding:0;background:none}
+body.sk .vm-buynow__pay img{height:17px;width:auto;display:block}
+
+body.sk .vm-buy__body [data-vm-atc-btn]{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;min-height:56px;padding:0 14px;border:1px solid #2a2829 !important;border-radius:0;background:transparent !important;color:#2a2829 !important;font:700 12px/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .35s,transform .18s}
+body.sk .vm-buy__body [data-vm-atc-btn]::before{content:"";position:absolute;inset:0;z-index:-1;background:#2a2829;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+body.sk .vm-buy__body [data-vm-atc-btn]:active{transform:scale(.985);color:#f6eee6 !important}
+body.sk .vm-buy__body [data-vm-atc-btn]:active::before{transform:scaleX(1);transition-duration:.25s}
+@media (hover:hover){body.sk .vm-buy__body [data-vm-atc-btn]:hover{color:#f6eee6 !important}body.sk .vm-buy__body [data-vm-atc-btn]:hover::before{transform:scaleX(1)}}
+body.sk .vm-buy__body [data-vm-atc-btn] svg{flex:none}
+body.sk .vm-qty{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 4px;border:1px solid rgba(42,40,41,.22)}
+body.sk .vm-qty__num{font:700 14px var(--font-body);min-width:24px;text-align:center}
+
+/* the "will it work under your outfit" card, delivery + trust lines */
+body.sk .vm-buy__neckline{display:flex;gap:12px;align-items:flex-start;padding:16px !important;background:rgba(106,18,40,.05) !important;border:1px solid rgba(106,18,40,.2);color:#2a2829;font-size:13px;line-height:1.5;transition:background .3s,border-color .3s}
+body.sk .vm-buy__neckline svg{flex:none;color:#6a1228;margin-top:2px}
+@media (hover:hover){body.sk .vm-buy__neckline:hover{background:rgba(106,18,40,.1) !important;border-color:#6a1228}}
+body.sk .vm-buy__ship{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;font:500 12.5px/1.45 var(--font-body);color:var(--ink-3)}
+body.sk .vm-buy__ship>span{display:flex;gap:9px;align-items:flex-start}
+body.sk .vm-buy__ship svg{flex:none;color:#6a1228;margin-top:1px}
+@media (max-width:420px){body.sk .vm-buy__ship{grid-template-columns:1fr}}
+
+/* accordions */
+body.sk .vm-accordion summary{transition:color .25s}
+body.sk .vm-accordion summary:hover{color:#6a1228}
+
+/* ---------- frequently bought together + keep browsing ---------- */
+body.sk .vm-fbt{border-top:1px solid var(--line);margin-top:28px}
+body.sk .vm-fbt__title{font:700 12px var(--font-body);letter-spacing:.16em;text-transform:uppercase}
+body.sk .vm-fbt__item{border-bottom:1px solid var(--line);padding:14px 0}
+
+/* ---------- sticky bar: slim, shows only once the buy buttons have scrolled away ---------- */
+body.sk .vm-sticky-atc{left:50%;right:auto;bottom:16px;width:min(760px,calc(100% - 32px));background:rgba(250,248,244,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(42,40,41,.14);box-shadow:0 14px 34px -22px rgba(42,40,41,.55);transform:translate(-50%,150%);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,.7,.1,1),opacity .3s ease;z-index:45}
+body.sk .vm-sticky-atc.sk-in{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+body.sk.sk-ftr-in .vm-sticky-atc{transform:translate(-50%,150%);opacity:0;pointer-events:none}
+body.sk .vm-sticky-atc__row{padding:8px 8px 8px 10px;gap:12px;align-items:center}
+body.sk .vm-sticky-atc img{width:38px;height:38px;object-fit:cover}
+body.sk .vm-sticky-atc__name{flex:1;min-width:0;font:600 12px/1.3 var(--font-body);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#2a2829}
+body.sk .vm-sticky-atc__compare{font:400 12px var(--font-body);color:var(--mute);text-decoration:line-through}
+body.sk .vm-sticky-atc__price{font:800 20px/1 var(--font-display);letter-spacing:.01em;color:#2a2829}
+/* option chip: shows the chosen size / colour, opens the option sheet */
+body.sk .sk-sticky-opt{display:inline-flex;align-items:center;gap:8px;height:42px;max-width:34vw;margin:0 0 0 auto;padding:0 12px 0 14px;flex:none;border:1px solid rgba(42,40,41,.28);border-radius:0;background:none;color:#2a2829;font:500 12px/1 var(--font-body);letter-spacing:.02em;white-space:nowrap;cursor:pointer;-webkit-appearance:none;appearance:none;transition:border-color .2s}
+body.sk .sk-sticky-opt[hidden]{display:none}
+body.sk .sk-sticky-opt>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+body.sk .sk-sticky-opt svg{flex:none;width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.sk .sk-sticky-opt:hover{border-color:#2a2829}
+body.sk .sk-sticky-opt:focus-visible,body.sk .sk-sticky-add:focus-visible{outline:2px solid #6a1228;outline-offset:2px}
+/* the one button: the live "Add to cart", in ink with a slow wine sweep */
+body.sk .sk-sticky-add{position:relative;isolation:isolate;overflow:hidden;height:42px;min-height:42px;padding:0 22px;flex:none;gap:10px;border:1px solid #2a2829;border-radius:0;background:#2a2829;color:#f6eee6;font:700 12px/1 var(--font-body);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:border-color .35s}
+body.sk .sk-sticky-add svg{width:16px;height:16px;flex:none}
+body.sk .sk-sticky-add::before{content:"";position:absolute;inset:0;z-index:-1;background:#6a1228;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+@media (hover:hover){body.sk .sk-sticky-add:hover::before{transform:scaleX(1)}body.sk .sk-sticky-add:hover{border-color:#6a1228}}
+body.sk .sk-sticky-add:active::before{transform:scaleX(1)}
+/* the WhatsApp tile lifts above the bar while it is showing */
+body.sk.sk-sticky-on .vm-wa-float{bottom:84px}
+@media (max-width:749px){
+  body.sk .vm-sticky-atc{left:0;width:100%;bottom:0;border-width:1px 0 0;box-shadow:none;transform:translate(0,110%)}
+  body.sk .vm-sticky-atc.sk-in{transform:none}
+  body.sk.sk-ftr-in .vm-sticky-atc{transform:translate(0,110%)}
+  body.sk .vm-sticky-atc__row{padding:8px 12px calc(8px + env(safe-area-inset-bottom)) 12px}
+  body.sk .vm-sticky-atc img,body.sk .vm-sticky-atc__name,body.sk .vm-sticky-atc__compare{display:none}
+  body.sk .sk-sticky-opt{flex:1 1 auto;max-width:none;min-width:0;margin:0;justify-content:space-between}
+  body.sk .vm-sticky-atc__price{font-size:19px}
+  body.sk .sk-sticky-add{padding:0 16px;letter-spacing:.12em}
+  body.sk.sk-sticky-on .vm-wa-float{bottom:72px}
+}
+
+/* ---------- sections below: wine, ivory and black in turns ---------- */
+body.sk main .vm-wwc{position:relative;overflow:hidden;background:#61131f;color:#f6eee6;padding-block:clamp(64px,8vw,120px) !important}
+body.sk .vm-wwc>.vm-container{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.6fr);grid-template-rows:auto auto 1fr;column-gap:clamp(32px,6vw,96px);row-gap:0;align-items:start}
+body.sk .vm-wwc .vm-section-head{grid-column:1;grid-row:1;display:block;margin:0 0 clamp(18px,2vw,28px)}
+body.sk .vm-wwc .vm-section-head h2{font:800 clamp(48px,6.6vw,108px)/.88 var(--font-display);letter-spacing:.005em;text-transform:uppercase;color:#f6eee6;margin:0}
+body.sk .vm-wwc .sk-outline{display:block;color:transparent;-webkit-text-stroke:1.6px #f6eee6}
+body.sk .vm-wwc__text{grid-column:1;grid-row:2;max-width:24em;margin:0;font:400 15px/1.7 var(--font-body);color:rgba(246,238,230,.78)}
+body.sk .sk-wwc__ring{grid-column:1;grid-row:3;align-self:end;justify-self:start;position:relative;width:clamp(120px,12vw,168px);aspect-ratio:1;margin-top:clamp(28px,4vw,56px);color:rgba(246,238,230,.7)}
+body.sk .sk-wwc__ring svg{width:100%;height:100%;display:block;animation:sk-spin 36s linear infinite}
+body.sk .sk-wwc__ring text{font:600 9.5px var(--font-body);letter-spacing:.22em;fill:currentColor}
+body.sk .sk-wwc__ring span{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(24px,2.6vw,36px) var(--font-display);letter-spacing:.04em;color:#f6eee6}
+@keyframes sk-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){body.sk .sk-wwc__ring svg{animation:none}}
+
+body.sk .vm-wwc__grid{grid-column:2;grid-row:1 / span 3;display:grid;grid-template-columns:1fr 1fr;gap:0;column-gap:0;row-gap:0;align-items:stretch;justify-items:stretch;margin:0;border-top:1px solid rgba(246,238,230,.3);counter-reset:wwc}
+body.sk .vm-wwc__item{counter-increment:wwc;order:0;width:auto;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:clamp(20px,3vw,40px);min-height:clamp(190px,18vw,262px);padding:clamp(22px,2.6vw,36px);margin:0;background:none;border:0;border-bottom:1px solid rgba(246,238,230,.3);text-align:left;color:#f6eee6;-webkit-tap-highlight-color:transparent}
+body.sk .vm-wwc__item:nth-child(odd){border-right:1px solid rgba(246,238,230,.3)}
+body.sk .vm-wwc__item::before{content:"";position:absolute;inset:0;z-index:-1;background:#f6eee6;transform:scaleY(0);transform-origin:bottom;transition:transform .55s cubic-bezier(.2,.7,.1,1)}
+body.sk .vm-wwc__item::after{content:counter(wwc,decimal-leading-zero);position:absolute;top:clamp(16px,2vw,26px);right:clamp(16px,2.2vw,28px);font:800 clamp(38px,4.2vw,62px)/1 var(--font-display);color:transparent;-webkit-text-stroke:1px rgba(246,238,230,.5);transition:-webkit-text-stroke-color .4s}
+body.sk .vm-wwc__circle{width:clamp(76px,7.6vw,112px);height:clamp(76px,7.6vw,112px);margin:-8px 0 0 -12px !important;margin:0;padding:0;background:none !important;border:0;border-radius:0;color:#f6eee6;transition:color .4s,transform .55s cubic-bezier(.2,.7,.1,1)}
+body.sk .vm-wwc__circle svg{display:block;width:100%;height:100%}
+/* the icons come with a beige disc and plum lines: drop the disc and its ring, draw the lines in cream */
+body.sk .vm-wwc__circle svg rect:first-child{fill:none}
+body.sk .vm-wwc__circle svg rect:nth-child(2){stroke:none}
+body.sk .vm-wwc__circle svg path{stroke:currentColor !important}
+body.sk .vm-wwc__label{margin:0;font:800 clamp(20px,2.1vw,30px)/1.08 var(--font-display);letter-spacing:.02em;text-transform:uppercase;color:#f6eee6;transition:color .4s}
+@media (hover:hover){
+  body.sk .vm-wwc__item:hover::before{transform:scaleY(1)}
+  body.sk .vm-wwc__item:hover .vm-wwc__circle{color:#61131f;transform:translateY(-4px)}
+  body.sk .vm-wwc__item:hover .vm-wwc__label{color:#61131f}
+  body.sk .vm-wwc__item:hover::after{-webkit-text-stroke-color:rgba(97,19,31,.5)}
+}
+body.sk .vm-wwc__item:active::before{transform:scaleY(1);transition-duration:.25s}
+body.sk .vm-wwc__item:active .vm-wwc__circle,body.sk .vm-wwc__item:active .vm-wwc__label{color:#61131f}
+@media (max-width:989px){
+  body.sk .vm-wwc>.vm-container{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  body.sk .vm-wwc .vm-section-head,body.sk .vm-wwc__text,body.sk .sk-wwc__ring,body.sk .vm-wwc__grid{grid-column:1;grid-row:auto}
+  body.sk .vm-wwc__text{margin-bottom:clamp(28px,5vw,44px)}
+  body.sk .sk-wwc__ring{position:absolute;right:var(--pad);top:0;width:96px;margin:0;opacity:.8}
+  body.sk .vm-wwc>.vm-container{position:relative}
+}
+@media (max-width:480px){
+  body.sk .vm-wwc__item{min-height:176px;padding:18px 16px}
+  body.sk .vm-wwc__label{font-size:19px}
+}
+/* ---------- "Features of ...": centred stage. Heading centred on top; below it the video and the features sit as one group in the middle of the page ---------- */
+body.sk main .vm-pvideo{background:none;padding:clamp(64px,8vw,120px) 0 !important;position:relative;overflow:clip}
+body.sk .vm-pvideo__grid{--pvw:clamp(250px,23vw,350px);display:grid;grid-template-columns:var(--pvw) minmax(0,520px);justify-content:center;align-items:center;column-gap:clamp(56px,8vw,128px);row-gap:0;background:none;padding:0 clamp(20px,4vw,56px);margin:0 auto;max-width:1320px;width:100%;box-sizing:border-box}
+body.sk .vm-pvideo__body{display:contents}
+body.sk .vm-pvideo__body .vm-eyebrow{grid-column:1/-1;grid-row:1;justify-self:center;display:flex;align-items:center;gap:14px;margin:0 0 18px;color:#6a1228;font:600 12px var(--font-body);letter-spacing:.2em;text-transform:uppercase}
+body.sk .vm-pvideo__body .vm-eyebrow::before,body.sk .vm-pvideo__body .vm-eyebrow::after{content:"";width:34px;height:1px;background:currentColor;opacity:.55}
+body.sk .vm-pvideo__title{grid-column:1/-1;grid-row:2;justify-self:center;text-align:center;text-wrap:balance;margin:0 0 clamp(40px,5vw,72px);max-width:20em;font:800 clamp(32px,4.6vw,66px)/.96 var(--font-display);letter-spacing:.005em;text-transform:uppercase;color:#2a2829}
+body.sk .vm-pvideo__title .sk-pv-name{color:#6a1228}
+body.sk .vm-pvideo__media{grid-column:1;grid-row:3;position:relative;width:var(--pvw);--o:clamp(14px,1.6vw,24px)}
+body.sk .vm-pvideo__media::before{content:"";position:absolute;inset:0;background:#6a1228;transform:translate(var(--o),var(--o));transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+body.sk .vm-pvideo__frame{position:relative;z-index:1;width:100%;border-radius:0;box-shadow:none;background:#2a2829;cursor:pointer}
+body.sk .vm-pvideo__playicon,body.sk .vm-pvideo__mute,body.sk .vm-pvideo__toggle{border-radius:50% !important}
+body.sk .vm-pvideo__playicon{width:76px;height:76px;background:#faf8f4;color:#6a1228;box-shadow:0 10px 30px rgba(42,40,41,.28);transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s,color .3s}
+body.sk .vm-pvideo__playicon svg{width:26px;height:26px}
+body.sk .vm-pvideo__playicon::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid #faf8f4;animation:sk-pv-ping 2.4s ease-out infinite}
+@keyframes sk-pv-ping{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.75);opacity:0}}
+body.sk .vm-pvideo__frame:hover .vm-pvideo__playicon{transform:scale(1.1);background:#6a1228;color:#faf8f4}
+body.sk .vm-pvideo__mute,body.sk .vm-pvideo__toggle{width:36px;height:36px;bottom:14px;background:rgba(42,40,41,.72);color:#faf8f4;transition:background .25s,transform .25s}
+body.sk .vm-pvideo__toggle{left:14px}
+body.sk .vm-pvideo__mute{right:14px}
+body.sk .vm-pvideo__mute:hover,body.sk .vm-pvideo__toggle:hover{background:#6a1228;transform:scale(1.08)}
+body.sk .vm-pvideo__text{grid-column:2;grid-row:3;min-width:0}
+body.sk .vm-pvideo__text .metafield-rich_text_field{counter-reset:pv;border-bottom:1px solid rgba(42,40,41,.22)}
+body.sk .vm-pvideo__text p{margin:0 !important;font:400 15.5px/1.65 var(--font-body);color:#5b5754}
+body.sk .vm-pvideo__text p.sk-pv-i{position:relative;counter-increment:pv;padding:24px 0 24px 76px;border-top:1px solid rgba(42,40,41,.22);transition:color .3s}
+body.sk .vm-pvideo__text p.sk-pv-i::before{content:counter(pv,decimal-leading-zero);position:absolute;left:0;top:22px;font:800 34px/1 var(--font-display);color:transparent;-webkit-text-stroke:1.2px #6a1228;transition:color .35s}
+body.sk .vm-pvideo__text p.sk-pv-i:hover::before{color:#6a1228}
+body.sk .vm-pvideo__text p.sk-pv-i>strong:first-child,body.sk .vm-pvideo__text p.sk-pv-h{display:block;margin-bottom:6px;font:800 22px/1.08 var(--font-display);letter-spacing:.01em;text-transform:uppercase;color:#2a2829;transition:color .3s}
+body.sk .vm-pvideo__text p.sk-pv-i:hover>strong:first-child,body.sk .vm-pvideo__text p.sk-pv-h:hover{color:#6a1228}
+body.sk .vm-pvideo__text p>strong:first-child+br,body.sk .vm-pvideo__text p>strong:first-child+br+br{display:none}
+body.sk .vm-pvideo__text p strong{font-weight:600;color:#2a2829}
+body.sk .vm-pvideo__text p.sk-pv-h{margin-bottom:0;padding-bottom:6px !important}
+body.sk .vm-pvideo__text p.sk-pv-b{padding:0 0 24px 76px}
+/* arrives once: the wine block slides out from behind the video, the features rise one after another */
+body.sk .sk-pv-js .vm-pvideo__media,body.sk .sk-pv-js .vm-pvideo__text p,body.sk .sk-pv-js .vm-pvideo__title,body.sk .sk-pv-js .vm-pvideo__body .vm-eyebrow{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+body.sk .sk-pv-js .vm-pvideo__media::before{transform:translate(0,0)}
+body.sk .sk-pv-js.sk-pv-in .vm-pvideo__media,body.sk .sk-pv-js.sk-pv-in .vm-pvideo__text p,body.sk .sk-pv-js.sk-pv-in .vm-pvideo__title,body.sk .sk-pv-js.sk-pv-in .vm-pvideo__body .vm-eyebrow{opacity:1;transform:none}
+body.sk .sk-pv-js.sk-pv-in .vm-pvideo__media::before{transform:translate(var(--o),var(--o));transition-delay:.35s}
+body.sk .sk-pv-js.sk-pv-in .vm-pvideo__media:hover::before{transform:translate(calc(var(--o)*1.6),calc(var(--o)*1.6));transition-delay:0s}
+body.sk .sk-pv-js .vm-pvideo__title{transition-delay:.08s}
+body.sk .sk-pv-js .vm-pvideo__media{transition-delay:.18s}
+body.sk .sk-pv-js .vm-pvideo__text p:nth-child(1){transition-delay:.3s}
+body.sk .sk-pv-js .vm-pvideo__text p:nth-child(2){transition-delay:.4s}
+body.sk .sk-pv-js .vm-pvideo__text p:nth-child(3){transition-delay:.5s}
+body.sk .sk-pv-js .vm-pvideo__text p:nth-child(4){transition-delay:.6s}
+body.sk .sk-pv-js .vm-pvideo__text p:nth-child(n+5){transition-delay:.7s}
+@media (prefers-reduced-motion:reduce){
+  body.sk .sk-pv-js .vm-pvideo__media,body.sk .sk-pv-js .vm-pvideo__text p,body.sk .sk-pv-js .vm-pvideo__title,body.sk .sk-pv-js .vm-pvideo__body .vm-eyebrow{opacity:1;transform:none;transition:none}
+  body.sk .sk-pv-js .vm-pvideo__media::before{transform:translate(var(--o),var(--o));transition:none}
+  body.sk .vm-pvideo__playicon::after{animation:none}
+}
+/* tablet and phone: one centred column, number above each feature */
+@media (max-width:989px){
+  body.sk .vm-pvideo__grid{grid-template-columns:minmax(0,1fr);justify-content:stretch}
+  body.sk .vm-pvideo__media{grid-column:1;justify-self:center;width:min(300px,72vw);margin:0 auto clamp(48px,9vw,64px);--o:clamp(12px,3vw,18px)}
+  body.sk .vm-pvideo__text{grid-column:1;grid-row:4;justify-self:center;width:100%;max-width:560px;text-align:center}
+  body.sk .vm-pvideo__text p.sk-pv-i{padding:26px 8px 22px;text-align:center}
+  body.sk .vm-pvideo__text p.sk-pv-i::before{position:static;display:block;margin:0 0 8px;font-size:30px}
+  body.sk .vm-pvideo__text p.sk-pv-b{padding:0 8px 22px}
+  body.sk .vm-pvideo__text p.sk-pv-h{padding:26px 8px 6px !important;text-align:center}
+  body.sk .vm-pvideo__text p.sk-pv-h::before{position:static;display:block;margin:0 0 8px;font-size:30px}
+}
+@media (max-width:480px){
+  body.sk .vm-pvideo__body .vm-eyebrow::before,body.sk .vm-pvideo__body .vm-eyebrow::after{width:22px}
+  body.sk .vm-pvideo__text p.sk-pv-i>strong:first-child,body.sk .vm-pvideo__text p.sk-pv-h{font-size:20px}
+}
+/* ---------- FAQ: centred. Eyebrow + heading in the middle, the questions in one centred column ---------- */
+body.sk main .vm-faq{background:#e7e2dc;padding-block:clamp(64px,8vw,112px) !important}
+body.sk .vm-faq__inner{display:block;max-width:860px;margin:0 auto}
+body.sk .vm-faq__inner .vm-section-head{display:block;text-align:center;margin:0 0 clamp(32px,4.4vw,56px)}
+body.sk .vm-faq .vm-section-head .vm-eyebrow{display:flex;justify-content:center;align-items:center;gap:14px;margin:0 0 16px;color:#6a1228;font:600 12px var(--font-body);letter-spacing:.2em;text-transform:uppercase}
+body.sk .vm-faq .vm-section-head .vm-eyebrow::before,body.sk .vm-faq .vm-section-head .vm-eyebrow::after{content:"";width:34px;height:1px;background:currentColor;opacity:.55}
+body.sk .vm-faq .vm-section-head h2{margin:0;text-align:center;text-wrap:balance;font:800 clamp(34px,4.6vw,64px)/.96 var(--font-display);letter-spacing:.005em;text-transform:uppercase;color:#2a2829}
+body.sk .vm-faq details,body.sk .vm-faq details:last-child{border-color:rgba(42,40,41,.22)}
+body.sk .vm-faq summary{gap:24px;padding:22px 0;font:700 13px/1.45 var(--font-body);letter-spacing:.09em;transition:color .3s}
+body.sk .vm-faq summary:hover,body.sk .vm-faq details[open] summary{color:#6a1228}
+body.sk .vm-faq summary::after{flex:none;width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(42,40,41,.3);border-radius:50%;font:300 20px/1 var(--font-body);transition:background .3s,color .3s,border-color .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
+body.sk .vm-faq summary:hover::after{border-color:#6a1228}
+body.sk .vm-faq details[open] summary::after{background:#6a1228;border-color:#6a1228;color:#faf8f4;transform:rotate(180deg)}
+body.sk .vm-faq details>*:not(summary){padding:0 58px 26px 0;font-size:15px;line-height:1.7;color:#5b5754}
+@media (max-width:640px){body.sk .vm-faq summary{font-size:12.5px;letter-spacing:.07em}body.sk .vm-faq details>*:not(summary){padding-right:0}}
+body.sk main .vm-recs{padding-block:0 !important}
+
+/* ---------- reviews (the Judge.me widget, restyled): summary and bars on the left, reviews on the right ---------- */
+body.sk .vm-reviews .jdgm-rev-widg{display:grid;grid-template-columns:minmax(250px,.8fr) minmax(0,2fr);gap:clamp(28px,5vw,72px);align-items:start;border:0;padding:0;margin:0}
+body.sk .jdgm-rev-widg__header{position:sticky;top:calc(var(--sk-hdr-h,68px) + 16px)}
+body.sk .jdgm-rev-widg__title{font:800 clamp(28px,3vw,40px)/1 var(--font-display);text-transform:uppercase;margin:0 0 14px}
+body.sk .jdgm-rev-widg__summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:18px}
+body.sk .jdgm-rev-widg__summary-text{font:500 13px var(--font-body);color:var(--ink-3)}
+body.sk .jdgm-star{display:inline-block;width:15px;height:15px;font-size:15px;line-height:15px}
+body.sk .jdgm-star::before{content:"\2605";color:#d9d2c6}
+body.sk .jdgm-star.jdgm--on::before{color:#2a2829}
+body.sk .jdgm-star.jdgm--half::before{background:linear-gradient(90deg,#2a2829 50%,#d9d2c6 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.sk .jdgm-histogram,body.sk .jdgm-histogram.jdgm-temp-hidden{display:block !important;opacity:1 !important;visibility:visible !important;margin:0}
+body.sk .jdgm-histogram__row{display:grid;grid-template-columns:84px minmax(0,1fr) 36px 38px;gap:10px;align-items:center;margin:0 0 9px;font:500 12px var(--font-body);color:var(--ink-3)}
+body.sk .jdgm-histogram__row .jdgm-star{width:11px;height:11px;font-size:11px;line-height:11px}
+body.sk .jdgm-histogram__bar{height:6px;background:#e4ddd0}
+body.sk .jdgm-histogram__bar-content{height:100%;background:#6a1228}
+body.sk .jdgm-histogram__clear-filter{display:none}
+body.sk .jdgm-rev{display:grid;gap:8px;margin:0;padding:22px 0;border:0;border-top:1px solid var(--line)}
+body.sk .jdgm-rev:first-child{border-top:0;padding-top:0}
+body.sk .jdgm-rev__header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+body.sk .jdgm-rev__icon{width:34px;height:34px;border-radius:50%;background:#61131f;color:#f6eee6;display:grid;place-items:center;font:700 13px var(--font-body)}
+body.sk .jdgm-rev__br,body.sk .jdgm-rev__timestamp,body.sk .jdgm-rev__pinned,body.sk .jdgm-rev__actions,body.sk .jdgm-rev__reply,body.sk .jdgm-rev__vids,body.sk .jdgm-rev__transparency-badge-wrapper,body.sk .jdgm-rev__custom-form{display:none}
+body.sk .jdgm-rev__author{font:700 13px var(--font-body);color:var(--ink)}
+body.sk .jdgm-rev__title{display:block;font:700 12.5px/1.35 var(--font-body);letter-spacing:.1em;text-transform:uppercase;margin:2px 0 6px}
+body.sk .jdgm-rev__body{font:400 14.5px/1.65 var(--font-body);color:var(--ink-3)}
+body.sk .jdgm-rev__body p{margin:0}
+body.sk .jdgm-rev__pics{display:flex;gap:8px;margin-top:10px}
+body.sk .jdgm-rev__pic-img{width:96px;height:96px;object-fit:cover;display:block;background:#e4ddd0}
+body.sk .jdgm-paginate{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin-top:clamp(28px,3vw,44px)}
+body.sk .jdgm-paginate__page{position:relative;display:inline-grid;place-items:center;min-width:44px;height:44px;padding:0 10px;margin:0;border:1px solid rgba(42,40,41,.28) !important;border-radius:0 !important;background:linear-gradient(#6a1228,#6a1228) bottom/100% 0 no-repeat !important;color:#2a2829 !important;font:600 13px/1 var(--font-body);letter-spacing:.04em;cursor:pointer;transition:background-size .35s cubic-bezier(.2,.7,.2,1),color .25s,border-color .25s}
+body.sk .jdgm-paginate__page:hover{background-size:100% 100% !important;color:#faf8f4 !important;border-color:#6a1228 !important}
+body.sk .jdgm-paginate__page.jdgm-curt{background:#2a2829 !important;border-color:#2a2829 !important;color:#faf8f4 !important}
+body.sk .jdgm-paginate__next-page{order:3}
+body.sk .jdgm-paginate__next-page::after{content:"\2192";font-size:17px}
+body.sk .jdgm-paginate__last-page{order:2;margin-left:28px}
+body.sk .jdgm-paginate__last-page::after{content:attr(data-page)}
+body.sk .jdgm-paginate__last-page::before{content:"\2026";position:absolute;left:-23px;top:50%;transform:translateY(-50%);color:#8a8683;font-size:14px}
+@media (max-width:989px){body.sk .vm-reviews .jdgm-rev-widg{grid-template-columns:1fr}body.sk .jdgm-rev-widg__header{position:static}}
+
+/* ---------- "As seen on": all the press logos, centred, each sized to its own shape ---------- */
+body.sk .vm-logostrip--plain{padding:clamp(48px,6vw,88px) 0 !important}
+body.sk .vm-logostrip--plain .vm-eyebrow{display:flex;justify-content:center;align-items:center;gap:14px;margin:0 0 clamp(26px,3.4vw,44px);color:#6a1228;font:600 12px var(--font-body);letter-spacing:.2em;text-transform:uppercase}
+body.sk .vm-logostrip--plain .vm-eyebrow::before,body.sk .vm-logostrip--plain .vm-eyebrow::after{content:"";width:34px;height:1px;background:currentColor;opacity:.55}
+body.sk .vm-logostrip--plain .vm-logostrip__viewport{max-width:900px;margin:0 auto}
+body.sk .vm-logostrip--plain .vm-logostrip__track,body.sk .vm-logostrip--plain .vm-logostrip__group{justify-content:center;align-items:center;gap:clamp(22px,3vw,34px) clamp(34px,5vw,64px)}
+body.sk .vm-logostrip--plain .vm-logostrip__logo{display:flex;align-items:center;justify-content:center}
+body.sk .vm-logostrip--plain .vm-logostrip__logo img{height:calc(var(--logo-h,32px) * .85);width:auto;max-width:none;filter:grayscale(1);opacity:.6;transition:opacity .3s,filter .3s,transform .35s cubic-bezier(.2,.7,.2,1)}
+body.sk .vm-logostrip--plain .vm-logostrip__logo:hover img{filter:none;opacity:1;transform:translateY(-3px) scale(1.06)}
+@media (max-width:640px){body.sk .vm-logostrip--plain .vm-logostrip__logo img{height:calc(var(--logo-h,32px) * .7)}}
+
+/* ---------- page rhythm: the spacing between sections is set here, once ---------- */
+body.sk{--pdp-sp:clamp(48px,6vw,80px)}
+body.sk main>.shopify-section{margin-top:var(--pdp-sp)}
+body.sk main>.shopify-section:first-child{margin-top:0}
+/* coloured blocks touch their coloured neighbours; the video section brings its own air */
+body.sk main>[id$="__features"],body.sk main>[id$="__video"],body.sk main>[id$="__retailers"]{margin-top:0}
+body.sk main .vm-pvideo{padding-bottom:28px !important}
+body.sk .vm-logostrip--plain{padding:0 !important;margin:0 !important}
+body.sk .vm-logostrip.vm-logostrip--band{margin:0 !important}
+body.sk .vm-footer{margin-top:0}
+
+/* ---------- Paraben free ...: eight claims as one centred 4 x 2 table (the theme's marquee left 96px of padding on one side, so the row sat off-centre) ---------- */
+body.sk .vm-attrs{border:0 !important;padding:0 !important;margin:0 !important}
+body.sk .vm-attrs__viewport{overflow:visible}
+body.sk .vm-attrs__track{display:block !important;width:auto !important}
+body.sk .vm-attrs__group{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch !important;gap:0 !important;padding:0 !important;margin:0 auto;width:min(1240px,calc(100% - 2 * var(--pad,24px))) !important;border-top:1px solid rgba(42,40,41,.22);border-left:1px solid rgba(42,40,41,.22)}
+body.sk .vm-attrs__group:nth-child(n+2){display:none !important}
+body.sk .vm-attrs__item{display:flex;align-items:center;justify-content:center;gap:16px;padding:clamp(18px,2.4vw,30px) 12px;border-right:1px solid rgba(42,40,41,.22);border-bottom:1px solid rgba(42,40,41,.22);white-space:normal;transition:color .3s}
+body.sk .vm-attrs__icon{flex:none}
+body.sk .vm-attrs__icon svg{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+body.sk .vm-attrs__label{font:600 clamp(17px,1.3vw,19px)/1.1 var(--font-display);letter-spacing:.02em;text-transform:uppercase;color:#2a2829;transition:color .3s}
+@media (hover:hover){
+  body.sk .vm-attrs__item:hover .vm-attrs__icon svg{transform:translateY(-4px)}
+  body.sk .vm-attrs__item:hover .vm-attrs__label{color:#6a1228}
+}
+@media (max-width:989px){
+  body.sk .vm-attrs__item{flex-direction:column;gap:9px;text-align:center;padding:18px 6px}
+  body.sk .vm-attrs__icon svg{width:clamp(40px,6vw,50px);height:clamp(40px,6vw,50px)}
+  body.sk .vm-attrs__label{font-size:clamp(14px,2vw,16px)}
+}
+@media (max-width:480px){
+  body.sk .vm-attrs__item{padding:16px 4px;gap:8px}
+  body.sk .vm-attrs__icon svg{width:38px;height:38px}
+  body.sk .vm-attrs__label{font-size:13px;letter-spacing:.01em}
+}
+
+/* ---------- reviews: a leftover card on the last row stretches across the empty cells ---------- */
+@media (min-width:990px){
+  body.sk .vm-reviews__widget .jdgm-rev-widg__reviews>.jdgm-rev:last-child:nth-child(3n+2){grid-column:span 2}
+  body.sk .vm-reviews__widget .jdgm-rev-widg__reviews>.jdgm-rev:last-child:nth-child(3n+1):not(:first-child){grid-column:span 3}
+}
+@media (min-width:750px) and (max-width:989px){
+  body.sk .vm-reviews__widget .jdgm-rev-widg__reviews>.jdgm-rev:last-child:nth-child(odd):not(:first-child){grid-column:span 2}
+}
+
+/* ---------- buy box details: the how-to reel arrows stay inside the strip; the thumbnails line up with the page margin ---------- */
+body.sk .vm-videos__prev{left:10px}
+body.sk .vm-videos__next{right:10px}
+body.sk .vm-gallery__thumbs{padding-left:var(--pad,24px)}
+/* tablet: the frequently-bought block lines up with the centred buy box; touch screens swipe the reel, no arrows */
+@media (min-width:750px) and (max-width:989px){body.sk .vm-fbt{max-width:712px;margin-inline:auto;width:100%;box-sizing:border-box}}
+@media (max-width:989px){body.sk .vm-videos__prev,body.sk .vm-videos__next{display:none}}
+/* phones: "View all reviews" sits under the heading, left, not floating at the right */
+@media (max-width:640px){body.sk .vm-reviews .vm-section-head{display:block}body.sk .vm-reviews .vm-section-head__action{display:inline-flex;margin:14px 0 0}}
+
+/* phones and tablets: nothing sits on top of the photo except a tiny counter in the top corner (you swipe, or tap a thumbnail below) */
+@media (max-width:989px){
+  body.sk .vm-gallery__arrows{display:none}
+  body.sk .sk-gcount{left:auto;right:12px;top:12px;bottom:auto;padding:6px 10px;background:rgba(42,40,41,.58);color:#faf8f4;font:600 10.5px/1 var(--font-body);letter-spacing:.14em;border-radius:99px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);pointer-events:none}
+}
+
+/* ---------- desktop gallery: the photos are stacked and you scroll DOWN through them (a sideways slider hid most of each tall photo on small laptops); the buy box stays beside them ---------- */
+@media (min-width:990px){
+  body.sk .vm-gallery__stage{overflow:visible !important;background:none;cursor:zoom-in}
+  body.sk .vm-gallery__main{overflow:visible !important;display:flex;flex-direction:column;gap:4px;scroll-snap-type:none}
+  body.sk .vm-gallery__slide{flex:none;width:100%;scroll-snap-align:none}
+  body.sk .vm-gallery__slide img{display:block;width:100%;height:auto;aspect-ratio:4/5}
+  body.sk .vm-gallery__thumbs,body.sk .vm-gallery__arrows,body.sk .sk-progress{display:none !important}
+  body.sk .vm-gallery__stage.sk-zooming .vm-gallery__slide.is-active img{transform:none !important}
+  body.sk .sk-gcount{position:sticky;top:calc(var(--sk-hdr-h,68px) + 14px);left:auto;bottom:auto;display:block;width:max-content;margin:0 14px -23px auto;padding:6px 10px;background:rgba(42,40,41,.58);color:#faf8f4;font:600 10.5px/1 var(--font-body);letter-spacing:.14em;border-radius:99px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);pointer-events:none}
+}
+/* the buy box is taller than a laptop screen: it stays pinned (price, sizes, add to cart and buy now always in view) and scrolls inside itself for the rest */
+@media (min-width:990px){
+  body.sk .vm-buy{box-sizing:border-box;margin-left:-8px;padding-left:8px;max-height:calc(100vh - var(--sk-hdr-h,68px) - 16px);overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:rgba(42,40,41,.22) transparent}
+}
+@media (min-width:990px) and (max-height:760px){body.sk .vm-buy{padding-top:16px;padding-bottom:20px}body.sk .vm-buy__title{margin:6px 0 8px}body.sk .vm-buy__pricerow{margin:0 0 10px}body.sk .vm-buy__body{margin-top:14px}}
+/* narrow phones: the chip keeps enough room to read the chosen size */
+@media (max-width:420px){
+  body.sk .sk-sticky-add svg{display:none}
+  body.sk .sk-sticky-add{padding:0 14px;letter-spacing:.1em}
+}
+@media (max-width:359px){body.sk .vm-sticky-atc__price{display:none}}
+
+/* ---------- title first: less air above it, the SALE tag sits on the first photo ---------- */
+body.sk .vm-buy{padding-top:16px}
+body.sk .vm-buy__title{margin-top:0}
+body.sk .vm-gallery__stage{position:relative}
+body.sk .vm-gallery__stage>.vm-buy__badges{position:absolute;top:12px;left:12px;z-index:6;margin:0;pointer-events:none}
+body.sk .vm-gallery__stage>.vm-buy__badges .vm-badge{display:inline-block;padding:4px 8px;background:rgba(250,248,244,.92);color:#6a1228;font:700 10px/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase}
+
+/* ---------- tabs (Skims): the four accordions become one tab row; a filled band so the row reads as a control, not as text ---------- */
+body.sk .vm-accordion.sk-tabs-on>details{display:none}
+body.sk .sk-tabs{margin-top:28px}
+body.sk .sk-tabs__list{display:flex;background:#f3efe7;border-top:1px solid #d9d1c3;border-bottom:1px solid #d9d1c3;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+body.sk .sk-tabs__list::-webkit-scrollbar{display:none}
+body.sk .sk-tabs__tab{flex:1 0 auto;position:relative;margin:0;padding:17px 20px;border:0;border-right:1px solid #e1d9cb;border-radius:0;background:none;font:500 14px/1.2 var(--font-body);color:#4d463d;white-space:nowrap;text-align:center;cursor:pointer;-webkit-appearance:none;appearance:none;transition:background .2s,color .2s}
+body.sk .sk-tabs__tab:last-child{border-right:0}
+body.sk .sk-tabs__tab:hover{background:#ece6da;color:#2a2722}
+body.sk .sk-tabs__tab[aria-selected="true"]{background:#faf8f4;font-weight:700;color:#2a2722}
+body.sk .sk-tabs__tab[aria-selected="true"]::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:#2a2722}
+body.sk .sk-tabs__tab[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#faf8f4}
+body.sk .sk-tabs__tab:focus-visible{outline:2px solid #6a1228;outline-offset:-2px}
+body.sk .sk-tabs__panel{padding:22px 2px 6px}
+body.sk .sk-tabs__panel[hidden]{display:none}
+@media (max-width:749px){body.sk .sk-tabs__tab{padding:16px 16px;font-size:13.5px}}
+body.sk .vm-gallery__stage>.vm-buy__badges{display:block;width:auto;height:auto;line-height:1}
+body.sk .vm-gallery__stage>.vm-buy__badges .vm-badge{display:block;min-height:0;height:auto;padding:4px 7px;font-size:9px;line-height:1}
