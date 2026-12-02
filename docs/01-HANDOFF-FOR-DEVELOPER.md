@@ -7,7 +7,7 @@ Status date: 2 Dec 2026 (package v1.2; see `../CHANGELOG.md`). Written so that n
 ## 0. In one page
 
 - **What this is:** a finished design for the whole Velomora website (232 pages) as a *static, clickable preview*. It is the live Shopify theme's own markup (same `vm-*` class names, same text) with a new "Skims-style" look layered on top: warm ivory page, uppercase condensed headlines, square corners, full-length model photography, a photo slider on every product card, quick shop, a better cart drawer, restyled calculators.
-- **What you do:** port the look onto the live Shopify theme. Almost all of it is **CSS** (5 files, load order in section 5). A small amount is **markup** (list in section 6) and **JavaScript** (4 files, section 7). The preview's own cart (`skeleton.js`) is a stand-in and must be replaced by Shopify's cart.
+- **What you do:** port the look onto the live Shopify theme. Almost all of it is **CSS** (6 files, load order in section 5). A small amount is **markup** (list in section 6) and **JavaScript** (4 files, section 7). The preview's own cart (`skeleton.js`) is a stand-in and must be replaced by Shopify's cart.
 - **Content rule:** words, prices, products and options are the live site's. Nothing was reworded; the only new words are the interface and assurance lines listed in `07-CLAIMS-AND-OPEN-ITEMS.md` section 1b.
 - **Not ours to invent (keep exactly as the live site):** the ISO certificate image, customer review photos and live reviews (Judge.me), all videos, Shiprocket checkout / "Buy now", the calculators' logic, search suggestions. See section 12.
 - **Photos:** every model / product photo in the preview is an **AI-generated stand-in** made to design the layout. They are NOT approved campaign photography. See section 10 before anything goes live.
@@ -102,6 +102,7 @@ Load after the live `base.css` / `velomora.css` / component CSS:
 |---|---|---|---|
 | 1 | `skims.css` (92 KB) | the look: tokens, type, buttons, header, footer, hero, home sections, collection grid, blog, forms | all |
 | 2 | `sk-cards.css` (13 KB) | product card slider, colour dots, quick shop sheet, cart drawer items / recommendations, mobile shop toolbar | all |
+| 2b | `sk-home.css` (12 KB) | **v1.3** home page polish: one section rhythm (88 px, 64 px on phones), tablet hero, card rows that line up, tile arrows, contrast and small-text fixes. Load it from the home template only, after `sk-cards.css` | home (`/`) |
 | 3 | `sk-pdp.css` (38 KB) | product page: stacked gallery, pinned buy box, section rhythm, FAQ, reviews, press, marketplace band | `/products/*` |
 | 4 | `sk-tools.css` (17 KB) | calculators, converter, size finder, what-to-wear-under, contact form | `/pages/*` |
 | - | `sk-layout.css` | the drag-and-drop section editor used during design. **Not for production** (it is switched off in this package) | none |
@@ -154,6 +155,8 @@ Everything not listed is the live markup, unchanged. "Section" = the section key
 | M26 | burger menu (phones and tablets, below 1280 px) | **v1.1:** each `<details>` group in `#VmMobileMenu` gets its links and a photo tile (`a.sk-mega__tile`, the same photos as the desktop dropdown) inside a wrapper `div.sk-mnav__body`; the details gets class `sk-mnav`. The layout lives on the wrapper because a `<details>` ignores `display:grid` in older browsers. Rows are uppercase tracked (like the desktop menu), a scrim dims the page while open | `skims.css` ("burger menu v2"), `build.py` step 2b |
 | M27 | product page (all 13) | **v1.2:** the four accordions of `.vm-accordion` (Product two-liner, Product description, Fabric & specs, How to use) become Skims-style **tabs** (a filled Oat band, active tab Pearl with a 3 px ink top bar): `sk-pdp.js` builds `div.sk-tabs > div.sk-tabs__list[role=tablist] > button.sk-tabs__tab[role=tab]` and moves each `.vm-accordion__body` out of its `<details>` as `.sk-tabs__panel[role=tabpanel]`; the `<details>` are hidden (`.vm-accordion.sk-tabs-on > details`). Titles and bodies are the live text; arrow keys move between tabs; the tab row scrolls sideways on phones. Without JS the original accordions still work | `sk-pdp.css` ("tabs"), `sk-pdp.js` |
 | M28 | product page buy box | **v1.2:** title first: `div.vm-buy__badges` ("Sale") moves from above the title to the top-left of the first photo (`.vm-gallery__stage > .vm-buy__badges`, 9 px caps); buy box top padding 16 px | `sk-pdp.css`, `build.py` |
+| M29 | every product card's quick-add button | **v1.3:** the icon-only `.vm-pcard__add button` needs a name screen readers can say: `aria-label="Add to bag: {{ product.title | escape }}"`. The preview adds it from `sk-cards.js`; once the card snippet has it, that JS block can go | `sk-cards.js` |
+| M30 | announcement bar offer code | **v1.3:** optional. The preview turns the code in the bar's `<strong>` into `<button class="sk-code">` with a copy icon (`offerCode()` in `sk-enhance.js`), so the section's text setting stays as it is. To render it in Liquid instead, output the same button and drop that JS block | `sk-enhance.js` |
 
 ---
 

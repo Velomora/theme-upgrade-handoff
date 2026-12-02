@@ -1,5 +1,37 @@
 # Changelog
 
+## v1.3, 2 Dec 2026, night (home page polish)
+
+Design only, mostly on the home page. No words changed and the founder's saved section order is kept. The home page rules are in one file that loads on the home page only; the few changes every page shares (points 8, 9 and 11) are in `skims.css` and `sk-enhance.js`.
+
+**1. One spacing rhythm.** Each section wrapper already gave 88 px, but six sections added 72 to 88 px of their own and two more added padding on a background that matches the page. Gaps ran from 88 to 251 px on desktop and 64 to 178 px on phones. The wrapper now sets every gap: 88 px on desktop and 64 px on phones, as in the brand book. With the marketplace band changes (point 10), the page is 1,170 px shorter on desktop and 831 px shorter on phones.
+
+**2. Hero on tablets.** Upright tablets (750 to 989 px): the photo sits higher, so the eyebrow and headline land on the black below the model, and the reviews pill is hidden below 990 px as it already was on phones. Small laptops (990 to 1279 px): a narrower copy column and the category links in a 2 x 2 grid, clear of her arm. Below 990 px the two link columns share the width, so a long label wraps (at 320 px "Adhesive bras" pushed the page 18 px wide). Desktop links get a 32 px hit area. The hero copy rises in over 0.4 s, and stays still with reduced motion.
+
+**3. New arrivals.** Names, prices and ratings line up across the row: a one-line name keeps an empty second line, and cards without colour dots keep that row. The 32 px quick-add circle gets a 44 px tap area and a name for screen readers ("Add to bag: <product name>").
+
+**4. Collection tiles.** Each arrow follows its own label (it sat 16 px from the next tile's label) and moves 4 px on hover.
+
+**5. "Dress with purpose".** The subline was an italic the browser made up from a weight that is not loaded. It is now Barlow Condensed 600, upright, with 30 px above the Velomora script as before.
+
+**6. Story.** The colon after the quote shows again (it is in the live text), and the sentence carries on below it. The outlined headline keeps its full size.
+
+**7. Contrast and small text.** Trust-strip small lines and review product links move from Mute (3.5:1 on Pearl) to Ink-3 (6.2:1), and the trust icons are Ink. Nothing on the home page is under 11 px (tablet tile labels, phone hero eyebrow); the phone hero paragraph is 15 px. On phones the "Built for skin" rows use the page edges beside 44 px icon rings.
+
+**8. All pages (`skims.css`).** The keyboard focus ring is cream on the hero, wine, story and marketplace bands, where ink could not be seen. The WhatsApp tile's "1" badge is hidden: it was fixed markup, not a real unread count. The "How to wear it right" timeline line now runs to the right edge of the last card. It used to stop at the third dot and left a column of empty space (home, shapewear size finder and body shape calculator).
+
+**9. Footer (all pages).** The newsletter title is set like every other section title (Barlow Condensed 800, caps). Both newsletter columns start at the top. The email box and the Subscribe button are both 52 px tall (they were 44 and 48), and below 360 px the button goes under the box so the address has room. "Star Velomora on Google" (Google draws its button there on the live site) sits under a hairline as its own item instead of reading as more small print. In the brand column the small print is one size (13 px), with the address and certificate number in Ink-3. The social icons are 18 px in 44 px targets, without the live theme's near-invisible circles. The WhatsApp tile now hides as soon as the footer starts. It used to wait for the giant wordmark, so it covered the address while people read the footer.
+
+**10. Marketplace band (home).** The band was 52vw tall (680 px at 1307) but its photo is only 42.4vw (554 px), so the extra height became an empty black area above the headline. The band now follows the photo (440 to 680 px). The logos are square 200 x 200 tiles with the mark in the middle third, so the strip was 158 px tall for marks about 30 px high. Each tile now shows its middle 45 %: the marks keep their size and the strip is 90 px. The band also touches its neighbours now. The usual gap above and below it showed as two empty Pearl stripes between solid blocks (the trust strip above, the footer's oat newsletter band below), so it sits right under the trust strip and right on the newsletter band. This holds only while the saved order puts it there. Below 990 px, the trust strip's 2 x 2 grid had a 24 px gap that broke its dividers into pieces and left an empty row between the pairs. The lines now join, and the cells use the page's 16 px edge (they were at 10 to 12 px), and no label wraps onto more lines than before.
+
+**11. Offer bar (all pages).** The bar is 34 px tall with 12 px text (it was 29 px and 11.5 px). PREPAID5 is now a square chip with a copy icon: a tap puts the code on the clipboard and the icon turns into a tick for 1.8 s, and screen readers hear "Copied PREPAID5". The words are the same: `sk-enhance.js` builds the chip from the bar's own bold text, and leaves the bar alone if its message has no code. The bar is now Wine (`#6A1228`, the brand's one accent) with Pearl text at 11.4:1, so the offer stands apart from the soft-black hero and from the pearl header on other pages. The brand guide keeps bars neutral, so this is open item D10 for the founder; going back to Pearl means deleting one block in `skims.css`. The hero also started 1 px below the header's edge, which left a hairline of page background above it; the header now pulls it up by its full height.
+
+**Kept as decided:** underlined hero links on desktop, crimson sale prices, outfit-first collection tiles, the wine "Built for skin" panel and its plain-box chip, the full-size story headline, the soft-black bands.
+
+**Files:** new `theme-files/css/sk-home.css` (and `preview-site/assets/css/sk-home.css`); `skims.css` (5 rules, a "v1.3: footer" block and a "v1.3: announcement bar" block); `sk-cards.js` (quick-add names); `sk-enhance.js` (WhatsApp tile hides from the top of the footer; the offer code copies on tap); `build-scripts/build.py` (loads `sk-home.css` on `/`). Docs: `docs/01` sections 5 and 6 (M29, M30), `docs/05` B, `docs/07` C12 and D7 to D10, `docs/08` (announcement bar check).
+
+**Tests:** gaps measured at 1440 and 390 px; no sideways scroll at 320, 360, 390, 430, 768, 820, 1024, 1280 and 1440 px; no script errors. Chromium only, like the earlier versions.
+
 ## v1.2, 2 Dec 2026, late evening (Skims-exact collection cards, product page title first + tabs)
 
 **1. Collection / product cards copied from skims.com (measured in a real browser at 1440 and 390 px)**

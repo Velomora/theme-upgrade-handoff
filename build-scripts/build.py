@@ -1174,7 +1174,7 @@ def all_urls():
 
 
 def main():
-    ver = str(int(max(os.path.getmtime(os.path.join(SITE, "assets", p)) for p in ("css/skims.css", "js/skeleton.js", "js/sk-enhance.js", "css/sk-layout.css", "js/sk-layout.js", "css/sk-pdp.css", "js/sk-pdp.js") if os.path.exists(os.path.join(SITE, "assets", p)))))
+    ver = str(int(max(os.path.getmtime(os.path.join(SITE, "assets", p)) for p in ("css/skims.css", "css/sk-home.css", "js/skeleton.js", "js/sk-enhance.js", "css/sk-layout.css", "js/sk-layout.js", "css/sk-pdp.css", "js/sk-pdp.js") if os.path.exists(os.path.join(SITE, "assets", p)))))
     only = sys.argv[1:] or None
     built = 0
     for u in all_urls():
@@ -1188,7 +1188,7 @@ def main():
         title, desc, bodycls, inner = transform(raw, u)
         html = SHELL.format(title=htmllib.escape(title),
                             desc=desc.replace('"', "&quot;"), bodycls=bodycls, inner=inner, ver=ver, opts=OPTS_JSON, cards=CARDS_JSON,
-                            layout_head=((f'<link rel="stylesheet" href="/assets/css/sk-cards.css?v={ver}">\n') + (f'<link rel="stylesheet" href="/assets/css/sk-pdp.css?v={ver}">\n' if u.startswith('/products/') else '') + (f'<link rel="stylesheet" href="/assets/css/sk-tools.css?v={ver}">\n' if u.startswith('/pages/') else '') + (f'<link rel="stylesheet" href="/assets/css/sk-layout.css?v={ver}">\n' if LAYOUT_EDITOR else '')),
+                            layout_head=((f'<link rel="stylesheet" href="/assets/css/sk-cards.css?v={ver}">\n') + (f'<link rel="stylesheet" href="/assets/css/sk-home.css?v={ver}">\n' if u == '/' else '') + (f'<link rel="stylesheet" href="/assets/css/sk-pdp.css?v={ver}">\n' if u.startswith('/products/') else '') + (f'<link rel="stylesheet" href="/assets/css/sk-tools.css?v={ver}">\n' if u.startswith('/pages/') else '') + (f'<link rel="stylesheet" href="/assets/css/sk-layout.css?v={ver}">\n' if LAYOUT_EDITOR else '')),
                             layout_body=((f'<script src="/assets/js/sk-pdp.js?v={ver}"></script>\n' if u.startswith('/products/') else '') + (f'<script src="/assets/js/sk-layout.js?v={ver}"></script>\n' if LAYOUT_EDITOR else '')))
         dest = os.path.join(SITE, outf)
         os.makedirs(os.path.dirname(dest), exist_ok=True)

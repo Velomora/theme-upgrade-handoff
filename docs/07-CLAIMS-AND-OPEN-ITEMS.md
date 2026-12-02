@@ -1,6 +1,6 @@
 # Claims to verify, risks and open questions
 
-Status 2 Dec 2026 (package v1.2). Nothing here is hidden on purpose: this is the list of everything we are **not** sure about. Each item says who decides. "Founder" = Faiz. "Dev" = Rahman bhai.
+Status 2 Dec 2026 (package v1.3). Nothing here is hidden on purpose: this is the list of everything we are **not** sure about. Each item says who decides. "Founder" = Faiz. "Dev" = Rahman bhai.
 
 Priority: **A** = fix or decide before the redesign goes live. **B** = should do soon after. **C** = nice to have.
 
@@ -21,6 +21,7 @@ Priority: **A** = fix or decide before the redesign goes live. **B** = should do
 | C9 | C | **Bridal kit option names carry emoji** on live (e.g. "Choose Nipple Cover (Invisible Under Every Bridal Look)" with a bride emoji). The brand guideline says no emoji on the website. | Live data. | Quick shop shows shortened names without emoji; product page shows live names. | Founder: keep or remove emoji in the Shopify option names (needs variant-option rename). |
 | C10 | A | **Review counts disagree on live.** | The home eyebrow says "1,400+ verified reviews"; `/pages/reviews` shows about 3,800. The saved review photos' file names show bulk uploads (for example 8 bodysuit reviews within 8 seconds on 12 Aug 2026, 3 bra reviews in one second on 16 Jun 2026). | Left as live; the preview only restyles. Nothing was added or invented. | Founder: reconcile the numbers; check that every review shown is genuine before promoting reviews in ads (platforms and consumer rules treat fake reviews seriously). |
 | C11 | B | **Audit findings from 1 Dec that design alone cannot fix.** | No COD / returns / pincode-delivery line on product pages; rating counts differ between places. | Not added (rule: no new copy). The buy box keeps the live lines plus two assurance lines (secure payment, discreet packaging). | Founder: decide if a COD / returns line should be added (copy). |
+| C12 | B | **Home hero claims: "India's first comfort-led invisible bodywear" and "Medical-grade".** | Both are in the live hero text. | Left as the live text (v1.3 changed design only). | Founder: keep proof on file for both, or soften the wording. |
 
 ### 1b. New text that is NOT on the live site (the only words we added)
 
@@ -57,6 +58,10 @@ The rule was "same words as live". These interface and assurance strings are the
 | D4 | B | The preview's section order is the founder's saved order (product: main, attributes, why_women, features, popular, video, reviews, press, faq, retailers). | Do not reset without asking. |
 | D5 | C | Hero text colour on photos: white over a flat tint (no gradient). Check again with real photos. | Works with the AI hero. |
 | D6 | C | Section colours on product pages (wine, ivory, soft black in turns, `sk-pdp.css`) were chosen for the AI garments. With real garments, re-pick colours by the "colour follows the photo" rule. | Re-check at the shoot. |
+| D7 | B | **Home: every "New arrivals" card says "Sale".** When all four carry the tag, it singles nothing out. | Unchanged (live data). Founder: show the tag only on real markdowns? |
+| D8 | C | **Home: cards show full listing titles** ("Strapless Backless Adhesive Bra for Women \| Stick-On Invisible Bra"), written for marketplace search. | Unchanged. A short display name (for example a metafield) would sit better four across. |
+| D9 | B | **Home: the marketplace band is the last section** before the footer, so it points shoppers to other stores as they finish the page. | Unchanged, it is the saved order (D4). Founder: move it higher, or keep it last. |
+| D10 | B | **Offer bar in Wine** (`#6A1228`, Pearl text, 11.4:1) on every page, so the PREPAID5 offer stands apart from the soft-black hero and the pearl header. The brand guide (rule 2) keeps bars neutral. | **v1.3** uses Wine. Founder: keep Wine, or go back to Pearl (delete the Wine block in the "v1.3: announcement bar" part of `skims.css`). |
 
 ## 4. Engineering risks
 

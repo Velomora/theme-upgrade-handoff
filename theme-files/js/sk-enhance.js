@@ -330,9 +330,49 @@
       sync();
       if (mq.addEventListener) mq.addEventListener('change', sync); else mq.addListener(sync);
     }
-    var big = document.querySelector('.vm-footer__giant');
-    if (big && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { document.body.classList.toggle('sk-ftr-in', es[0].isIntersecting); }, { threshold: 0.2 }).observe(big);
+    /* v1.3: the floating WhatsApp tile steps aside as soon as the footer starts (the footer lists the WhatsApp number);
+       it used to wait for the giant wordmark, so it sat on the newsletter and the address while people read them */
+    var ftr = document.querySelector('.vm-footer');
+    if (ftr && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { document.body.classList.toggle('sk-ftr-in', es[0].isIntersecting); }, { threshold: 0 }).observe(ftr);
     }
+  })();
+  /* ---- v1.3: the offer code in the announcement bar copies on tap. The text stays as written: "use " stays plain and the code
+     becomes a square chip with a copy icon, which turns into a tick once the code is on the clipboard ---- */
+  (function offerCode() {
+    var bar = document.querySelector('.vm-announcement');
+    var st = bar && bar.querySelector('strong');
+    if (!st || st.children.length) return;
+    var m = /^([\s\S]*?)([A-Z0-9]{4,20})\s*$/.exec(st.textContent);
+    if (!m || !/[A-Z]/.test(m[2])) return;
+    var code = m[2], timer;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sk-code';
+    btn.setAttribute('aria-label', 'Copy code ' + code);
+    var txt = document.createElement('span');
+    txt.textContent = code;
+    btn.appendChild(txt);
+    btn.insertAdjacentHTML('beforeend',
+      '<svg class="sk-code__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" focusable="false"><rect x="8" y="8" width="13" height="13"/><path d="M16 8V3H3v13h5"/></svg>' +
+      '<svg class="sk-code__done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>');
+    var live = document.createElement('span');
+    live.className = 'sk-sr';
+    live.setAttribute('aria-live', 'polite');
+    st.textContent = m[1];
+    st.appendChild(btn);
+    bar.appendChild(live);
+    function done() {
+      btn.classList.add('is-copied');
+      live.textContent = 'Copied ' + code;
+      clearTimeout(timer);
+      timer = setTimeout(function () { btn.classList.remove('is-copied'); live.textContent = ''; }, 1800);
+    }
+    function pick() { var r = document.createRange(), s = window.getSelection(); r.selectNodeContents(txt); s.removeAllRanges(); s.addRange(r); }
+    btn.addEventListener('click', function () {
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(code).then(done, pick); return; }
+      pick();
+      try { if (document.execCommand('copy')) done(); } catch (e) {}
+    });
   })();
 })();
