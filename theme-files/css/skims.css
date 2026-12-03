@@ -1089,6 +1089,24 @@ body.sk .vm-footer .vm-footer__certification-number{color:var(--ink-3)}
 body.sk .vm-footer .vm-footer__socials{gap:0;margin:18px 0 0 -13px}
 body.sk .vm-footer .vm-footer__socials a{width:44px;height:44px;align-items:center;justify-content:center;border:0;border-radius:0}
 body.sk .vm-footer .vm-footer__socials svg{width:18px;height:18px}
+/* brand column, second pass: it keeps the brand and the ways to reach us. sk-enhance.js puts WhatsApp and email on lines of
+   their own, as links, and moves the address and the ISO line down to the fine print by the copyright. The words stay */
+body.sk .vm-footer .vm-footer__about{max-width:46ch}
+body.sk .vm-footer .vm-footer__contact .sk-ftr-line{display:block}
+body.sk .vm-footer .vm-footer__contact a{display:inline-block;padding:4px 0;color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;background-origin:content-box;background-clip:content-box;transition:background-size .35s ease}
+body.sk .vm-footer .vm-footer__contact a:hover{background-size:100% 1px}
+body.sk .vm-footer .vm-footer__contact .sk-ftr-note{font-weight:400;color:var(--ink-3);white-space:nowrap}
+/* the fine print: address and ISO line over the copyright row, each pair split left and right; one column on phones */
+body.sk .vm-footer .vm-footer__legalrow.sk-ftr-reg{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:6px 32px;line-height:1.6}
+body.sk .vm-footer .sk-ftr-reg > :nth-child(even){justify-self:end;text-align:right}
+body.sk .vm-footer .sk-ftr-reg .vm-footer__address,body.sk .vm-footer .sk-ftr-reg .vm-footer__certification{font:inherit;line-height:inherit;margin:0;max-width:none}
+body.sk .vm-footer .sk-ftr-reg .vm-footer__address{text-wrap:balance}
+body.sk .vm-footer .sk-ftr-reg .vm-footer__certification a{background:none;padding-bottom:0;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:749px){
+  body.sk .vm-footer .vm-footer__legalrow.sk-ftr-reg{grid-template-columns:minmax(0,1fr);row-gap:4px}
+  body.sk .vm-footer .sk-ftr-reg > :nth-child(even){justify-self:start;text-align:left}
+  body.sk .vm-footer .sk-ftr-reg .vm-footer__certification{margin-bottom:12px}
+}
 /* ===== v1.3: announcement bar (all pages) ===== */
 /* a steadier bar (34px, 12px text, was 29px and 11.5px) and the offer code as a square chip that copies on tap; sk-enhance.js
    builds the chip from the bar's own <strong>, so the words do not change */
@@ -1111,3 +1129,15 @@ body.sk .vm-announcement .sk-code{border-color:rgba(250,248,244,.5)}
 body.sk .vm-announcement .sk-code:focus-visible{outline-color:var(--cream,#f6eee6)}
 @media (hover:hover){body.sk .vm-announcement .sk-code:hover{background:rgba(250,248,244,.12);border-color:rgba(250,248,244,.85)}}
 body.sk .sk-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ===== v1.3: header icon tap areas (all pages, phones and tablets) ===== */
+/* search, account and bag were 28 to 30px wide and 36 to 38px tall with 4px between them; each gets an invisible hit area that
+   reaches 2px past each side (so neighbours meet without overlapping) and 4px above and below, and the menu button becomes 44 x 44.
+   The icons carry a 1px clear border and ::after is placed from inside it, so each inset is 1px more than the reach. */
+@media (max-width:1279px){
+  body.sk .vm-header .vm-iconbtn{position:relative}
+  body.sk .vm-header .vm-iconbtn::after{content:"";position:absolute;inset:-5px -3px}
+  body.sk .vm-header .vm-header__burger::after{inset:-5px}
+}
+/* under 360px the icons are only 3px apart, so the sides reach 1px */
+@media (max-width:359px){body.sk .vm-header .vm-iconbtn:not(.vm-header__burger)::after{inset:-5px -2px}}

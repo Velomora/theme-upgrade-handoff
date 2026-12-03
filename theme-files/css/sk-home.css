@@ -86,16 +86,22 @@ body.sk main[data-template="index"] .vm-pcard__add .vm-btn::after{content:"";pos
   body.sk main[data-template="index"] .vm-signature__row>div>*:first-child{font-size:15px;letter-spacing:.1em}
   body.sk main[data-template="index"] .vm-signature__row>div>*:not(:first-child){font-size:15px}
 }
+/* tablets: once the panel stacks under its photo, its text starts on the page edge too (it sat 49 to 52px in) */
+@media (min-width:750px) and (max-width:989px){body.sk main[data-template="index"] .vm-signature__grid>div:first-child{padding:64px var(--pad) 72px}}
 
 /* ---------- 6. collection tiles: the arrow belongs to its own label ---------- */
 /* (pushed to the far right, each arrow sat 16px from the next tile's label and read as "> BODY TAPE") */
 body.sk main[data-template="index"] .vm-collections__tile>.vm-collections__name{justify-content:flex-start !important;align-items:center;gap:10px !important}
 body.sk main[data-template="index"] .vm-collections__name svg{flex:none;transition:transform .35s cubic-bezier(.2,.7,.1,1)}
 @media (hover:hover){body.sk main[data-template="index"] .vm-collections__tile:hover .vm-collections__name svg{transform:translateX(4px)}}
+/* phones: a wrapped label sat 10px above the next row's photo and 10px under its own, so it read as either; the rows now have 28px between them */
+@media (max-width:749px){body.sk main[data-template="index"] .vm-collections__grid{row-gap:28px}}
 
 /* ---------- 7. "Dress with purpose": a real weight instead of a browser-made italic ---------- */
 /* (only Barlow Condensed 600/700/800 upright are loaded, so 400 italic was synthesised by the browser) */
 body.sk main[data-template="index"] .vm-band__panel .vm-band__sub{font:600 clamp(19px,1.8vw,26px)/1.2 var(--font-display) !important;font-style:normal !important;letter-spacing:.02em;text-transform:none;margin:16px 0 30px}
+/* up to 1023px the band stacks, and its text sat 40px in on phones and tablets while every other section starts on the page edge */
+@media (max-width:1023px){body.sk main[data-template="index"] .vm-band__content{padding-inline:0}}
 
 /* ---------- 8. story: the quote and its sentence read as one ---------- */
 /* the colon after the quote was hidden, so the paragraph seemed to start with a lower-case "that"; the live text
@@ -130,3 +136,15 @@ body.sk main[data-template="index"] .vm-logostrip--band.sk-mkt-real .vm-logostri
 body.sk main[data-template="index"]>.shopify-section:has(>.vm-trust)+.shopify-section:has(>.vm-logostrip--band.sk-mkt-real){margin-top:0 !important}
 body.sk main[data-template="index"]>.shopify-section:has(>.vm-trust):has(+.shopify-section>.vm-logostrip--band.sk-mkt-real) .vm-trust__grid{border-bottom:0}
 body.sk:has(main[data-template="index"]>.shopify-section:last-child>.vm-logostrip--band.sk-mkt-real) .vm-footer{margin-top:0;border-top:0}
+
+/* ---------- 13. reviews: each review reads as one card ---------- */
+/* (the idea came from a Lovable pass, kept to the brand: a flat Oat panel, square corners, no shadow, ink stars) */
+body.sk main[data-template="index"] .sk-rev__card{background:var(--tint)}
+body.sk main[data-template="index"] .sk-rev__media{margin:10px 10px 0}
+body.sk main[data-template="index"] .sk-rev__body{padding:18px 20px 20px}
+body.sk main[data-template="index"] .sk-rev__text{margin-bottom:18px}
+body.sk main[data-template="index"] .sk-rev__who{padding-top:14px;border-top:1px solid var(--line-2)}
+/* desktop shows three whole cards, so no review is cut mid-word at the right edge; tablets and phones keep the peek that says "swipe" */
+@media (min-width:990px){body.sk main[data-template="index"] .sk-rev{--per:3}}
+/* phones: a slimmer frame, so the review text keeps most of the 252px card */
+@media (max-width:749px){body.sk main[data-template="index"] .sk-rev__media{margin:8px 8px 0}body.sk main[data-template="index"] .sk-rev__body{padding:16px 16px 18px}}

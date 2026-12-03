@@ -100,8 +100,8 @@ Load after the live `base.css` / `velomora.css` / component CSS:
 
 | # | file | what it is | pages |
 |---|---|---|---|
-| 1 | `skims.css` (92 KB) | the look: tokens, type, buttons, header, footer, hero, home sections, collection grid, blog, forms | all |
-| 2 | `sk-cards.css` (13 KB) | product card slider, colour dots, quick shop sheet, cart drawer items / recommendations, mobile shop toolbar | all |
+| 1 | `skims.css` (99 KB) | the look: tokens, type, buttons, header, footer, hero, home sections, collection grid, blog, forms | all |
+| 2 | `sk-cards.css` (18 KB) | product card slider, colour dots, quick shop sheet, cart drawer items / recommendations, mobile shop toolbar | all |
 | 2b | `sk-home.css` (12 KB) | **v1.3** home page polish: one section rhythm (88 px, 64 px on phones), tablet hero, card rows that line up, tile arrows, contrast and small-text fixes. Load it from the home template only, after `sk-cards.css` | home (`/`) |
 | 3 | `sk-pdp.css` (38 KB) | product page: stacked gallery, pinned buy box, section rhythm, FAQ, reviews, press, marketplace band | `/products/*` |
 | 4 | `sk-tools.css` (17 KB) | calculators, converter, size finder, what-to-wear-under, contact form | `/pages/*` |
@@ -129,7 +129,7 @@ Everything not listed is the live markup, unchanged. "Section" = the section key
 |---|---|---|---|
 | M1 | every page | `<body class="sk">`; the new CSS / JS links; `window.skCards` and `window.skOptions` data (preview only, see 7) | all |
 | M2 | announcement bar | the countdown timer is removed (the offer text line stays) | `skims.css` |
-| M3 | footer | the three link columns become `<details class="sk-ftr-acc">` accordions on phones (open and inert on wider screens); giant real-colour wordmark; WhatsApp float tile steps aside near the footer | `skims.css`, `sk-enhance.js` |
+| M3 | footer | the three link columns become `<details class="sk-ftr-acc">` accordions on phones (open and inert on wider screens); giant real-colour wordmark; WhatsApp float tile steps aside near the footer. **v1.3:** in the brand column, WhatsApp and email become links, each on its own line. The address and ISO line move into the fine print row (`.vm-footer__legalrow.sk-ftr-reg`) with the same words. You can also do this in the footer Liquid | `skims.css`, `sk-enhance.js` |
 | M4 | header dropdowns | six dropdowns get a photo tile (`a.sk-mega__tile`) next to the links (Shop all bras, Shapewear, Nipple covers, Boob tape, Kits, Resources) | `skims.css`; images `mega-*.jpg` |
 | M5 | home `hero` | `sk-hero-real`; optional video slot `video.sk-hero-video` with pause button (falls back to the poster photo if no file); copy, two buttons and four category links are restyled as one block | `skims.css`, `sk-enhance.js` |
 | M6 | home `collections` | each of the 4 tiles gets a second image `img.sk-outfit` (the outfit photo answers "What are you dressing for?"); the product photo shows on hover (and as a slow crossfade on phones) | `skims.css` |
@@ -164,7 +164,7 @@ Everything not listed is the live markup, unchanged. "Section" = the section key
 
 | file | does | production? |
 |---|---|---|
-| `sk-enhance.js` | footer accordions, hero loop controls, marketplace slider, review slider, story count-up, header top state, gallery progress bar, sticky-bar option chip (opens the option sheet) | yes (port) |
+| `sk-enhance.js` | footer accordions, footer contact links and fine print, hero loop controls, marketplace slider, review slider, story count-up, header top state, gallery progress bar, sticky-bar option chip (opens the option sheet) | yes (port) |
 | `sk-pdp.js` | gallery counter + stacked-photo logic, sticky bar show / hide, "Features of" video entrance, **v1.2: builds the tabs from the accordions** (v1.1: the old Buy now handler is gone) | yes (port) |
 | `sk-cards.js` | card slider (arrows, loop, mouse drag, progress line), colour dots, **quick shop sheet**, cart-drawer recommendations | yes, but see below |
 | `skeleton.js` | localStorage cart, network stubs, quick reveal on scroll | **NO. Preview stand-in.** Replace with Shopify |
@@ -192,7 +192,7 @@ Section order by template (live order unless the founder changed it):
 - **About:** hero, intro, stats, promises, press, today, talk, featured. **News:** intro, press, featured. **Certifications:** certificate, faq. **Contact:** main, form. **Reviews:** main, custom liquid grid.
 - **Tool pages:** the tool section, then prose / table, steps (shapewear finder), FAQ.
 
-Mobile specifics worth knowing: collection filter chips are one sticky 52px line (chips scroll sideways, sort box at right); the product gallery is a swipe slider with a tiny counter pill top-right; the header is burger left, logo centred, three 28px icons tight at the right.
+Mobile specifics worth knowing: collection filter chips are one sticky 52px line (chips scroll sideways, sort box at right); the product gallery is a swipe slider with a tiny counter pill top-right; the header is burger left, logo centred, three 28px icons tight at the right (v1.3: each with a taller invisible tap area, see `05` Header).
 
 ---
 

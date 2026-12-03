@@ -330,6 +330,43 @@
       sync();
       if (mq.addEventListener) mq.addEventListener('change', sync); else mq.addListener(sync);
     }
+    /* v1.3: the brand column keeps the brand and the ways to reach us. WhatsApp and email go on lines of their own, as links
+       (the dot between them goes), and the address and the ISO line move down to the fine print by the copyright. The words
+       stay as written; without this script the column simply looks as before */
+    var brand = document.querySelector('.vm-footer__brand');
+    var contact = brand && brand.querySelector('.vm-footer__contact');
+    if (contact && !contact.children.length) {
+      var parts = contact.textContent.replace(/\s+/g, ' ').trim().split(/ [·•|] /);
+      if (parts.length > 1) {
+        var waLink = document.querySelector('a[href*="wa.me/"]');
+        contact.textContent = '';
+        parts.forEach(function (t) {
+          var m = /^(.*?)\s*(\([^)]*\))?$/.exec(t), main = m[1], digits = main.replace(/\D/g, ''), href = null;
+          if (/^\S+@\S+\.\S+$/.test(main)) href = 'mailto:' + main;
+          else if (/whatsapp/i.test(main) && digits.length > 9) href = waLink ? waLink.getAttribute('href') : 'https://wa.me/' + digits;
+          var line = document.createElement('span');
+          line.className = 'sk-ftr-line';
+          var a = document.createElement(href ? 'a' : 'span');
+          a.textContent = main;
+          if (href) { a.href = href; if (href.indexOf('mailto:') !== 0) { a.target = '_blank'; a.rel = 'noreferrer'; } }
+          line.appendChild(a);
+          if (m[2]) {
+            var note = document.createElement('span');
+            note.className = 'sk-ftr-note';
+            note.textContent = m[2];
+            line.appendChild(document.createTextNode(' '));
+            line.appendChild(note);
+          }
+          contact.appendChild(line);
+        });
+      }
+    }
+    var legalRow = document.querySelector('.vm-footer__legalrow');
+    var reg = brand ? [].slice.call(brand.querySelectorAll('.vm-footer__address, .vm-footer__certification')) : [];
+    if (legalRow && reg.length === 2) {
+      reg.reverse().forEach(function (el) { legalRow.insertBefore(el, legalRow.firstChild); });
+      legalRow.classList.add('sk-ftr-reg');
+    }
     /* v1.3: the floating WhatsApp tile steps aside as soon as the footer starts (the footer lists the WhatsApp number);
        it used to wait for the giant wordmark, so it sat on the newsletter and the address while people read them */
     var ftr = document.querySelector('.vm-footer');
