@@ -1,0 +1,71 @@
+/* Velomora home: trials for the founder (v1.3). Not decided; each block is one idea to say yes or no to.
+   Loaded on the home page only, after sk-home.css. sk-home-try.js switches the trials on as classes on <html>:
+   try-hero, try-header, try-tiles, try-names, try-news. Add ?try=off to the address to see the page without them,
+   or ?try=hero,tiles (any list) to see only some. To drop one trial, delete its block; to drop all, delete this file
+   and sk-home-try.js. The ideas came from a Lovable pass; these versions keep to the brand guide: flat colour, square
+   corners, no shadows, motion under 0.4s, nothing under 11px. */
+
+/* ---------- T1. hero: real buttons and a framed row of category links on desktop ---------- */
+/* phones and tablets already show two buttons and a 2 x 2 link table; desktop had underlined text links (founder's call) */
+@media (min-width:990px){
+  html.try-hero body.sk .vm-hero.sk-hero-real .vm-hero__ctas{display:flex;gap:12px;margin-top:30px}
+  html.try-hero body.sk .vm-hero.sk-hero-real .vm-hero__ctas .vm-btn,
+  html.try-hero body.sk .vm-hero.sk-hero-real .vm-hero__ctas .vm-btn.vm-btn--accent{display:inline-flex !important;align-items:center;justify-content:center;gap:10px;min-height:50px !important;height:50px;padding:0 30px !important;border:1px solid rgba(246,238,230,.78) !important;border-radius:0;background:transparent !important;background-image:none !important;color:var(--cream) !important;font:700 12px/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;animation:none !important;transition:background-color .3s ease,color .3s ease,border-color .3s ease}
+  html.try-hero body.sk .vm-hero.sk-hero-real .vm-hero__ctas .vm-btn.vm-btn--accent{background:var(--cream) !important;border-color:var(--cream) !important;color:var(--ink) !important}
+  html.try-hero body.sk .vm-hero.sk-hero-real .vm-hero__ctas .vm-btn:not(.vm-btn--accent):hover{background:rgba(246,238,230,.12) !important}
+  html.try-hero body.sk .vm-hero.sk-hero-real .vm-hero__ctas .vm-btn.vm-btn--accent:hover{background:#fff !important;border-color:#fff !important}
+
+  html.try-hero body.sk .vm-hero.sk-hero-real .vm-hero__chips{display:inline-grid !important;grid-template-columns:repeat(4,auto);width:max-content;max-width:100%;align-self:flex-start;gap:0 !important;margin-top:28px !important;border:1px solid rgba(246,238,230,.34);background:rgba(20,18,17,.4)}
+  html.try-hero body.sk .vm-hero.sk-hero-real .vm-hero__chip{display:flex !important;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:0 14px 0 16px !important;border-left:1px solid rgba(246,238,230,.2) !important;font:600 11.5px/1.2 var(--font-body);letter-spacing:.13em;opacity:1 !important;transition:background-color .3s ease}
+  html.try-hero body.sk .vm-hero.sk-hero-real .vm-hero__chip:first-child{border-left:0 !important}
+  html.try-hero body.sk .vm-hero.sk-hero-real .vm-hero__chip::after{inset:0}
+  html.try-hero body.sk .vm-hero.sk-hero-real .vm-hero__chip:hover{background:rgba(246,238,230,.08)}
+}
+/* small laptops: two equal buttons, kept inside the width the links used before, so they stay off her arm */
+@media (min-width:990px) and (max-width:1279px){
+  html.try-hero body.sk .vm-hero.sk-hero-real .vm-hero__ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:280px}
+  html.try-hero body.sk .vm-hero.sk-hero-real .vm-hero__ctas .vm-btn,
+  html.try-hero body.sk .vm-hero.sk-hero-real .vm-hero__ctas .vm-btn.vm-btn--accent{padding:0 8px !important;gap:8px;font-size:11px;letter-spacing:.1em}
+}
+/* up to 1365px the one-row frame would reach her fingers, so the links stay a framed 2 x 2 table there */
+@media (min-width:990px) and (max-width:1365px){
+  html.try-hero body.sk .vm-hero.sk-hero-real .vm-hero__chips{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:310px}
+  html.try-hero body.sk .vm-hero.sk-hero-real .vm-hero__chip{gap:6px;padding:0 8px 0 10px !important;font-size:11px;letter-spacing:.1em}
+  html.try-hero body.sk .vm-hero.sk-hero-real .vm-hero__chip:nth-child(odd){border-left:0 !important}
+  html.try-hero body.sk .vm-hero.sk-hero-real .vm-hero__chip:nth-child(n+3){border-top:1px solid rgba(246,238,230,.2) !important}
+}
+
+/* ---------- T2. header: solid Pearl over the hero too ---------- */
+/* it was see-through with white icons while the page sat at the top; now it always looks the way it does after a scroll */
+html.try-header body.sk.sk-top .vm-header{background:rgba(250,248,244,.96) !important;border-bottom-color:var(--line) !important}
+html.try-header body.sk.sk-top .vm-header :is(.vm-header__link,.vm-iconbtn){color:var(--ink) !important}
+html.try-header body.sk.sk-top .vm-header .vm-header__logo img{filter:none !important}
+html.try-header body.sk.sk-top .vm-header .vm-header__count{background:var(--ink) !important;color:#fff !important}
+
+/* ---------- T3. collection tiles: the label sits on the photo ---------- */
+/* a flat soft-black strip (the brand guide allows a flat scrim, not a gradient) and a small number on the backdrop */
+html.try-tiles body.sk main[data-template="index"] .vm-collections__grid{counter-reset:sk-tile}
+html.try-tiles body.sk main[data-template="index"] .vm-collections__tile{overflow:hidden;counter-increment:sk-tile}
+html.try-tiles body.sk main[data-template="index"] .vm-collections__tile>.vm-collections__shade{display:none !important}
+html.try-tiles body.sk main[data-template="index"] .vm-collections__tile>.vm-collections__name{position:absolute !important;left:0;right:0;bottom:0;z-index:3;display:flex !important;align-items:center;justify-content:space-between !important;gap:12px !important;padding:14px 16px !important;background:rgba(42,39,34,.82) !important;color:var(--cream) !important;font:600 12px/1.3 var(--font-body) !important;letter-spacing:.12em !important}
+html.try-tiles body.sk main[data-template="index"] .vm-collections__grid .vm-collections__tile::after{content:"0" counter(sk-tile);display:block !important;position:absolute;left:16px;top:14px;z-index:3;padding-bottom:5px;border-bottom:1px solid currentColor;color:var(--ink);font:600 11px/1 var(--font-body);letter-spacing:.16em}
+@media (max-width:989px){
+  html.try-tiles body.sk main[data-template="index"] .vm-collections__tile>.vm-collections__name{padding:11px 12px !important;font-size:11px !important;letter-spacing:.08em !important}
+  html.try-tiles body.sk main[data-template="index"] .vm-collections__grid .vm-collections__tile::after{left:12px;top:12px}
+}
+/* phones: with the label inside its photo, the rows no longer need 28px between them */
+@media (max-width:749px){html.try-tiles body.sk main[data-template="index"] .vm-collections__grid{row-gap:8px}}
+
+/* ---------- T4. short product names on cards (the names themselves come from sk-home-try.js) ---------- */
+/* phones: a one-line name keeps an empty second line, so its price stays level with the card beside it */
+@media (max-width:749px){html.try-names body.sk main[data-template="index"] .vm-featured .vm-pcard__name{min-height:40px}}
+
+/* ---------- T5. newsletter band in Wine (home only) ---------- */
+html.try-news body.sk .vm-footer .vm-footer__newsband{background:var(--wine-skims) !important;color:var(--cream)}
+html.try-news body.sk .vm-footer .vm-footer__newsband :is(.vm-eyebrow,.vm-footer__newstitle,.vm-gps__heading){color:var(--cream) !important}
+html.try-news body.sk .vm-footer .vm-footer__newsband :is(.vm-footer__newstext,.vm-footer__formnote,.vm-gps__subtext){color:rgba(246,238,230,.8) !important}
+html.try-news body.sk .vm-footer .vm-gps--footer{border-top-color:rgba(246,238,230,.24)}
+html.try-news body.sk .vm-footer .vm-footer__form .vm-input{background:var(--pearl);border-color:var(--pearl);color:var(--ink)}
+html.try-news body.sk .vm-footer .vm-footer__newsband .vm-btn,html.try-news body.sk .vm-footer .vm-footer__newsband button[type=submit]{background:var(--cream) !important;border-color:var(--cream) !important;color:var(--wine-skims) !important}
+html.try-news body.sk .vm-footer .vm-footer__newsband .vm-btn:hover{background:#fff !important;border-color:#fff !important}
+html.try-news body.sk .vm-footer .vm-footer__newsband :is(a,button,input):focus-visible{outline:2px solid var(--cream);outline-offset:2px}

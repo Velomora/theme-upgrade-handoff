@@ -103,6 +103,7 @@ Load after the live `base.css` / `velomora.css` / component CSS:
 | 1 | `skims.css` (99 KB) | the look: tokens, type, buttons, header, footer, hero, home sections, collection grid, blog, forms | all |
 | 2 | `sk-cards.css` (18 KB) | product card slider, colour dots, quick shop sheet, cart drawer items / recommendations, mobile shop toolbar | all |
 | 2b | `sk-home.css` (12 KB) | **v1.3** home page polish: one section rhythm (88 px, 64 px on phones), tablet hero, card rows that line up, tile arrows, contrast and small-text fixes. Load it from the home template only, after `sk-cards.css` | home (`/`) |
+| 2c | `sk-home-try.css` (8 KB) | **v1.3 trials, not decided** (`docs/07` D11 to D15): hero buttons on desktop, solid header over the hero, collection labels on the photos, the Wine newsletter band. Each block is switched on by a class on `<html>` from `sk-home-try.js`. Port only the blocks the founder keeps, into `sk-home.css` | home (`/`), preview only for now |
 | 3 | `sk-pdp.css` (38 KB) | product page: stacked gallery, pinned buy box, section rhythm, FAQ, reviews, press, marketplace band | `/products/*` |
 | 4 | `sk-tools.css` (17 KB) | calculators, converter, size finder, what-to-wear-under, contact form | `/pages/*` |
 | - | `sk-layout.css` | the drag-and-drop section editor used during design. **Not for production** (it is switched off in this package) | none |
@@ -165,6 +166,7 @@ Everything not listed is the live markup, unchanged. "Section" = the section key
 | file | does | production? |
 |---|---|---|
 | `sk-enhance.js` | footer accordions, footer contact links and fine print, hero loop controls, marketplace slider, review slider, story count-up, header top state, gallery progress bar, sticky-bar option chip (opens the option sheet) | yes (port) |
+| `sk-home-try.js` | **v1.3 trials:** sets the `try-*` classes on `<html>` (`?try=off` or `?try=hero,news` in the address picks them) and shortens card names for trial T4 | **No.** Preview switch. If T4 is kept, use a short-name metafield in the card snippet instead |
 | `sk-pdp.js` | gallery counter + stacked-photo logic, sticky bar show / hide, "Features of" video entrance, **v1.2: builds the tabs from the accordions** (v1.1: the old Buy now handler is gone) | yes (port) |
 | `sk-cards.js` | card slider (arrows, loop, mouse drag, progress line), colour dots, **quick shop sheet**, cart-drawer recommendations | yes, but see below |
 | `skeleton.js` | localStorage cart, network stubs, quick reveal on scroll | **NO. Preview stand-in.** Replace with Shopify |

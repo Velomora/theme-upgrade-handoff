@@ -62,6 +62,11 @@ The rule was "same words as live". These interface and assurance strings are the
 | D8 | C | **Home: cards show full listing titles** ("Strapless Backless Adhesive Bra for Women \| Stick-On Invisible Bra"), written for marketplace search. | Unchanged. A short display name (for example a metafield) would sit better four across. |
 | D9 | B | **Home: the marketplace band is the last section** before the footer, so it points shoppers to other stores as they finish the page. | Unchanged, it is the saved order (D4). Founder: move it higher, or keep it last. |
 | D10 | B | **Offer bar in Wine** (`#6A1228`, Pearl text, 11.4:1) on every page, so the PREPAID5 offer stands apart from the soft-black hero and the pearl header. The brand guide (rule 2) keeps bars neutral. | **v1.3** uses Wine. Founder: keep Wine, or go back to Pearl (delete the Wine block in the "v1.3: announcement bar" part of `skims.css`). |
+| D11 | B | **Home hero on desktop: buttons instead of underlined links** (trial T1). "Shop now" filled in Cream, "How to wear it" outlined, category links in a thin frame. Easier to see as clickable; the founder chose underlined links. | Trial in `sk-home-try.css`. Founder: keep the trial or the underlined links. |
+| D12 | B | **Header solid Pearl over the hero** (trial T2) instead of see-through with white icons at the top of the page. | Trial. Founder: solid or see-through. |
+| D13 | B | **Collection labels on the photos** (trial T3): a flat soft-black strip at the bottom of each tile and a small 01 to 04. It covers the hem of each outfit; the founder chose outfit-first tiles with the label underneath. | Trial. Founder: labels on or under the photos. |
+| D14 | B | **Short product names on cards** (trial T4, follows D8): the listing title cut at its first " \| " or " - ", without " for Women". | Trial on the home page only, done in the script. If yes: a short-name metafield used by the card snippet on every page. |
+| D15 | B | **Newsletter band in Wine on the home page** (trial T5). With the offer bar (D10) and "Built for skin", that is three Wine areas on one page; the brand guide asks for one accent per screen. | Trial. Founder: Wine or Oat. If Wine, set the Google button inside it to `data-theme="dark"`. |
 
 ## 4. Engineering risks
 
