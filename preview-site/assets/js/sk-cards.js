@@ -30,6 +30,14 @@
   });
   window.addEventListener('resize', function () { [].forEach.call(document.querySelectorAll('.vm-pcard__media[data-sk-cs]'), paintBar); });
 
+  /* ---------- v1.3: the quick-add circle is an icon only, so give it a name screen readers can say ---------- */
+  /* Port: put the same aria-label on the button in the card snippet, e.g. aria-label="Add to bag: {{ product.title | escape }}" */
+  [].forEach.call(document.querySelectorAll('.vm-pcard__add button'), function (b) {
+    if (b.getAttribute('aria-label') || b.textContent.trim()) return;
+    var card = b.closest('.vm-pcard'), n = card && card.querySelector('.vm-pcard__name');
+    b.setAttribute('aria-label', 'Add to bag' + (n ? ': ' + n.textContent.trim() : ''));
+  });
+
   function setSet(card, urls) {
     var tr = track(card); if (!tr || !urls || !urls.length) return;
     var href = (tr.querySelector('a') || {}).getAttribute ? tr.querySelector('a').getAttribute('href') : '#';
