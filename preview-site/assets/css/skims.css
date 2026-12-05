@@ -439,6 +439,9 @@ body.sk .sk-sticky-opt{font:500 12px var(--font-body);color:var(--ink-3);margin-
 @media (prefers-reduced-motion:no-preference){
   body.sk [data-sk-reveal]{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.2,.7,.1,1),transform .7s cubic-bezier(.2,.7,.1,1)}
   body.sk [data-sk-reveal].is-in{opacity:1;transform:none}
+  /* v1.3: on reload Chrome puts the page back by keeping one element where it was; a section still 14px low (not yet
+     revealed) would make every reload land 14px further down, so these sections are never that element */
+  body.sk [data-sk-reveal]{overflow-anchor:none}
 }
 body.sk a:focus-visible,body.sk button:focus-visible,body.sk summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 /* v1.3: on the soft-black, wine and photo bands the ink ring was invisible; it is cream there */

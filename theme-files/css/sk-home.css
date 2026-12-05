@@ -64,6 +64,9 @@ body.sk main[data-template="index"] .vm-logostrip--band.sk-mkt-real .vm-eyebrow{
   body.sk .vm-hero.sk-hero-real .vm-hero__grid>div:first-child>*:nth-child(5){animation-delay:.24s}
 }
 @keyframes sk-home-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* on reload Chrome puts the page back by keeping one element where it was. If it picks the hero copy while it is still
+   12px low, every reload scrolls the page 12px further down, under the announcement bar. The copy is never that element */
+body.sk .vm-hero.sk-hero-real .vm-hero__grid>div:first-child{overflow-anchor:none}
 
 /* ---------- 4. new arrivals: names, prices and ratings line up across the row ---------- */
 /* wider screens show the four cards as one row; cards without colour dots now keep the dots' row empty */
