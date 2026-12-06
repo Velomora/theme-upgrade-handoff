@@ -374,6 +374,60 @@
       new IntersectionObserver(function (es) { document.body.classList.toggle('sk-ftr-in', es[0].isIntersecting); }, { threshold: 0 }).observe(ftr);
     }
   })();
+  /* ---- v1.3: header dropdowns. The photo shows one item, which is underlined. Pointing at or tabbing to an item whose
+     link carries data-sk-img swaps in its photo, caption and link; the first item comes back once the dropdown closes ---- */
+  (function megaPhotos() {
+    [].forEach.call(document.querySelectorAll('.vm-header__nav .sk-mega'), function (panel) {
+      var tile = panel.querySelector('.sk-mega__tile');
+      var img = tile && tile.querySelector('img');
+      var cap = tile && tile.querySelector('span');
+      var links = [].filter.call(panel.children, function (a) { return a.tagName === 'A' && a !== tile; });
+      if (!img || !cap || links.length < 2) return;
+      var first = links.filter(function (a) { return a.getAttribute('href') === tile.getAttribute('href'); })[0] || links[0];
+      if (!first.getAttribute('data-sk-img')) first.setAttribute('data-sk-img', img.getAttribute('src'));
+      var item = panel.closest('.vm-header__item'), shown = null, warmed = false, timer;
+      function show(a) {
+        var src = a.getAttribute('data-sk-img');
+        if (a === shown || !src) return;
+        if (shown) shown.classList.remove('is-shown');
+        a.classList.add('is-shown');
+        shown = a;
+        var name = a.textContent.replace(/\s+/g, ' ').trim();
+        tile.setAttribute('href', a.getAttribute('href'));
+        cap.textContent = name;
+        if (img.getAttribute('src') !== src) {
+          img.classList.remove('sk-swap');
+          void img.offsetWidth;
+          img.removeAttribute('srcset');
+          img.setAttribute('src', src);
+          img.classList.add('sk-swap');
+        }
+        img.alt = name;
+      }
+      function warm() {
+        if (warmed) return;
+        warmed = true;
+        links.forEach(function (a) { var s = a.getAttribute('data-sk-img'); if (s) { var pre = new Image(); pre.src = s; } });
+      }
+      links.forEach(function (a) {
+        a.addEventListener('mouseenter', function () { show(a); });
+        a.addEventListener('focus', function () { show(a); });
+      });
+      show(first);
+      panel.setAttribute('data-sk-live', '');
+      if (item) {
+        item.addEventListener('mouseenter', function () { clearTimeout(timer); warm(); });
+        item.addEventListener('focusin', warm);
+        item.addEventListener('mouseleave', function () {
+          clearTimeout(timer);
+          timer = setTimeout(function () { if (!item.matches(':hover') && !item.contains(document.activeElement)) show(first); }, 300);
+        });
+        item.addEventListener('focusout', function () {
+          setTimeout(function () { if (!item.matches(':hover') && !item.contains(document.activeElement)) show(first); }, 0);
+        });
+      }
+    });
+  })();
   /* ---- v1.3: the offer code in the announcement bar copies on tap. The text stays as written: "use " stays plain and the code
      becomes a square chip with a copy icon, which turns into a tick once the code is on the clipboard ---- */
   (function offerCode() {

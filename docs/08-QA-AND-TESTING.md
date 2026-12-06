@@ -67,7 +67,7 @@ Devices to cover: iPhone (Safari, current iOS), a mid-range Android phone (Chrom
 ### Header and footer
 - [ ] Burger menu (phone and tablet): uppercase rows; opening a group shows links on the left and a photo tile on the right; page dims behind; scrolls when long; closes with the burger.
 - [ ] Phone: burger left, logo centred and fully visible, search / account / bag tight at the right (28 px each, 4 px apart), down to 310 px width.
-- [ ] Dropdowns open on hover (desktop) and are reachable from the keyboard; photo tile shows.
+- [ ] Dropdowns open on hover (desktop) and are reachable from the keyboard; photo tile shows. The name whose photo shows is underlined. Pointing at or tabbing to another product swaps the photo and caption, and the first comes back on close.
 - [ ] Announcement bar shows the offer line (no countdown). Tapping the code copies it and shows a tick; the bar is Wine with Pearl text on every page.
 - [ ] Footer: three accordions on phones (tap opens), open lists on wider screens; giant wordmark in real colour; the WhatsApp tile steps aside near the footer; WhatsApp and email in the brand column are links that open WhatsApp and the mail app; the address and ISO line sit in the fine print above the copyright line.
 
