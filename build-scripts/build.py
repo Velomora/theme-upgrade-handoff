@@ -459,6 +459,15 @@ MEGA_IMAGES = {
     "/products/bridal-confidence-kit": "mega-kit.jpg",
     "/blogs/journal": "mega-guide.jpg",
 }
+# v1.3: a photo for each other product in a dropdown (make_mega.py), set as data-sk-img; sk-enhance.js swaps it in on hover
+MEGA_ITEM_IMAGES = {
+    "/products/breast-uplift": "mega-bunny.jpg",
+    "/products/butterfly-lace-up-stick-on-bra": "mega-lace.jpg",
+    "/products/all-in-one-sculpt-bodysuit-detachable-straps": "mega-sculpt.jpg",
+    "/products/bio-glue-silicone-nipple-cover": "mega-bioglue.jpg",
+    "/products/double-side-adhesive-boob-tape": "mega-dtape.jpg",
+    "/products/shapewear-kit-bundle": "mega-gym.jpg",
+}
 _CHEV = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
 
 OUTFIT_TILES = ["uplift", "tape", "shape", "covers"]
@@ -972,6 +981,10 @@ def enhance(body, page_key):
         cap.text = first.text_content().strip()
         panel.append(tile)
         panel.set("class", (panel.get("class") or "") + " sk-mega")
+        for a_ in links[1:]:
+            ifn = MEGA_ITEM_IMAGES.get((a_.get("href") or "").split("?")[0])
+            if ifn and os.path.exists(os.path.join(SITE, "assets", "img", ifn)):
+                a_.set("data-sk-img", "/assets/img/" + ifn)
     # 2b. burger menu (phones and tablets): the same photo tile inside each group, so the menu looks like the desktop dropdown
     for det in body.xpath(f".//div[{has_cls('vm-header__mobile')}]/details"):
         links = det.xpath("./a")

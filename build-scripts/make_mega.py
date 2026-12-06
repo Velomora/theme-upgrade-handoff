@@ -33,6 +33,23 @@ save(crop45("card-covers.jpg", 0.15), "mega-covers.jpg")
 save(crop45("card-tape.jpg", 0.15), "mega-tape.jpg")
 save(crop45("step-2.jpg", 0.3), "mega-guide.jpg")
 
+# v1.3: one photo per other product in a dropdown, swapped in on hover (build.py MEGA_ITEM_IMAGES).
+# The close shots are cut like the ones above; the full-length shots are zoomed to the same torso framing.
+def zoom45(path, frac, cx=0.5, fy=0.1):
+    im = Image.open(IMG / path).convert("RGB")
+    w, h = im.size
+    cw = round(w * frac); ch = round(cw * 5 / 4)
+    x0 = min(max(0, round(cx * w - cw / 2)), w - cw); y0 = round((h - ch) * fy)
+    return im.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, H), Image.LANCZOS)
+
+
+save(crop45("card-bunny.jpg", 0.15), "mega-bunny.jpg")
+save(crop45("card-lace.jpg", 0.15), "mega-lace.jpg")
+save(crop45("card-bioglue.jpg", 0.15), "mega-bioglue.jpg")
+save(zoom45("card-sculpt.jpg", 0.6, fy=0.1), "mega-sculpt.jpg")
+save(zoom45("card-dtape.jpg", 0.55, fy=0.08), "mega-dtape.jpg")
+save(zoom45("card-gym.jpg", 0.6, fy=0.12), "mega-gym.jpg")
+
 # the kit: four essentials, 2 x 2, same stone-grey as the tiles
 gap = 8
 cw, ch = (W - gap) // 2, (H - gap) // 2

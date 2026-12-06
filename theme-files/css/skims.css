@@ -1009,6 +1009,18 @@ body.sk .sk-mega__tile img{height:auto}
 body.sk .sk-mega__img{overflow:hidden;background:#e4ddd0}
 body.sk .sk-mega__img img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.1,1)}
 @media (hover:hover){body.sk .sk-mega__tile:hover .sk-mega__img img{transform:scale(1.05)}}
+/* v1.3: the dropdown names start on the panel's own edge and keep a fixed 40px from the photo (the old rule gave each link 22px inside the panel's
+   24px, so they sat 46px in while the photo sat 24px from its edge). With sk-enhance.js running, the name whose photo is
+   showing is underlined and the others are a step quieter. Pointing at a name that has a photo swaps it in */
+body.sk .vm-header__panel.sk-mega{grid-template-columns:minmax(150px,max-content) 190px;column-gap:40px;padding:24px}
+body.sk .vm-header__panel.sk-mega>a:not(.sk-mega__tile){padding:6px 0;font:400 14px/1.4 var(--font-body);background:none}
+body.sk .vm-header__panel.sk-mega>a:first-child{margin-top:-6px}
+body.sk .sk-mega[data-sk-live]>a:not(.sk-mega__tile){color:var(--ink-3);transition:color .2s ease}
+body.sk .sk-mega[data-sk-live]>a:not(.sk-mega__tile):is(:hover,:focus-visible,.is-shown){color:var(--ink)}
+body.sk .sk-mega[data-sk-live]>a.is-shown{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+body.sk .sk-mega__img img.sk-swap{animation:sk-mega-in .25s ease-out}
+@keyframes sk-mega-in{from{opacity:.25}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){body.sk .sk-mega__img img.sk-swap{animation:none}}
 
 /* footer: roundel in the logo plum, links draw an underline on hover, social icons lift, the WhatsApp tile steps aside at the bottom of the page */
 body.sk .vm-footer .vm-footer__roundel{color:#4d3132}
