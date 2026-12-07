@@ -1,5 +1,25 @@
 # Changelog
 
+## v1.4, 6 Dec 2026 (product page polish)
+
+Design and loading only, on the 13 product pages. No words changed and the founder's saved section order is kept. The new rules are one block at the end of `sk-pdp.css`. Only point 1 also touches the header on every page.
+
+**1. Faster first screen.** Every image on a product page started downloading at once: 57 files, 3.4 MB, all competing with the first photo. The first gallery photo is now fetched first (`fetchpriority="high"`), and every image below the header waits until it is close to the screen (`loading="lazy"`). The payment icons on Buy now are the one exception. Measured on the Rabbit Bunny Ups page in Chromium with the cache off, the first photo now appears after 1.4 s on a phone (it was 2.3 s) and 1.4 s on a desktop (it was 1.8 s). By the time the page settles, a phone has downloaded 2.8 MB in 38 files and a desktop 2.5 MB in 43, against 3.4 MB in 57 for both before. Nothing shifts as the images arrive (layout shift 0). On every page the six desktop dropdown photos are lazy too, so phones, which never show those dropdowns, skip about 290 KB. On phones the gallery thumbnails still pull the full 1400 px photos, because the preview keeps one size of each; on Shopify they should ask for a small size (`docs/05`, D).
+
+**2. WhatsApp tile.** On product pages the tile covered what people were reading: review stars and section headings at the left edge on desktop, and on phones, where the sticky bar lifts it 72 px, card prices, feature text and FAQ questions. It now slides away while the page scrolls down and comes back on any scroll up. Near the top of the page it always shows, and it stays visible when someone tabs to it. Other pages keep their current behaviour.
+
+**3. Photo counter and Sale tag.** The counter ("01 / 05") was a pill, and the brand has no pills, so it is now a square tag. It and the Sale tag on the first photo are both 11 px (they were 10.5 and 9 px, under the brand's smallest size) and the same height. On desktop the counter touched the header line at the top of the page. It now sits 12 px inside the photo, level with the Sale tag.
+
+**4. Buy box callouts.** The PREPAID5 line and the "Will this work under your outfit?" card were drawn in a wine tint that reads as pink on Pearl. The offer line now has the brand hairline (`#E6E0D6`) and the card is flat Oat with the same hairline. Wine stays on the icons and on the card's hover line.
+
+**5. "Popular this week".** The strapless bra card has no colour dots, so its name, price and rating sat 48 px higher than the other cards in the row. Cards now keep the dots' row even without dots, and a one-line name keeps room for two, as the home page's new arrivals already do.
+
+**6. Touch screens and phones.** Size Guide was 17 px tall to tap and the rating link 21 px. On touch screens both get an invisible 44 px tap area, and the quantity buttons are 40 px on tablets, as they already were on phones. Nothing moves on screen. On phones the review page buttons were 66 px wide, so the arrow wrapped onto a second row; they are 44 px now and fit on one row.
+
+**Files:** `sk-pdp.css` (a "v1.4: product page polish" block at the end); `sk-pdp.js` (section 4, the WhatsApp tile); `build-scripts/build.py` (new `pdp_image_loading()`; the dropdown photos are lazy); the 13 product pages and the header of every page (loading attributes); the asset `?v=` tag on all 232 pages. Docs: `docs/01` (M16 and M28 updated, new M31), `docs/05` D, `docs/08`.
+
+**Tests:** each of the 13 product pages at 390, 768 and 1440 px, compared with the same page before the change: same visible text, no sideways scroll, no script errors, no failed requests, no broken images, sticky bar as before, first photo fetched first, Sale tag and counter 11 px and square, the WhatsApp tile away while scrolling down. Checked by hand in Chrome at 375 px: the tile leaves on scroll down and returns on scroll up, and the lazy video posters in the tabs show. Chromium only, like the earlier versions.
+
 ## v1.3, 2 and 3 Dec 2026 (home page polish)
 
 Design only, mostly on the home page. No words changed and the founder's saved section order is kept. The home page rules are in one file that loads on the home page only; the few changes every page shares (points 8, 9, 11, 12 and 14) are in `skims.css`, `sk-cards.css` and `sk-enhance.js`.
