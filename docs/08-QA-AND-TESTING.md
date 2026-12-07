@@ -87,11 +87,12 @@ Devices to cover: iPhone (Safari, current iOS), a mid-range Android phone (Chrom
 - [ ] Quick shop: centred panel on desktop, bottom sheet on phone; all options; button text; Escape / backdrop closes.
 
 ### Product page
-- [ ] Desktop: photos stacked, scroll down through them; counter pill follows; buy box pinned beside them and scrolls inside itself; **first colour swatch ring not clipped**.
-- [ ] Phone: swipeable slider with a small counter pill; thumbnails.
+- [ ] Desktop: photos stacked, scroll down through them; the square counter follows (12 px inside the first photo, level with the Sale tag); buy box pinned beside them and scrolls inside itself; **first colour swatch ring not clipped**.
+- [ ] Phone: swipeable slider with a small square counter; thumbnails.
 - [ ] Trust tags show on every product except tape and shapewear.
 - [ ] Sticky bar: shows only after the buy buttons leave; one button "Add to cart" (no Buy now); the chip beside it shows the chosen size / colour and opens the option sheet; choosing there and adding works; on a 320 px phone price + chip + button fit on one line.
 - [ ] Sections in the saved order; video, reviews, press (11 logos), FAQ, marketplace band.
+- [ ] v1.4: in the buy box only the size chips, Add to cart, Buy now and the PREPAID5 code chip have frames; the PREPAID5 line is Wine and tapping the code copies it (a tick shows); the tabs are text on one hairline with a 2 px ink rule under the open one. The WhatsApp tile slides away while you scroll down and comes back when you scroll up; in DevTools (Network, Img) only the first photo and the first screen load at first, the rest as you scroll; "Popular this week" prices and ratings line up across the row; the review page buttons fit on one row on a phone.
 
 ### Cart drawer
 - [ ] Opens from the bag and after "Add to bag"; stepper (minus / number / plus) and Remove link look like the brand's own, not browser buttons; discount field; subtotal; checkout.

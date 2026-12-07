@@ -976,6 +976,7 @@ def enhance(body, page_key):
             mim.attrib.pop("data-slot", None)
             mim.set("src", "/assets/img/" + mfn)
             mim.set("width", "640"); mim.set("height", "800")
+            mim.set("loading", "lazy"); mim.set("decoding", "async")   # phones never show the desktop dropdowns, so they never fetch these
         wrap = etree.SubElement(tile, "div"); wrap.set("class", "sk-mega__img"); wrap.append(mim)
         cap = etree.SubElement(tile, "span")
         cap.text = first.text_content().strip()
@@ -1042,6 +1043,21 @@ def enhance(body, page_key):
 
 
 
+def pdp_image_loading(body):
+    """Product pages: the first gallery photo is fetched first (it is the largest thing on the first screen);
+    every other image below the header waits until it is near the screen. The payment icons on Buy now stay as they are."""
+    hdr = set(body.xpath(".//header//img"))
+    slides = body.xpath(f".//div[{has_cls('vm-gallery__slide')}]//img")
+    first = slides[0] if slides else None
+    for img in body.xpath(".//img"):
+        if img in hdr or img.get("loading") or img.get("fetchpriority"):
+            continue
+        if img is first:
+            img.set("fetchpriority", "high")
+        elif "velomora-pay-" not in (img.get("src") or ""):
+            img.set("loading", "lazy"); img.set("decoding", "async")
+
+
 def transform(raw_html, page_key):
     doc = H.fromstring(raw_html)
     title = (doc.findtext(".//title") or "Velomora").strip()
@@ -1088,6 +1104,8 @@ def transform(raw_html, page_key):
         for ch in list(frag):
             par.insert(par.index(box), ch)
         par.remove(box)
+    if page_key.startswith("/products/"):
+        pdp_image_loading(body)
     inner = "".join(H.tostring(ch, encoding="unicode") for ch in body)
     inner = inner.replace("https://velomora.com/", "/").replace("//velomora.com/", "/")
     bodycls = body.get("class") or "vm"
