@@ -1,0 +1,153 @@
+/* Velomora home page polish, v1.3 (2 Dec 2026)
+   Loaded on the home page only, after skims.css and sk-cards.css, so the other 231 pages are untouched. Design only:
+   no text changes, and the founder's saved section order is kept.
+   Port: add this file to the theme and load it from templates/index (or the home sections) after skims.css. */
+
+body.sk{
+  --home-gap:clamp(64px,6.1vw,88px);          /* the brand spec: 88px between sections, 64px on phones */
+  --home-statement:clamp(40px,5vw,72px);      /* one size for the panel headlines */
+}
+
+/* ---------- 1. one rhythm: the section wrapper gives the gap, sections add none of their own ---------- */
+/* (signature, band, steps, story, trust and the marketplace band each added 72 to 88px on top of the wrapper's 88px,
+   and steps / reviews added padding on a background that matches the page, so gaps ran from 75 to 251px) */
+body.sk main[data-template="index"]>.shopify-section{margin-top:0 !important}
+body.sk main[data-template="index"]>.shopify-section+.shopify-section{margin-top:var(--home-gap) !important}
+body.sk main[data-template="index"] section{margin-top:0 !important}
+body.sk main[data-template="index"] .vm-steps,
+body.sk main[data-template="index"] .vm-testimonials.sk-rev-real{padding-block:0 !important}
+body.sk main[data-template="index"] .vm-story.sk-story-real{padding-block:clamp(64px,7.2vw,112px) !important}
+/* the product cards keep 32px of padding under the rating; the last row gives it back so the gap is the same as the others */
+body.sk main[data-template="index"] .vm-featured .vm-product-grid{margin-bottom:-32px}
+
+/* ---------- 2. type scale: the marketplace headline matches "Built for skin" ---------- */
+/* (the story headline keeps its full size as the page's one oversized statement, and "Dress with purpose" keeps its
+   size so it still breaks into three lines) */
+body.sk main[data-template="index"] .vm-signature__title,
+body.sk main[data-template="index"] .vm-logostrip--band.sk-mkt-real .vm-eyebrow{font-size:var(--home-statement) !important;line-height:.9 !important}
+
+/* ---------- 3. hero ---------- */
+/* tablets: the reviews pill sat on top of the category links (phones already hide it) */
+@media (max-width:989px){body.sk .vm-hero__media .vm-float-pill{display:none !important}}
+
+/* small laptops and landscape tablets: a narrower copy column, so the text and category links stay on the empty black
+   instead of running over her arm */
+@media (min-width:990px) and (max-width:1279px){
+  body.sk .vm-hero.sk-hero-real .vm-hero__grid>div:first-child{max-width:min(42vw,540px)}
+  body.sk .vm-hero.sk-hero-real .vm-hero__chips{display:grid;grid-template-columns:repeat(2,max-content);gap:12px 32px}
+}
+
+/* tablets held upright: the photo moves down and right so the headline sits on the black above her shoulder, not on the bra */
+@media (min-width:750px) and (max-width:989px) and (orientation:portrait){
+  body.sk .vm-hero.sk-hero-real .vm-hero__media img{object-position:66% calc(80px - 17.8vw)}
+  body.sk .vm-hero.sk-hero-real .vm-hero__title{font-size:clamp(56px,9.4vw,88px)}
+}
+
+/* phones and tablets: the two link columns share the width evenly, so a long label wraps instead of pushing past
+   the screen edge (at 320px "Adhesive bras" ran 18px off the right) */
+@media (max-width:989px){
+  body.sk .vm-hero.sk-hero-real .vm-hero__chips{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  body.sk .vm-hero.sk-hero-real .vm-hero__chip span{min-width:0;white-space:normal}
+}
+/* desktop: the underlined links are 16px tall; an invisible frame makes each one a 32px target */
+@media (min-width:990px){
+  body.sk .vm-hero.sk-hero-real .vm-hero__chip{position:relative}
+  body.sk .vm-hero.sk-hero-real .vm-hero__chip::after{content:"";position:absolute;inset:-8px -6px}
+}
+
+/* a quiet entrance for the hero copy (under 0.4s each, no bounce; off for reduced motion) */
+@media (prefers-reduced-motion:no-preference){
+  body.sk .vm-hero.sk-hero-real .vm-hero__grid>div:first-child>*{animation:sk-home-rise .4s cubic-bezier(.2,.7,.1,1) both}
+  body.sk .vm-hero.sk-hero-real .vm-hero__grid>div:first-child>*:nth-child(2){animation-delay:.06s}
+  body.sk .vm-hero.sk-hero-real .vm-hero__grid>div:first-child>*:nth-child(3){animation-delay:.12s}
+  body.sk .vm-hero.sk-hero-real .vm-hero__grid>div:first-child>*:nth-child(4){animation-delay:.18s}
+  body.sk .vm-hero.sk-hero-real .vm-hero__grid>div:first-child>*:nth-child(5){animation-delay:.24s}
+}
+@keyframes sk-home-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* on reload Chrome puts the page back by keeping one element where it was. If it picks the hero copy while it is still
+   12px low, every reload scrolls the page 12px further down, under the announcement bar. The copy is never that element */
+body.sk .vm-hero.sk-hero-real .vm-hero__grid>div:first-child{overflow-anchor:none}
+
+/* ---------- 4. new arrivals: names, prices and ratings line up across the row ---------- */
+/* wider screens show the four cards as one row; cards without colour dots now keep the dots' row empty */
+@media (min-width:750px){
+  body.sk main[data-template="index"] .vm-featured .vm-product-grid:has(.sk-swatches) .vm-pcard{grid-template-rows:auto 48px auto auto auto auto}
+  /* names are clamped at two lines; a one-line name keeps the second line empty so its price stays level */
+  body.sk main[data-template="index"] .vm-featured .vm-pcard__name{min-height:40px}
+}
+/* the quick-add circle stays 32px but is easier to hit (44px) */
+body.sk main[data-template="index"] .vm-pcard__add .vm-btn{position:relative}
+body.sk main[data-template="index"] .vm-pcard__add .vm-btn::after{content:"";position:absolute;inset:-6px}
+
+/* ---------- 5. "Built for skin" ---------- */
+/* phones: text on the same edges as the rest of the page, smaller icon rings beside a wider text column */
+@media (max-width:749px){
+  body.sk main[data-template="index"] .vm-signature__grid>div:first-child{padding:52px var(--pad) 60px}
+  body.sk main[data-template="index"] .vm-signature__row{grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start;padding:20px 0}
+  body.sk main[data-template="index"] .vm-signature .vm-iconwell{width:44px;height:44px}
+  body.sk main[data-template="index"] .vm-signature .vm-iconwell svg{width:20px;height:20px}
+  body.sk main[data-template="index"] .vm-signature__row>div>*:first-child{font-size:15px;letter-spacing:.1em}
+  body.sk main[data-template="index"] .vm-signature__row>div>*:not(:first-child){font-size:15px}
+}
+/* tablets: once the panel stacks under its photo, its text starts on the page edge too (it sat 49 to 52px in) */
+@media (min-width:750px) and (max-width:989px){body.sk main[data-template="index"] .vm-signature__grid>div:first-child{padding:64px var(--pad) 72px}}
+
+/* ---------- 6. collection tiles: the arrow belongs to its own label ---------- */
+/* (pushed to the far right, each arrow sat 16px from the next tile's label and read as "> BODY TAPE") */
+body.sk main[data-template="index"] .vm-collections__tile>.vm-collections__name{justify-content:flex-start !important;align-items:center;gap:10px !important}
+body.sk main[data-template="index"] .vm-collections__name svg{flex:none;transition:transform .35s cubic-bezier(.2,.7,.1,1)}
+@media (hover:hover){body.sk main[data-template="index"] .vm-collections__tile:hover .vm-collections__name svg{transform:translateX(4px)}}
+/* phones: a wrapped label sat 10px above the next row's photo and 10px under its own, so it read as either; the rows now have 28px between them */
+@media (max-width:749px){body.sk main[data-template="index"] .vm-collections__grid{row-gap:28px}}
+
+/* ---------- 7. "Dress with purpose": a real weight instead of a browser-made italic ---------- */
+/* (only Barlow Condensed 600/700/800 upright are loaded, so 400 italic was synthesised by the browser) */
+body.sk main[data-template="index"] .vm-band__panel .vm-band__sub{font:600 clamp(19px,1.8vw,26px)/1.2 var(--font-display) !important;font-style:normal !important;letter-spacing:.02em;text-transform:none;margin:16px 0 30px}
+/* up to 1023px the band stacks, and its text sat 40px in on phones and tablets while every other section starts on the page edge */
+@media (max-width:1023px){body.sk main[data-template="index"] .vm-band__content{padding-inline:0}}
+
+/* ---------- 8. story: the quote and its sentence read as one ---------- */
+/* the colon after the quote was hidden, so the paragraph seemed to start with a lower-case "that"; the live text
+   has the colon, and the sentence now continues on the next line */
+body.sk .sk-story-real .sk-story__q{display:inline;margin:0}
+body.sk .sk-story-real .sk-story__c{display:inline;width:auto;overflow:visible;margin:0;font:500 clamp(22px,2.6vw,38px)/1.22 var(--font-body);color:var(--cream,#f6eee6)}
+body.sk .sk-story-real .sk-story__c::after{content:"";display:block;height:4px}
+
+/* ---------- 9. trust strip and reviews: readable small text, icons in ink ---------- */
+body.sk main[data-template="index"] .vm-trust__sub{color:var(--ink-3)}
+body.sk main[data-template="index"] .vm-trust__item .vm-icon{color:var(--ink)}
+/* below 990 the theme's 24px grid gap broke the cell dividers into dashes and left a blank row between the pairs; with no gap the
+   lines join into one grid, and the width it frees lets the cells keep the page's 16px edge without wrapping more text */
+@media (max-width:989px){body.sk main[data-template="index"] .vm-trust__grid{gap:0}body.sk main[data-template="index"] .vm-trust__item{padding-inline:16px}}
+
+/* ---------- 10. phones: no text under 11px, hero copy at 15px ---------- */
+@media (max-width:420px){body.sk .vm-hero__grid .vm-eyebrow{font-size:11px;letter-spacing:.1em}}
+@media (min-width:750px) and (max-width:989px){body.sk main[data-template="index"] .vm-collections__tile>.vm-collections__name{font-size:11px !important}}
+@media (max-width:749px) and (orientation:portrait){body.sk .vm-hero .vm-hero__text{font-size:15px;line-height:1.55}}
+/* ---------- 11. marketplace band: as tall as its photo, a slimmer logo strip ---------- */
+/* the band was 52vw tall (680px at 1307) though the photo is 42.4vw (554px), which left a tall empty black area
+   above the headline; it now follows the photo */
+@media (min-width:750px){body.sk main[data-template="index"] .vm-logostrip.vm-logostrip--band.sk-mkt-real{min-height:clamp(440px,42.4vw,680px)}}
+/* the logos are square 200 x 200 tiles with the mark in the middle third (y 67 to 131), so each cell was mostly
+   empty; showing the middle 45% keeps every mark whole and the same size, and the strip is about half as tall */
+body.sk main[data-template="index"] .vm-logostrip--band.sk-mkt-real .vm-logostrip__logo img{width:clamp(64px,8vw,112px) !important;height:auto !important;aspect-ratio:20/9;object-fit:cover}
+body.sk main[data-template="index"] .vm-logostrip--band.sk-mkt-real .vm-logostrip__logo{padding-block:clamp(12px,1.6vw,22px)}
+body.sk main[data-template="index"] .vm-logostrip--band.sk-mkt-real .vm-logostrip__logo::before{height:clamp(24px,2.6vw,36px)}
+/* ---------- 12. the marketplace band meets its neighbours ---------- */
+/* it sits between the trust strip's hairline and the footer's newsletter band, so the usual gap left two empty pearl
+   stripes between solid blocks; the band now touches both (only while the saved order puts it there) */
+body.sk main[data-template="index"]>.shopify-section:has(>.vm-trust)+.shopify-section:has(>.vm-logostrip--band.sk-mkt-real){margin-top:0 !important}
+body.sk main[data-template="index"]>.shopify-section:has(>.vm-trust):has(+.shopify-section>.vm-logostrip--band.sk-mkt-real) .vm-trust__grid{border-bottom:0}
+body.sk:has(main[data-template="index"]>.shopify-section:last-child>.vm-logostrip--band.sk-mkt-real) .vm-footer{margin-top:0;border-top:0}
+
+/* ---------- 13. reviews: each review reads as one card ---------- */
+/* (the idea came from a Lovable pass, kept to the brand: a flat Oat panel, square corners, no shadow, ink stars) */
+body.sk main[data-template="index"] .sk-rev__card{background:var(--tint)}
+body.sk main[data-template="index"] .sk-rev__media{margin:10px 10px 0}
+body.sk main[data-template="index"] .sk-rev__body{padding:18px 20px 20px}
+body.sk main[data-template="index"] .sk-rev__text{margin-bottom:18px}
+body.sk main[data-template="index"] .sk-rev__who{padding-top:14px;border-top:1px solid var(--line-2)}
+/* desktop shows three whole cards, so no review is cut mid-word at the right edge; tablets and phones keep the peek that says "swipe" */
+@media (min-width:990px){body.sk main[data-template="index"] .sk-rev{--per:3}}
+/* phones: a slimmer frame, so the review text keeps most of the 252px card */
+@media (max-width:749px){body.sk main[data-template="index"] .sk-rev__media{margin:8px 8px 0}body.sk main[data-template="index"] .sk-rev__body{padding:16px 16px 18px}}

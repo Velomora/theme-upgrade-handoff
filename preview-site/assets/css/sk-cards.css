@@ -173,3 +173,10 @@ body.sk .vm-pcard__compare{order:-1;margin:0;color:#787572;font:400 14px/20px In
 body.sk .vm-pcard__off{order:3;flex:0 0 100%;margin:4px 0 0;color:#b6263d;font:500 11px/16px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
 body.sk .vm-pcard>.vm-rating{grid-row:6;margin:6px 0 0;padding:0 16px}
 body.sk .sk-swatches .sk-sw__name{display:none}
+
+/* ===== v1.3: card small print that passes AA (every page with cards) ===== */
+/* the rating line sat at 75% opacity with a Mute count (3.5:1 on Pearl) and the struck MRP was 4.3:1. The stars and count now
+   take Ink-3 at full strength (6.2:1), which looks the same grey as before, and the MRP a slightly deeper grey (4.8:1) */
+body.sk .vm-pcard>.vm-rating{opacity:1;color:var(--ink-3,#625c52)}
+body.sk .vm-pcard .vm-rating__count{color:var(--ink-3,#625c52)}
+body.sk .vm-pcard__compare{color:#726e6a}

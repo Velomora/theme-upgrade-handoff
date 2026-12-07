@@ -4,7 +4,7 @@ The new look, separated for porting. See `docs/01-HANDOFF-FOR-DEVELOPER.md` sect
 
 | folder | what | port? |
 |---|---|---|
-| `css/` | `skims.css`, `sk-cards.css`, `sk-pdp.css`, `sk-tools.css`: load in this order after the live CSS | yes |
+| `css/` | `skims.css`, `sk-cards.css`, `sk-home.css` (home page only), `sk-pdp.css`, `sk-tools.css`: load in this order after the live CSS | yes |
 | `js/` | `sk-enhance.js`, `sk-pdp.js`, `sk-cards.js` | yes (replace the preview's cart calls, see doc 01 section 7) |
 | `fonts/` | Barlow Condensed 600 / 700 / 800 and Inter (latin), woff2, self-hosted | yes |
 | `svg/` | logos, press / retailer / payment logos, icons, signature script. `velomora-wordmark.svg` is the logo (plum gradient is part of the artwork, never recolour) | these are the live files |

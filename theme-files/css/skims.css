@@ -439,8 +439,13 @@ body.sk .sk-sticky-opt{font:500 12px var(--font-body);color:var(--ink-3);margin-
 @media (prefers-reduced-motion:no-preference){
   body.sk [data-sk-reveal]{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.2,.7,.1,1),transform .7s cubic-bezier(.2,.7,.1,1)}
   body.sk [data-sk-reveal].is-in{opacity:1;transform:none}
+  /* v1.3: on reload Chrome puts the page back by keeping one element where it was; a section still 14px low (not yet
+     revealed) would make every reload land 14px further down, so these sections are never that element */
+  body.sk [data-sk-reveal]{overflow-anchor:none}
 }
 body.sk a:focus-visible,body.sk button:focus-visible,body.sk summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* v1.3: on the soft-black, wine and photo bands the ink ring was invisible; it is cream there */
+body.sk :is(.vm-hero,.vm-signature,.sk-story-real,.vm-logostrip--band) :is(a,button,summary):focus-visible{outline-color:var(--cream,#f6eee6)}
 body.sk .vm-hero__media .vm-float-pill{left:auto !important;width:auto !important;max-width:max-content;right:var(--pad) !important;bottom:72px !important}
 body.sk .vm-hero__chip,body.sk .vm-hero__chip span{color:#fff !important}
 
@@ -683,7 +688,8 @@ body.sk .vm-steps .vm-card.sk-step-real{position:relative;display:block;min-widt
 /* dot + connecting hairline above each card */
 body.sk .vm-steps .sk-step-real::before{content:"";position:absolute;left:0;top:-38px;width:11px;height:11px;border-radius:50%;background:var(--ink);transform-origin:center;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 body.sk .vm-steps .sk-step-real::after{content:"";position:absolute;left:11px;top:-33px;height:1px;width:calc(100% + var(--sk-gap) - 11px);background:var(--ink);opacity:.35}
-body.sk .vm-steps .sk-step-real:last-child::after{display:none}
+/* v1.3: the last segment runs on to the edge of its card, so the line spans the whole row instead of stopping a column short */
+body.sk .vm-steps .sk-step-real:last-child::after{width:calc(100% - 11px)}
 @media (hover:hover){body.sk .vm-steps .sk-step-real:hover::before{transform:scale(1.5)}}
 body.sk .sk-step-media{position:relative;overflow:hidden;aspect-ratio:4/5;background:#e7e3dd}
 body.sk .sk-step-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
@@ -721,7 +727,7 @@ body.sk .sk-rev__stars .off svg{fill:#d9d2c6}
 body.sk .sk-rev__title{margin:12px 0 6px;font:700 13px/1.35 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
 body.sk .sk-rev__text{margin:0;font:400 14.5px/1.6 var(--font-body);color:var(--ink-3);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 body.sk .sk-rev__who{margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;font:600 13px/1.4 var(--font-body);color:var(--ink)}
-body.sk .sk-rev__prod{font-weight:400;color:var(--mute);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+body.sk .sk-rev__prod{font-weight:400;color:var(--ink-3);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 body.sk .sk-rev__prod:hover{color:var(--ink)}
 body.sk .sk-rev__ctrl{display:flex;align-items:center;gap:clamp(18px,2.4vw,32px);margin-top:clamp(22px,2.6vw,34px)}
 body.sk .sk-rev__bar{position:relative;flex:1;height:2px;background:rgba(42,39,34,.14);overflow:hidden}
@@ -815,7 +821,8 @@ body.sk .vm-header,body.sk .vm-header__link,body.sk .vm-header .vm-iconbtn,body.
 @media (max-width:989px){body.sk{--sk-hdr-h:56px}body.sk .vm-header__logo img{height:24px}}
 
 /* transparent over a hero that is the first section, until the visitor scrolls (the hero slides up under the header) */
-body.sk:has(main>.shopify-section:first-child .vm-hero) .vm-header{margin-bottom:calc(-1 * var(--sk-hdr-h))}
+/* v1.3: minus 1px more for the header's own 1px bottom border; the hero used to start 1px low and leave a hairline of page above it */
+body.sk:has(main>.shopify-section:first-child .vm-hero) .vm-header{margin-bottom:calc(-1 * var(--sk-hdr-h) - 1px)}
 body.sk.sk-top:has(main>.shopify-section:first-child .vm-hero) .vm-header:not(:hover):not(:focus-within):not(:has([aria-expanded="true"])){background:transparent;border-bottom-color:transparent}
 body.sk.sk-top:has(main>.shopify-section:first-child .vm-hero) .vm-header:not(:hover):not(:focus-within):not(:has([aria-expanded="true"])) :is(.vm-header__link,.vm-iconbtn){color:#fff}
 body.sk.sk-top:has(main>.shopify-section:first-child .vm-hero) .vm-header:not(:hover):not(:focus-within):not(:has([aria-expanded="true"])) .vm-header__logo img{filter:brightness(0) invert(1)}
@@ -1002,6 +1009,18 @@ body.sk .sk-mega__tile img{height:auto}
 body.sk .sk-mega__img{overflow:hidden;background:#e4ddd0}
 body.sk .sk-mega__img img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.1,1)}
 @media (hover:hover){body.sk .sk-mega__tile:hover .sk-mega__img img{transform:scale(1.05)}}
+/* v1.3: the dropdown names start on the panel's own edge and keep a fixed 40px from the photo (the old rule gave each link 22px inside the panel's
+   24px, so they sat 46px in while the photo sat 24px from its edge). With sk-enhance.js running, the name whose photo is
+   showing is underlined and the others are a step quieter. Pointing at a name that has a photo swaps it in */
+body.sk .vm-header__panel.sk-mega{grid-template-columns:minmax(150px,max-content) 190px;column-gap:40px;padding:24px}
+body.sk .vm-header__panel.sk-mega>a:not(.sk-mega__tile){padding:6px 0;font:400 14px/1.4 var(--font-body);background:none}
+body.sk .vm-header__panel.sk-mega>a:first-child{margin-top:-6px}
+body.sk .sk-mega[data-sk-live]>a:not(.sk-mega__tile){color:var(--ink-3);transition:color .2s ease}
+body.sk .sk-mega[data-sk-live]>a:not(.sk-mega__tile):is(:hover,:focus-visible,.is-shown){color:var(--ink)}
+body.sk .sk-mega[data-sk-live]>a.is-shown{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+body.sk .sk-mega__img img.sk-swap{animation:sk-mega-in .25s ease-out}
+@keyframes sk-mega-in{from{opacity:.25}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){body.sk .sk-mega__img img.sk-swap{animation:none}}
 
 /* footer: roundel in the logo plum, links draw an underline on hover, social icons lift, the WhatsApp tile steps aside at the bottom of the page */
 body.sk .vm-footer .vm-footer__roundel{color:#4d3132}
@@ -1031,6 +1050,8 @@ body.sk .vm-wa-float--beige,body.sk .vm-wa-float{--wa-bg:#2a2829;--wa-fg:#f6eee6
 body.sk .vm-wa-float--beige:hover,body.sk .vm-wa-float--beige:focus-visible{--wa-bg:#6a1228}
 body.sk a.vm-wa-float{color:#f6eee6}
 body.sk .vm-wa-float__badge{background:#6a1228;border-color:#faf8f4;color:#f6eee6}
+/* v1.3: the "1" on the tile is fixed markup, not a real unread message, so it is hidden (no fake urgency) */
+body.sk .vm-wa-float__badge{display:none}
 
 /* blog article hero: the photo is portrait, the frame is wide: keep the face and shoulders in view */
 body.sk .vm-article__hero img{object-position:50% 14%}
@@ -1054,3 +1075,84 @@ body.sk .vm-article__hero img{object-position:50% 14%}
   body.sk:has(.vm-header__mobile.is-open) .vm-header{z-index:40}
 }
 @media (min-width:600px) and (max-width:1279px){body.sk .vm-header__mobile .sk-mnav__body{grid-template-columns:minmax(0,1fr) 190px}}
+/* ---------- v1.3: footer newsletter band and columns (all pages) ---------- */
+/* newsletter: the title is set like every other section title (Barlow Condensed 800, caps); both columns start at the top */
+body.sk .vm-footer .vm-footer__newsgrid{align-items:start;padding-block:64px;column-gap:88px}
+body.sk .vm-footer .vm-footer__newstitle{font:800 clamp(32px,3.1vw,44px)/.95 var(--font-display);text-transform:uppercase;letter-spacing:.005em;margin:12px 0 16px;text-wrap:balance}
+body.sk .vm-footer .vm-footer__newstext{font-size:15px;color:var(--ink-3);max-width:46ch}
+/* the email box and the button were 44 and 48px tall; both are 52px now */
+body.sk .vm-footer .vm-footer__form .vm-input{height:52px;min-height:52px;padding:0 16px;font-size:16px;border-radius:0}
+body.sk .vm-footer .vm-footer__form .vm-btn{height:52px;min-height:52px;padding:0 28px;border-radius:0}
+body.sk .vm-footer .vm-footer__formnote{font-size:13px;line-height:1.5;color:var(--ink-3);margin-top:12px}
+/* the narrowest phones: the email box gets the full width, the button goes under it */
+@media (max-width:359px){body.sk .vm-footer .vm-footer__form{flex-direction:column}body.sk .vm-footer .vm-footer__form .vm-btn{width:100%}}
+/* "Star Velomora on Google" (Google draws its own button under the text on the live site) is a separate item
+   under a hairline, so it no longer reads as more of the form's small print */
+body.sk .vm-footer .vm-gps--footer{margin-top:28px;padding-top:24px;border-top:1px solid rgba(42,39,34,.14)}
+body.sk .vm-footer .vm-gps__heading{font:600 14px/1.4 var(--font-body);margin:0 0 6px}
+body.sk .vm-footer .vm-gps__subtext{font:400 13px/1.55 var(--font-body);color:var(--ink-3);margin:0;max-width:54ch}
+body.sk .vm-footer .vm-gps__btn:has(> :not(:empty)){margin-top:14px}
+@media (max-width:989px){body.sk .vm-footer .vm-footer__newsgrid{padding-block:48px;row-gap:28px}}
+
+/* brand column: one size for the small print, with the address and certificate number one step quieter */
+body.sk .vm-footer .vm-footer__about{max-width:34ch;margin-bottom:18px}
+body.sk .vm-footer .vm-footer__contact{font:500 13px/1.6 var(--font-body)}
+body.sk .vm-footer .vm-footer__address{font:400 13px/1.6 var(--font-body);color:var(--ink-3);max-width:36ch;margin-top:6px}
+body.sk .vm-footer .vm-footer__certification{font-size:13px;margin-top:12px;max-width:none}
+body.sk .vm-footer .vm-footer__certification-number{color:var(--ink-3)}
+/* social icons: 18px marks in 44px targets (they were 15px in 36px), first icon on the text edge */
+body.sk .vm-footer .vm-footer__socials{gap:0;margin:18px 0 0 -13px}
+body.sk .vm-footer .vm-footer__socials a{width:44px;height:44px;align-items:center;justify-content:center;border:0;border-radius:0}
+body.sk .vm-footer .vm-footer__socials svg{width:18px;height:18px}
+/* brand column, second pass: it keeps the brand and the ways to reach us. sk-enhance.js puts WhatsApp and email on lines of
+   their own, as links, and moves the address and the ISO line down to the fine print by the copyright. The words stay */
+body.sk .vm-footer .vm-footer__about{max-width:46ch}
+body.sk .vm-footer .vm-footer__contact .sk-ftr-line{display:block}
+body.sk .vm-footer .vm-footer__contact a{display:inline-block;padding:4px 0;color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;background-origin:content-box;background-clip:content-box;transition:background-size .35s ease}
+body.sk .vm-footer .vm-footer__contact a:hover{background-size:100% 1px}
+body.sk .vm-footer .vm-footer__contact .sk-ftr-note{font-weight:400;color:var(--ink-3);white-space:nowrap}
+/* the fine print: address and ISO line over the copyright row, each pair split left and right; one column on phones */
+body.sk .vm-footer .vm-footer__legalrow.sk-ftr-reg{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:6px 32px;line-height:1.6}
+body.sk .vm-footer .sk-ftr-reg > :nth-child(even){justify-self:end;text-align:right}
+body.sk .vm-footer .sk-ftr-reg .vm-footer__address,body.sk .vm-footer .sk-ftr-reg .vm-footer__certification{font:inherit;line-height:inherit;margin:0;max-width:none}
+body.sk .vm-footer .sk-ftr-reg .vm-footer__address{text-wrap:balance}
+body.sk .vm-footer .sk-ftr-reg .vm-footer__certification a{background:none;padding-bottom:0;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:749px){
+  body.sk .vm-footer .vm-footer__legalrow.sk-ftr-reg{grid-template-columns:minmax(0,1fr);row-gap:4px}
+  body.sk .vm-footer .sk-ftr-reg > :nth-child(even){justify-self:start;text-align:left}
+  body.sk .vm-footer .sk-ftr-reg .vm-footer__certification{margin-bottom:12px}
+}
+/* ===== v1.3: announcement bar (all pages) ===== */
+/* a steadier bar (34px, 12px text, was 29px and 11.5px) and the offer code as a square chip that copies on tap; sk-enhance.js
+   builds the chip from the bar's own <strong>, so the words do not change */
+body.sk .vm-announcement{box-sizing:border-box;min-height:34px;padding:6px 16px;font:500 12px/1.3 var(--font-body);letter-spacing:.04em}
+body.sk .vm-announcement .sk-code{position:relative;display:inline-flex;align-items:center;gap:6px;margin-left:2px;padding:3px 7px 3px 8px;border:1px solid rgba(42,39,34,.32);border-radius:0;background:none;font:700 12px/1 var(--font-body);letter-spacing:.12em;color:inherit;cursor:pointer;vertical-align:middle;transition:background-color .2s ease,border-color .2s ease}
+body.sk .vm-announcement .sk-code::after{content:"";position:absolute;inset:-6px}
+body.sk .vm-announcement .sk-code svg{width:12px;height:12px;flex:none}
+body.sk .vm-announcement .sk-code__done,body.sk .vm-announcement .sk-code.is-copied .sk-code__icon{display:none}
+body.sk .vm-announcement .sk-code.is-copied .sk-code__done{display:block}
+@media (hover:hover){body.sk .vm-announcement .sk-code:hover{background:rgba(42,39,34,.06);border-color:rgba(42,39,34,.6)}}
+@media (max-width:749px){body.sk .vm-announcement{padding-inline:12px;letter-spacing:.02em}}
+/* under 375px the line and the chip only fit on one row a little tighter */
+@media (max-width:374px){body.sk .vm-announcement{padding-inline:8px;font-size:11.5px;letter-spacing:0}body.sk .vm-announcement .sk-code{gap:5px;padding:3px 5px 3px 6px;font-size:11.5px;letter-spacing:.08em}}
+/* the bar in Wine, the brand's one accent (Pearl on Wine is 11.4:1), so the offer stands apart from the soft-black hero and the
+   pearl header alike. The brand guide keeps bars neutral, so this waits on the founder (docs/07 D10) */
+body.sk .vm-announcement{background:var(--wine-skims) !important;border-bottom:0 !important}
+body.sk .vm-announcement,body.sk .vm-announcement *{color:rgba(250,248,244,.9) !important}
+body.sk .vm-announcement :is(strong,strong *){color:#fff !important}
+body.sk .vm-announcement .sk-code{border-color:rgba(250,248,244,.5)}
+body.sk .vm-announcement .sk-code:focus-visible{outline-color:var(--cream,#f6eee6)}
+@media (hover:hover){body.sk .vm-announcement .sk-code:hover{background:rgba(250,248,244,.12);border-color:rgba(250,248,244,.85)}}
+body.sk .sk-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ===== v1.3: header icon tap areas (all pages, phones and tablets) ===== */
+/* search, account and bag were 28 to 30px wide and 36 to 38px tall with 4px between them; each gets an invisible hit area that
+   reaches 2px past each side (so neighbours meet without overlapping) and 4px above and below, and the menu button becomes 44 x 44.
+   The icons carry a 1px clear border and ::after is placed from inside it, so each inset is 1px more than the reach. */
+@media (max-width:1279px){
+  body.sk .vm-header .vm-iconbtn{position:relative}
+  body.sk .vm-header .vm-iconbtn::after{content:"";position:absolute;inset:-5px -3px}
+  body.sk .vm-header .vm-header__burger::after{inset:-5px}
+}
+/* under 360px the icons are only 3px apart, so the sides reach 1px */
+@media (max-width:359px){body.sk .vm-header .vm-iconbtn:not(.vm-header__burger)::after{inset:-5px -2px}}

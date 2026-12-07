@@ -459,6 +459,15 @@ MEGA_IMAGES = {
     "/products/bridal-confidence-kit": "mega-kit.jpg",
     "/blogs/journal": "mega-guide.jpg",
 }
+# v1.3: a photo for each other product in a dropdown (make_mega.py), set as data-sk-img; sk-enhance.js swaps it in on hover
+MEGA_ITEM_IMAGES = {
+    "/products/breast-uplift": "mega-bunny.jpg",
+    "/products/butterfly-lace-up-stick-on-bra": "mega-lace.jpg",
+    "/products/all-in-one-sculpt-bodysuit-detachable-straps": "mega-sculpt.jpg",
+    "/products/bio-glue-silicone-nipple-cover": "mega-bioglue.jpg",
+    "/products/double-side-adhesive-boob-tape": "mega-dtape.jpg",
+    "/products/shapewear-kit-bundle": "mega-gym.jpg",
+}
 _CHEV = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
 
 OUTFIT_TILES = ["uplift", "tape", "shape", "covers"]
@@ -972,6 +981,10 @@ def enhance(body, page_key):
         cap.text = first.text_content().strip()
         panel.append(tile)
         panel.set("class", (panel.get("class") or "") + " sk-mega")
+        for a_ in links[1:]:
+            ifn = MEGA_ITEM_IMAGES.get((a_.get("href") or "").split("?")[0])
+            if ifn and os.path.exists(os.path.join(SITE, "assets", "img", ifn)):
+                a_.set("data-sk-img", "/assets/img/" + ifn)
     # 2b. burger menu (phones and tablets): the same photo tile inside each group, so the menu looks like the desktop dropdown
     for det in body.xpath(f".//div[{has_cls('vm-header__mobile')}]/details"):
         links = det.xpath("./a")
@@ -1174,7 +1187,7 @@ def all_urls():
 
 
 def main():
-    ver = str(int(max(os.path.getmtime(os.path.join(SITE, "assets", p)) for p in ("css/skims.css", "js/skeleton.js", "js/sk-enhance.js", "css/sk-layout.css", "js/sk-layout.js", "css/sk-pdp.css", "js/sk-pdp.js") if os.path.exists(os.path.join(SITE, "assets", p)))))
+    ver = str(int(max(os.path.getmtime(os.path.join(SITE, "assets", p)) for p in ("css/skims.css", "css/sk-home.css", "js/skeleton.js", "js/sk-enhance.js", "css/sk-layout.css", "js/sk-layout.js", "css/sk-pdp.css", "js/sk-pdp.js") if os.path.exists(os.path.join(SITE, "assets", p)))))
     only = sys.argv[1:] or None
     built = 0
     for u in all_urls():
@@ -1188,7 +1201,7 @@ def main():
         title, desc, bodycls, inner = transform(raw, u)
         html = SHELL.format(title=htmllib.escape(title),
                             desc=desc.replace('"', "&quot;"), bodycls=bodycls, inner=inner, ver=ver, opts=OPTS_JSON, cards=CARDS_JSON,
-                            layout_head=((f'<link rel="stylesheet" href="/assets/css/sk-cards.css?v={ver}">\n') + (f'<link rel="stylesheet" href="/assets/css/sk-pdp.css?v={ver}">\n' if u.startswith('/products/') else '') + (f'<link rel="stylesheet" href="/assets/css/sk-tools.css?v={ver}">\n' if u.startswith('/pages/') else '') + (f'<link rel="stylesheet" href="/assets/css/sk-layout.css?v={ver}">\n' if LAYOUT_EDITOR else '')),
+                            layout_head=((f'<link rel="stylesheet" href="/assets/css/sk-cards.css?v={ver}">\n') + (f'<link rel="stylesheet" href="/assets/css/sk-home.css?v={ver}">\n' if u == '/' else '') + (f'<link rel="stylesheet" href="/assets/css/sk-pdp.css?v={ver}">\n' if u.startswith('/products/') else '') + (f'<link rel="stylesheet" href="/assets/css/sk-tools.css?v={ver}">\n' if u.startswith('/pages/') else '') + (f'<link rel="stylesheet" href="/assets/css/sk-layout.css?v={ver}">\n' if LAYOUT_EDITOR else '')),
                             layout_body=((f'<script src="/assets/js/sk-pdp.js?v={ver}"></script>\n' if u.startswith('/products/') else '') + (f'<script src="/assets/js/sk-layout.js?v={ver}"></script>\n' if LAYOUT_EDITOR else '')))
         dest = os.path.join(SITE, outf)
         os.makedirs(os.path.dirname(dest), exist_ok=True)

@@ -330,9 +330,140 @@
       sync();
       if (mq.addEventListener) mq.addEventListener('change', sync); else mq.addListener(sync);
     }
-    var big = document.querySelector('.vm-footer__giant');
-    if (big && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { document.body.classList.toggle('sk-ftr-in', es[0].isIntersecting); }, { threshold: 0.2 }).observe(big);
+    /* v1.3: the brand column keeps the brand and the ways to reach us. WhatsApp and email go on lines of their own, as links
+       (the dot between them goes), and the address and the ISO line move down to the fine print by the copyright. The words
+       stay as written; without this script the column simply looks as before */
+    var brand = document.querySelector('.vm-footer__brand');
+    var contact = brand && brand.querySelector('.vm-footer__contact');
+    if (contact && !contact.children.length) {
+      var parts = contact.textContent.replace(/\s+/g, ' ').trim().split(/ [·•|] /);
+      if (parts.length > 1) {
+        var waLink = document.querySelector('a[href*="wa.me/"]');
+        contact.textContent = '';
+        parts.forEach(function (t) {
+          var m = /^(.*?)\s*(\([^)]*\))?$/.exec(t), main = m[1], digits = main.replace(/\D/g, ''), href = null;
+          if (/^\S+@\S+\.\S+$/.test(main)) href = 'mailto:' + main;
+          else if (/whatsapp/i.test(main) && digits.length > 9) href = waLink ? waLink.getAttribute('href') : 'https://wa.me/' + digits;
+          var line = document.createElement('span');
+          line.className = 'sk-ftr-line';
+          var a = document.createElement(href ? 'a' : 'span');
+          a.textContent = main;
+          if (href) { a.href = href; if (href.indexOf('mailto:') !== 0) { a.target = '_blank'; a.rel = 'noreferrer'; } }
+          line.appendChild(a);
+          if (m[2]) {
+            var note = document.createElement('span');
+            note.className = 'sk-ftr-note';
+            note.textContent = m[2];
+            line.appendChild(document.createTextNode(' '));
+            line.appendChild(note);
+          }
+          contact.appendChild(line);
+        });
+      }
     }
+    var legalRow = document.querySelector('.vm-footer__legalrow');
+    var reg = brand ? [].slice.call(brand.querySelectorAll('.vm-footer__address, .vm-footer__certification')) : [];
+    if (legalRow && reg.length === 2) {
+      reg.reverse().forEach(function (el) { legalRow.insertBefore(el, legalRow.firstChild); });
+      legalRow.classList.add('sk-ftr-reg');
+    }
+    /* v1.3: the floating WhatsApp tile steps aside as soon as the footer starts (the footer lists the WhatsApp number);
+       it used to wait for the giant wordmark, so it sat on the newsletter and the address while people read them */
+    var ftr = document.querySelector('.vm-footer');
+    if (ftr && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { document.body.classList.toggle('sk-ftr-in', es[0].isIntersecting); }, { threshold: 0 }).observe(ftr);
+    }
+  })();
+  /* ---- v1.3: header dropdowns. The photo shows one item, which is underlined. Pointing at or tabbing to an item whose
+     link carries data-sk-img swaps in its photo, caption and link; the first item comes back once the dropdown closes ---- */
+  (function megaPhotos() {
+    [].forEach.call(document.querySelectorAll('.vm-header__nav .sk-mega'), function (panel) {
+      var tile = panel.querySelector('.sk-mega__tile');
+      var img = tile && tile.querySelector('img');
+      var cap = tile && tile.querySelector('span');
+      var links = [].filter.call(panel.children, function (a) { return a.tagName === 'A' && a !== tile; });
+      if (!img || !cap || links.length < 2) return;
+      var first = links.filter(function (a) { return a.getAttribute('href') === tile.getAttribute('href'); })[0] || links[0];
+      if (!first.getAttribute('data-sk-img')) first.setAttribute('data-sk-img', img.getAttribute('src'));
+      var item = panel.closest('.vm-header__item'), shown = null, warmed = false, timer;
+      function show(a) {
+        var src = a.getAttribute('data-sk-img');
+        if (a === shown || !src) return;
+        if (shown) shown.classList.remove('is-shown');
+        a.classList.add('is-shown');
+        shown = a;
+        var name = a.textContent.replace(/\s+/g, ' ').trim();
+        tile.setAttribute('href', a.getAttribute('href'));
+        cap.textContent = name;
+        if (img.getAttribute('src') !== src) {
+          img.classList.remove('sk-swap');
+          void img.offsetWidth;
+          img.removeAttribute('srcset');
+          img.setAttribute('src', src);
+          img.classList.add('sk-swap');
+        }
+        img.alt = name;
+      }
+      function warm() {
+        if (warmed) return;
+        warmed = true;
+        links.forEach(function (a) { var s = a.getAttribute('data-sk-img'); if (s) { var pre = new Image(); pre.src = s; } });
+      }
+      links.forEach(function (a) {
+        a.addEventListener('mouseenter', function () { show(a); });
+        a.addEventListener('focus', function () { show(a); });
+      });
+      show(first);
+      panel.setAttribute('data-sk-live', '');
+      if (item) {
+        item.addEventListener('mouseenter', function () { clearTimeout(timer); warm(); });
+        item.addEventListener('focusin', warm);
+        item.addEventListener('mouseleave', function () {
+          clearTimeout(timer);
+          timer = setTimeout(function () { if (!item.matches(':hover') && !item.contains(document.activeElement)) show(first); }, 300);
+        });
+        item.addEventListener('focusout', function () {
+          setTimeout(function () { if (!item.matches(':hover') && !item.contains(document.activeElement)) show(first); }, 0);
+        });
+      }
+    });
+  })();
+  /* ---- v1.3: the offer code in the announcement bar copies on tap. The text stays as written: "use " stays plain and the code
+     becomes a square chip with a copy icon, which turns into a tick once the code is on the clipboard ---- */
+  (function offerCode() {
+    var bar = document.querySelector('.vm-announcement');
+    var st = bar && bar.querySelector('strong');
+    if (!st || st.children.length) return;
+    var m = /^([\s\S]*?)([A-Z0-9]{4,20})\s*$/.exec(st.textContent);
+    if (!m || !/[A-Z]/.test(m[2])) return;
+    var code = m[2], timer;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sk-code';
+    btn.setAttribute('aria-label', 'Copy code ' + code);
+    var txt = document.createElement('span');
+    txt.textContent = code;
+    btn.appendChild(txt);
+    btn.insertAdjacentHTML('beforeend',
+      '<svg class="sk-code__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" focusable="false"><rect x="8" y="8" width="13" height="13"/><path d="M16 8V3H3v13h5"/></svg>' +
+      '<svg class="sk-code__done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>');
+    var live = document.createElement('span');
+    live.className = 'sk-sr';
+    live.setAttribute('aria-live', 'polite');
+    st.textContent = m[1];
+    st.appendChild(btn);
+    bar.appendChild(live);
+    function done() {
+      btn.classList.add('is-copied');
+      live.textContent = 'Copied ' + code;
+      clearTimeout(timer);
+      timer = setTimeout(function () { btn.classList.remove('is-copied'); live.textContent = ''; }, 1800);
+    }
+    function pick() { var r = document.createRange(), s = window.getSelection(); r.selectNodeContents(txt); s.removeAllRanges(); s.addRange(r); }
+    btn.addEventListener('click', function () {
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(code).then(done, pick); return; }
+      pick();
+      try { if (document.execCommand('copy')) done(); } catch (e) {}
+    });
   })();
 })();
