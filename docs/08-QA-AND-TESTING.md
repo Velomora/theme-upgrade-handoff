@@ -92,7 +92,7 @@ Devices to cover: iPhone (Safari, current iOS), a mid-range Android phone (Chrom
 - [ ] Trust tags show on every product except tape and shapewear.
 - [ ] Sticky bar: shows only after the buy buttons leave; one button "Add to cart" (no Buy now); the chip beside it shows the chosen size / colour and opens the option sheet; choosing there and adding works; on a 320 px phone price + chip + button fit on one line.
 - [ ] Sections in the saved order; video, reviews, press (11 logos), FAQ, marketplace band.
-- [ ] v1.4: the WhatsApp tile slides away while you scroll down and comes back when you scroll up; in DevTools (Network, Img) only the first photo and the first screen load at first, the rest as you scroll; "Popular this week" prices and ratings line up across the row; the review page buttons fit on one row on a phone.
+- [ ] v1.4: in the buy box only the size chips, Add to cart, Buy now and the PREPAID5 code chip have frames; the PREPAID5 line is Wine and tapping the code copies it (a tick shows); the tabs are text on one hairline with a 2 px ink rule under the open one. The WhatsApp tile slides away while you scroll down and comes back when you scroll up; in DevTools (Network, Img) only the first photo and the first screen load at first, the rest as you scroll; "Popular this week" prices and ratings line up across the row; the review page buttons fit on one row on a phone.
 
 ### Cart drawer
 - [ ] Opens from the bag and after "Add to bag"; stepper (minus / number / plus) and Remove link look like the brand's own, not browser buttons; discount field; subtotal; checkout.

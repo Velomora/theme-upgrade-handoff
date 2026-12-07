@@ -429,12 +429,11 @@
     });
   })();
   /* ---- v1.3: the offer code in the announcement bar copies on tap. The text stays as written: "use " stays plain and the code
-     becomes a square chip with a copy icon, which turns into a tick once the code is on the clipboard ---- */
-  (function offerCode() {
-    var bar = document.querySelector('.vm-announcement');
-    var st = bar && bar.querySelector('strong');
+     becomes a square chip with a copy icon, which turns into a tick once the code is on the clipboard.
+     v1.4: the same chip for the code inside the product page's PREPAID5 line; the words around it stay as they are ---- */
+  function offerCode(st, liveBox) {
     if (!st || st.children.length) return;
-    var m = /^([\s\S]*?)([A-Z0-9]{4,20})\s*$/.exec(st.textContent);
+    var m = /^([\s\S]*?)\b([A-Z0-9]{4,20})\b([\s\S]*)$/.exec(st.textContent);
     if (!m || !/[A-Z]/.test(m[2])) return;
     var code = m[2], timer;
     var btn = document.createElement('button');
@@ -452,7 +451,8 @@
     live.setAttribute('aria-live', 'polite');
     st.textContent = m[1];
     st.appendChild(btn);
-    bar.appendChild(live);
+    if (m[3]) st.appendChild(document.createTextNode(m[3]));
+    liveBox.appendChild(live);
     function done() {
       btn.classList.add('is-copied');
       live.textContent = 'Copied ' + code;
@@ -465,5 +465,9 @@
       pick();
       try { if (document.execCommand('copy')) done(); } catch (e) {}
     });
-  })();
+  }
+  var codeBar = document.querySelector('.vm-announcement');
+  offerCode(codeBar && codeBar.querySelector('strong'), codeBar);
+  var codeLine = document.querySelector('.vm-buy__prepaid');
+  offerCode(codeLine && codeLine.querySelector('span'), codeLine);
 })();

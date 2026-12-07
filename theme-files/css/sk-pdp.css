@@ -434,3 +434,36 @@ body.sk .vm-recs .vm-pcard__name{min-height:40px}
 /* the WhatsApp tile steps aside while the page scrolls down (it sat on top of the text being read) and comes back on any scroll up (sk-pdp.js) */
 body.sk.sk-wa-away .vm-wa-float{opacity:0;pointer-events:none;transform:translateY(10px)}
 body.sk.sk-wa-away .vm-wa-float:focus-visible{opacity:1;pointer-events:auto;transform:none}
+
+/* ---------- v1.4: a calmer buy box ---------- */
+/* only the controls stay framed (size chips, Add to cart, Buy now); the rest reads as plain lines */
+/* PREPAID5: no frame, but highlighted: the line in Wine, the code as the announcement bar's copy chip (sk-enhance.js) */
+body.sk .vm-buy__prepaid{padding:0 !important;border:0 !important;color:#6a1228 !important;font-size:13px}
+body.sk .vm-buy__prepaid *{color:#6a1228 !important}
+body.sk .vm-buy__prepaid>span{line-height:1.7}
+body.sk .vm-buy__prepaid .sk-code{position:relative;display:inline-flex;align-items:center;gap:6px;margin:0;padding:4px 7px 4px 8px;vertical-align:1px;border:1px solid rgba(106,18,40,.5);border-radius:0;background:none;font:700 12px/1 var(--font-body);letter-spacing:.12em;cursor:pointer;transition:background .2s,border-color .2s}
+body.sk .vm-buy__prepaid .sk-code::after{content:"";position:absolute;inset:-8px -4px}
+body.sk .vm-buy__prepaid .sk-code svg{width:12px;height:12px;flex:none}
+body.sk .vm-buy__prepaid .sk-code__done,body.sk .vm-buy__prepaid .sk-code.is-copied .sk-code__icon{display:none}
+body.sk .vm-buy__prepaid .sk-code.is-copied .sk-code__done{display:block}
+@media (hover:hover){body.sk .vm-buy__prepaid .sk-code:hover{background:rgba(106,18,40,.06);border-color:#6a1228}}
+body.sk .vm-buy__prepaid .sk-code:focus-visible{outline:2px solid #6a1228;outline-offset:2px}
+/* quantity: a soft Oat field with no outline next to the Add to cart outline */
+body.sk .vm-qty{border-color:transparent;background:#f3efe7}
+/* "Will this work under your outfit?": a link line, not a card; the question is underlined */
+body.sk .vm-buy__neckline{margin:4px 0 6px;padding:0 !important;background:none !important;border:0;color:#625c52}
+body.sk .vm-buy__neckline strong{color:#2a2722;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:#c9bfae;transition:color .25s,text-decoration-color .25s}
+@media (hover:hover){body.sk .vm-buy__neckline:hover{background:none !important}body.sk .vm-buy__neckline:hover strong{color:#6a1228;text-decoration-color:#6a1228}}
+body.sk .vm-buy__neckline:focus-visible{outline:2px solid #6a1228;outline-offset:4px}
+/* a little air above the delivery lines, with or without the outfit line */
+body.sk .vm-buy__body .vm-buy__ship{margin-top:10px}
+/* tabs: text tabs on one hairline, the open one in ink with a 2px ink rule (no band, no cell lines) */
+body.sk .vm-buy__body .vm-accordion.sk-tabs-on{border-top:0}
+body.sk .sk-tabs__list{gap:28px;background:none;border:0;box-shadow:inset 0 -1px 0 #e6e0d6}
+body.sk .sk-tabs__tab{flex:0 0 auto;padding:15px 0 14px;border-right:0;color:#625c52}
+body.sk .sk-tabs__tab:hover{background:none;color:#2a2722}
+body.sk .sk-tabs__tab[aria-selected="true"]{background:none;font-weight:500;color:#2a2722}
+body.sk .sk-tabs__tab[aria-selected="true"]::before{display:none}
+body.sk .sk-tabs__tab[aria-selected="true"]::after{bottom:0;height:2px;background:#2a2722}
+body.sk .sk-tabs__tab:focus-visible{outline-offset:2px}
+@media (max-width:749px){body.sk .sk-tabs__list{gap:22px}body.sk .sk-tabs__tab{padding:14px 0 13px}}
