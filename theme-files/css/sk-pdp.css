@@ -410,3 +410,27 @@ body.sk .sk-tabs__panel[hidden]{display:none}
 @media (max-width:749px){body.sk .sk-tabs__tab{padding:16px 16px;font-size:13.5px}}
 body.sk .vm-gallery__stage>.vm-buy__badges{display:block;width:auto;height:auto;line-height:1}
 body.sk .vm-gallery__stage>.vm-buy__badges .vm-badge{display:block;min-height:0;height:auto;padding:4px 7px;font-size:9px;line-height:1}
+/* ---------- v1.4: product page polish ---------- */
+/* the photo counter is a square tag like SALE (the brand has no pills), 11 px; on desktop it sits 12 px inside the first photo, it used to touch the header line */
+body.sk .sk-gcount{border-radius:0;font-size:11px}
+@media (min-width:990px){body.sk .sk-gcount{top:calc(var(--sk-hdr-h,68px) + 12px);margin:12px 12px -35px auto}}
+/* the SALE tag on the first photo: 11 px (it was 9 px, under the brand's smallest size) and the same height as the counter */
+body.sk .vm-gallery__stage>.vm-buy__badges .vm-badge{padding:6px 10px;font-size:11px}
+/* the offer line and the "will this work under your outfit" card: their wine tint read as pink; Oat and the brand hairline instead, wine stays on the icon and the hover line */
+body.sk .vm-buy__prepaid{border-color:#e6e0d6 !important}
+body.sk .vm-buy__neckline{background:#f3efe7 !important;border-color:#e6e0d6}
+@media (hover:hover){body.sk .vm-buy__neckline:hover{background:#f3efe7 !important;border-color:#6a1228}}
+/* "Popular this week": cards without colour dots keep the dots' row, and one-line names keep two lines, so prices and ratings line up (the home page's new arrivals have the same rule) */
+body.sk .vm-recs .vm-product-grid:has(.sk-swatches) .vm-pcard{grid-template-rows:auto 48px auto auto auto auto}
+body.sk .vm-recs .vm-pcard__name{min-height:40px}
+/* touch screens: Size Guide and the rating link get a 44 px tap area without moving anything; the quantity buttons are 40 px like on phones */
+@media (pointer:coarse){
+  body.sk .vm-option__chart,body.sk .vm-buy__ratinglink{position:relative}
+  body.sk .vm-option__chart::after,body.sk .vm-buy__ratinglink::after{content:"";position:absolute;inset:-14px -6px}
+  body.sk .vm-qty .vm-iconbtn{width:40px;height:40px}
+}
+/* phones: the review pages fit on one row (the buttons were 66 px wide, so the arrow fell to a second row) */
+@media (max-width:640px){body.sk .jdgm-paginate__page{box-sizing:border-box;padding:0}}
+/* the WhatsApp tile steps aside while the page scrolls down (it sat on top of the text being read) and comes back on any scroll up (sk-pdp.js) */
+body.sk.sk-wa-away .vm-wa-float{opacity:0;pointer-events:none;transform:translateY(10px)}
+body.sk.sk-wa-away .vm-wa-float:focus-visible{opacity:1;pointer-events:auto;transform:none}
