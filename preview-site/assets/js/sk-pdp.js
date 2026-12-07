@@ -117,4 +117,19 @@
       if (es[0].isIntersecting) { pv.classList.add('sk-pv-in'); o.disconnect(); }
     }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }).observe(pv);
   }
+
+  /* ---------- 4. the WhatsApp tile steps aside while the page scrolls down (it covered the text being read) and comes back on any scroll up ---------- */
+  if (document.querySelector('.vm-wa-float')) {
+    var waY = window.pageYOffset || 0, waTick = false;
+    window.addEventListener('scroll', function () {
+      if (waTick) return; waTick = true;
+      window.requestAnimationFrame(function () {
+        waTick = false;
+        var y = window.pageYOffset || 0, d = y - waY;
+        if (Math.abs(d) < 6) return;
+        document.body.classList.toggle('sk-wa-away', d > 0 && y > 240);
+        waY = y;
+      });
+    }, { passive: true });
+  }
 })();
